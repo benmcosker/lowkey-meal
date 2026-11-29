@@ -400,6 +400,19 @@ export type TextExtractionInput = {
   fromScan?: boolean;
 };
 
+const DEFAULT_MODEL = "claude-opus-5";
+
+/**
+ * The model for text imports (pasted text, a caption, a scan or screenshots
+ * the phone has already read). The words are clean by then, so a cheaper model
+ * may do; `IMPORT_TEXT_MODEL` lets that be tried without a deploy. Unset, it is
+ * the same model as every other import, so nothing changes until it is set.
+ * Photos, PDFs and pages stay on the default: they need the vision and layout.
+ */
+function textModel(): string {
+  return process.env.IMPORT_TEXT_MODEL?.trim() || DEFAULT_MODEL;
+}
+
 /**
  * Read a recipe out of pasted text: a caption, a message, a note.
  *
@@ -411,19 +424,22 @@ export type TextExtractionInput = {
 export async function extractRecipeFromText(
   input: TextExtractionInput,
 ): Promise<ExtractionResult> {
-  const result = await extract([
-    {
-      type: "text",
-      text:
-        (input.fromScreenshots
-          ? `Extract the recipe from this text, read off screenshots somebody shared.\n\n`
-          : input.fromScan
-            ? `Extract the recipe from this text, read by the phone's text recognition off a recipe card or page somebody scanned. Where a letter is plainly misread in a word, read the word; never guess at a misread amount.\n\n`
-            : `Extract the recipe from this text somebody pasted.\n\n`) +
-        (input.link ? `It came with this link: ${input.link}\n\n` : "") +
-        `The text:\n\n${input.text}`,
-    },
-  ]);
+  const result = await extract(
+    [
+      {
+        type: "text",
+        text:
+          (input.fromScreenshots
+            ? `Extract the recipe from this text, read off screenshots somebody shared.\n\n`
+            : input.fromScan
+              ? `Extract the recipe from this text, read by the phone's text recognition off a recipe card or page somebody scanned. Where a letter is plainly misread in a word, read the word; never guess at a misread amount.\n\n`
+              : `Extract the recipe from this text somebody pasted.\n\n`) +
+          (input.link ? `It came with this link: ${input.link}\n\n` : "") +
+          `The text:\n\n${input.text}`,
+      },
+    ],
+    textModel(),
+  );
 
   if (!result.ok) return result;
 
@@ -441,6 +457,7 @@ export async function extractRecipeFromText(
 /** Everything the entry points share: one call, one schema, one parse. */
 async function extract(
   content: Anthropic.ContentBlockParam[],
+  model: string = DEFAULT_MODEL,
 ): Promise<ExtractionResult> {
   if (!process.env.ANTHROPIC_API_KEY) {
     return {
@@ -455,7 +472,7 @@ async function extract(
 
   try {
     const response = await client.messages.parse({
-      model: "claude-opus-5",
+      model,
       max_tokens: 16000,
       thinking: { type: "adaptive" },
       system: SYSTEM_PROMPT,
