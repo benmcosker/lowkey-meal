@@ -81,8 +81,8 @@ const base = createTheme({
   colorSchemes: {
     light: {
       palette: {
-        primary: { main: "#2f6f4e" },
-        secondary: { main: "#a44a24" },
+        primary: { main: "#0e6660" },
+        secondary: { main: "#b04510" },
         // Deliberately the same as `default`. Nothing in this design is a
         // raised surface, so a card that quietly paints itself white would
         // be the one thing on the page breaking the paper.
@@ -119,8 +119,8 @@ const base = createTheme({
         // Lighter green and deeper clay than the pair this replaces. On this
         // ground the old #7fc4a0 and #e08a5f measured 9.8 and 8.6, brighter
         // than the light scheme's own accents, and they glowed.
-        primary: { main: "#5fae86" },
-        secondary: { main: "#e08f63" },
+        primary: { main: "#2fb5a6" },
+        secondary: { main: "#ef6f2e" },
         // `paper` equals `default` here for the same reason it does in light:
         // nothing in this design is a raised surface.
         background: {
