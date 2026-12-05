@@ -22,7 +22,7 @@ export default function manifest(): MetadataRoute.Manifest {
     scope: "/",
     display: "standalone",
     background_color: "#f7f4ed",
-    theme_color: "#2f6f4e",
+    theme_color: "#0e6660",
     icons: [
       { src: "/icon.svg", type: "image/svg+xml", sizes: "any" },
       { src: "/apple-icon.png", type: "image/png", sizes: "1024x1024" },

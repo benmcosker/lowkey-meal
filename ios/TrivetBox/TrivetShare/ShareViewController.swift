@@ -534,8 +534,8 @@ nonisolated private func dynamic(light: UInt32, dark: UInt32) -> Color {
 nonisolated private let paper = dynamic(light: 0xf7f4ed, dark: 0x14110d)
 nonisolated private let ink = dynamic(light: 0x1a1815, dark: 0xf4efe4)
 nonisolated private let softInk = dynamic(light: 0x2c2820, dark: 0xe9e3d6)
-nonisolated private let green = dynamic(light: 0x2f6f4e, dark: 0x5fae86)
-nonisolated private let clay = dynamic(light: 0xa44a24, dark: 0xe08f63)
+nonisolated private let green = dynamic(light: 0x0e6660, dark: 0x2fb5a6)
+nonisolated private let clay = dynamic(light: 0xb04510, dark: 0xef6f2e)
 // Only the sheet uses these; they are src/theme/theme.ts's `text.secondary`,
 // `background.raised` and `divider`.
 nonisolated private let muted = dynamic(light: 0x746c5c, dark: 0xa09788)

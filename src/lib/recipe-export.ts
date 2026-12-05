@@ -254,7 +254,7 @@ h3 { font: 600 .8rem/1.4 system-ui, sans-serif; letter-spacing: .1em; text-trans
 .notes { white-space: pre-wrap; }
 article { border-top: 1px solid #d8d1c3; padding-top: 2rem; margin-top: 2rem; }
 nav ol { columns: 2; padding-left: 1.2rem; }
-a { color: #2f6f4e; }
+a { color: #0e6660; }
 @media print { body { background: #fff; } article { break-before: page; border: 0; margin: 0; } nav { display: none; } }
 </style>
 </head>
