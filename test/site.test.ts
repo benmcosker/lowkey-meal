@@ -28,10 +28,10 @@ describe("the site's public face", () => {
   });
 
   it("knows its own address, without a trailing slash", () => {
-    expect(siteUrl({ BETTER_AUTH_URL: "https://trivetbox.com/" })).toBe(
-      "https://trivetbox.com",
+    expect(siteUrl({ BETTER_AUTH_URL: "https://lowkeymeal.com/" })).toBe(
+      "https://lowkeymeal.com",
     );
-    expect(siteUrl({})).toBe("https://trivetbox.com");
+    expect(siteUrl({})).toBe("https://lowkeymeal.com");
   });
 
   it("is indexed only in production", () => {
@@ -49,9 +49,9 @@ describe("the site's public face", () => {
   });
 
   it("lists only the pages anyone can read", () => {
-    vi.stubEnv("BETTER_AUTH_URL", "https://trivetbox.com");
+    vi.stubEnv("BETTER_AUTH_URL", "https://lowkeymeal.com");
     expect(sitemap().map((e) => e.url)).toEqual(
-      PUBLIC_PATHS.map((p) => `https://trivetbox.com${p === "/" ? "" : p}`),
+      PUBLIC_PATHS.map((p) => `https://lowkeymeal.com${p === "/" ? "" : p}`),
     );
   });
 });

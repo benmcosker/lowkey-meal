@@ -51,7 +51,7 @@ export default async function TermsPage() {
       </Typography>
       <Typography color="text.secondary" sx={{ mb: 3 }}>
         {APP_NAME} is a recipe library, weekly meal planner and shopping list
-        for households, on the web at trivetbox.com and as an iPhone app. It is
+        for households, on the web at lowkeymeal.com and as an iPhone app. It is
         run by {COPYRIGHT_AGENT.name} (&ldquo;we&rdquo;). By using {APP_NAME}{" "}
         you agree to these terms and to the{" "}
         <Link href="/privacy">privacy policy</Link>.
@@ -276,7 +276,7 @@ export default async function TermsPage() {
         The iPhone app can leave Apple&apos;s App Store, whether Apple removes
         it or we do. An app already installed may keep working for a time but
         will stop being updated. {APP_NAME} itself stays available in a web
-        browser at trivetbox.com for as long as the service runs, with the same
+        browser at lowkeymeal.com for as long as the service runs, with the same
         account and everything in it.
       </Typography>
       <Typography sx={{ mb: 1 }}>

@@ -13,7 +13,7 @@ import { withSigningKeyRetry } from "@/lib/mcp/signing-keys";
 import { reportError } from "@/lib/report-error";
 
 /**
- * Lowkey Meal's MCP endpoint, https://trivetbox.com/api/mcp (MCP-PLAN.md).
+ * Lowkey Meal's MCP endpoint, https://lowkeymeal.com/api/mcp (MCP-PLAN.md).
  *
  * Streamable HTTP, stateless: each request builds a server for the person the
  * access token belongs to, answers, and is done, so it runs on Vercel's

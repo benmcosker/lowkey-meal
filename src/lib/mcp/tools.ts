@@ -369,7 +369,7 @@ export async function addToListTool(
 }
 
 /**
- * A trivetbox.com link that opens Add a recipe already reading a page.
+ * A lowkeymeal.com link that opens Add a recipe already reading a page.
  * Saves nothing: the person reviews the recipe and saves it themselves.
  */
 export function importRecipeLinkTool(input: { url: string }) {

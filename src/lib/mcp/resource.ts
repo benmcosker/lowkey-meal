@@ -11,7 +11,7 @@
 export function siteOrigin(
   env: Record<string, string | undefined> = process.env,
 ): string {
-  return (env.BETTER_AUTH_URL ?? "https://trivetbox.com").replace(/\/+$/, "");
+  return (env.BETTER_AUTH_URL ?? "https://lowkeymeal.com").replace(/\/+$/, "");
 }
 
 /** `https://trivetbox.com/api/mcp`, or the local equivalent in development. */

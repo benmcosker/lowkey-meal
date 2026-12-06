@@ -49,7 +49,7 @@ export function useWayBack(): WayBack | null {
 
 /** "Back to results" when the list was a search, else "Back to recipes". */
 export function wayBackLabel(listHref: string): string {
-  const params = new URL(listHref, "https://trivetbox.com").searchParams;
+  const params = new URL(listHref, "https://lowkeymeal.com").searchParams;
   return params.get("q")?.trim() ? "Back to results" : "Back to recipes";
 }
 

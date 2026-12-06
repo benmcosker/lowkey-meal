@@ -99,8 +99,11 @@ preview is actually pointed at.
 
 ## 3b. The production domain
 
-`trivetbox.com`, bought through Vercel so the DNS is configured by Vercel and
-there is nothing to maintain elsewhere.
+`lowkeymeal.com`. It is registered at Wix, with its nameservers pointed at
+Vercel, so the DNS is configured in Vercel. The app was `trivetbox.com` until
+December 2026; that domain still points at the project, and `next.config.ts`
+redirects it to the new one (see below), so nothing saved under the old name
+ends in a 404.
 
 **The bare apex is the production domain; `www` redirects into it.** Vercel sets
 this up the other way round by default, and it was deliberately flipped. Do not
@@ -130,6 +133,15 @@ Do not reach for `trustedOrigins` here. Accepting requests from the old host
 would stop the error while keeping the retired brand serving the app, which is
 preserving the problem rather than fixing it. `trustedOrigins` is for hostnames
 the app genuinely intends to answer on.
+
+**The old domain.** `trivetbox.com` redirects (307) to `lowkeymeal.com` for
+browsers, with three exceptions: `/api/` and `/.well-known/`, so password-reset
+links already in inboxes and the Apple site association file keep working, and
+the iPhone app itself (its user agent carries `TrivetApp`), because a build from
+before the move has the old domain as its home. `SITE_ORIGINS` in `site.ts`
+keeps both domains trusted for sign-in for the same reason. When no build with
+the old home is left, drop the app exception, make the redirect permanent, and
+drop the old origins.
 
 Changing the domain means changing `BETTER_AUTH_URL` to match and redeploying -
 Vercel snapshots environment variables at build time, so editing the value alone
