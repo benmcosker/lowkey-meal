@@ -303,7 +303,7 @@ struct ShareSheetView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                TrivetMark()
+                LowkeyMark()
                     .frame(width: 44, height: 44)
                     .accessibilityLabel("Lowkey Meal")
 
@@ -542,26 +542,89 @@ nonisolated private let muted = dynamic(light: 0x746c5c, dark: 0xa09788)
 nonisolated private let raised = dynamic(light: 0xefe9dc, dark: 0x1f1a13)
 nonisolated private let divider = dynamic(light: 0xded7c8, dark: 0x2e2820)
 
-/// The Trivet mark, as drawn in the app's ContentView.swift.
-struct TrivetMark: View {
+/// Lowkey Meal's mark, a copy of `LowkeyMark` in the app's ContentView.swift
+/// (an extension cannot use the app's code). If either changes, change both.
+///
+/// Drawn as the launch screen's LaunchMark image draws it: 172/216 of the
+/// frame wide and centred, so the opening screen takes over from the launch
+/// screen without a jump. The paths are the SVG's own, in its 81.4 x 41.05
+/// viewBox; if the mark changes, redraw them and the LaunchMark and AppIcon
+/// PNGs together.
+struct LowkeyMark: View {
+    /// Turn one half off to let the caller draw it, so it can move.
+    var drawsPan = true
+    var drawsKey = true
+
     var body: some View {
+        // Plain copies for the drawing closure, which runs off the main actor.
+        let pan = drawsPan
+        let key = drawsKey
         Canvas { context, size in
-            let s = min(size.width, size.height) / 32
-            func point(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: x * s, y: y * s) }
-            let line = StrokeStyle(lineWidth: 3.2 * s, lineCap: .round)
-
-            let ring = Path(ellipseIn: CGRect(x: 7 * s, y: 7 * s, width: 18 * s, height: 18 * s))
-            var legs = Path()
-            legs.move(to: point(16, 25)); legs.addLine(to: point(16, 29.2))
-            legs.move(to: point(8.2, 11.5)); legs.addLine(to: point(4.5, 9.4))
-            legs.move(to: point(23.8, 11.5)); legs.addLine(to: point(27.5, 9.4))
-
-            context.stroke(ring, with: .color(green), style: line)
-            context.stroke(legs, with: .color(green), style: line)
-            context.fill(
-                Path(ellipseIn: CGRect(x: 12.5 * s, y: 12.5 * s, width: 7 * s, height: 7 * s)),
-                with: .color(clay)
-            )
+            let side = min(size.width, size.height)
+            let scale = side * 172 / 216 / markSize.width
+            let place = CGAffineTransform(
+                translationX: (size.width - markSize.width * scale) / 2,
+                y: (size.height - markSize.height * scale) / 2
+            ).scaledBy(x: scale, y: scale)
+            if pan { context.fill(markPan.applying(place), with: .color(green)) }
+            if key { context.fill(markKey.applying(place), with: .color(markOrange)) }
         }
     }
 }
+
+nonisolated private let markSize = CGSize(width: 81.4, height: 41.05)
+/// The key is the same orange in light and dark, as in mark-dark.svg.
+nonisolated private let markOrange = dynamic(light: 0xef6f2e, dark: 0xef6f2e)
+
+nonisolated private let markPan: Path = {
+    var path = Path()
+    path.move(to: CGPoint(x: 71.93, y: 40.83))
+    path.addLine(to: CGPoint(x: 31.26, y: 30.7))
+    path.addCurve(to: CGPoint(x: 26.78, y: 23.82), control1: CGPoint(x: 28.14, y: 29.93), control2: CGPoint(x: 26, y: 27.02))
+    path.addLine(to: CGPoint(x: 28.12, y: 18.36))
+    path.addLine(to: CGPoint(x: 2.07, y: 11.14))
+    path.addCurve(to: CGPoint(x: 0.18, y: 9.35), control1: CGPoint(x: 1.11, y: 10.87), control2: CGPoint(x: 0.45, y: 10.12))
+    path.addCurve(to: CGPoint(x: 0.54, y: 6.62), control1: CGPoint(x: -0.16, y: 8.4), control2: CGPoint(x: -0.01, y: 7.45))
+    path.addCurve(to: CGPoint(x: 3.83, y: 5.47), control1: CGPoint(x: 1.22, y: 5.59), control2: CGPoint(x: 2.55, y: 5.01))
+    path.addLine(to: CGPoint(x: 28.95, y: 14.46))
+    path.addLine(to: CGPoint(x: 81.4, y: 27.55))
+    path.addLine(to: CGPoint(x: 79.18, y: 36.56))
+    path.addCurve(to: CGPoint(x: 71.93, y: 40.83), control1: CGPoint(x: 78.37, y: 39.81), control2: CGPoint(x: 75.17, y: 41.74))
+    path.closeSubpath()
+    return path
+}()
+
+/// Two subpaths: the key, and the hole in its bow.
+nonisolated private let markKey: Path = {
+    var path = Path()
+    path.move(to: CGPoint(x: 47.29, y: 5.5))
+    path.addLine(to: CGPoint(x: 47.59, y: 6.76))
+    path.addLine(to: CGPoint(x: 49.35, y: 6.41))
+    path.addCurve(to: CGPoint(x: 49.03, y: 4.14), control1: CGPoint(x: 49.28, y: 5.6), control2: CGPoint(x: 48.97, y: 4.87))
+    path.addCurve(to: CGPoint(x: 50.92, y: 3.53), control1: CGPoint(x: 49.07, y: 3.61), control2: CGPoint(x: 50.57, y: 3.32))
+    path.addCurve(to: CGPoint(x: 51.3, y: 4.17), control1: CGPoint(x: 51.12, y: 3.66), control2: CGPoint(x: 51.25, y: 3.89))
+    path.addLine(to: CGPoint(x: 52, y: 7.77))
+    path.addLine(to: CGPoint(x: 63.16, y: 5.58))
+    path.addCurve(to: CGPoint(x: 67.45, y: 0.19), control1: CGPoint(x: 63.15, y: 3.07), control2: CGPoint(x: 65.12, y: 0.77))
+    path.addCurve(to: CGPoint(x: 73.02, y: 1.65), control1: CGPoint(x: 69.52, y: -0.32), control2: CGPoint(x: 71.53, y: 0.22))
+    path.addCurve(to: CGPoint(x: 74.27, y: 8.13), control1: CGPoint(x: 74.75, y: 3.31), control2: CGPoint(x: 75.24, y: 5.9))
+    path.addCurve(to: CGPoint(x: 68.85, y: 11.6), control1: CGPoint(x: 73.38, y: 10.18), control2: CGPoint(x: 71.21, y: 11.66))
+    path.addCurve(to: CGPoint(x: 67.05, y: 11.3), control1: CGPoint(x: 68.17, y: 11.58), control2: CGPoint(x: 67.63, y: 11.54))
+    path.addCurve(to: CGPoint(x: 63.7, y: 8.16), control1: CGPoint(x: 65.58, y: 10.7), control2: CGPoint(x: 64.36, y: 9.74))
+    path.addLine(to: CGPoint(x: 45.64, y: 11.69))
+    path.addCurve(to: CGPoint(x: 44.08, y: 11.18), control1: CGPoint(x: 44.95, y: 11.82), control2: CGPoint(x: 44.43, y: 11.71))
+    path.addCurve(to: CGPoint(x: 44.16, y: 9.53), control1: CGPoint(x: 43.74, y: 10.68), control2: CGPoint(x: 43.65, y: 10.01))
+    path.addCurve(to: CGPoint(x: 45.6, y: 8.97), control1: CGPoint(x: 44.53, y: 9.17), control2: CGPoint(x: 45.01, y: 9.05))
+    path.addLine(to: CGPoint(x: 45.1, y: 6.18))
+    path.addCurve(to: CGPoint(x: 45.2, y: 5.35), control1: CGPoint(x: 45.05, y: 5.89), control2: CGPoint(x: 44.99, y: 5.62))
+    path.addCurve(to: CGPoint(x: 47.29, y: 5.5), control1: CGPoint(x: 45.41, y: 5.08), control2: CGPoint(x: 47.07, y: 4.58))
+    path.closeSubpath()
+    path.move(to: CGPoint(x: 70.9, y: 8.34))
+    path.addCurve(to: CGPoint(x: 72.09, y: 5.19), control1: CGPoint(x: 71.88, y: 7.57), control2: CGPoint(x: 72.32, y: 6.38))
+    path.addCurve(to: CGPoint(x: 70.12, y: 2.83), control1: CGPoint(x: 71.91, y: 4.21), control2: CGPoint(x: 71.2, y: 3.22))
+    path.addCurve(to: CGPoint(x: 65.97, y: 4.7), control1: CGPoint(x: 68.41, y: 2.2), control2: CGPoint(x: 66.63, y: 2.98))
+    path.addCurve(to: CGPoint(x: 68.47, y: 8.98), control1: CGPoint(x: 65.27, y: 6.52), control2: CGPoint(x: 66.46, y: 8.66))
+    path.addCurve(to: CGPoint(x: 70.9, y: 8.34), control1: CGPoint(x: 69.29, y: 9.11), control2: CGPoint(x: 70.25, y: 8.85))
+    path.closeSubpath()
+    return path
+}()

@@ -73,11 +73,12 @@ the offline shopping list ships.
 
 ## Launch and opening
 
-The launch screen is the paper colour with the Trivet mark (`UILaunchScreen` in
+The launch screen is the paper colour with Laura's pan-and-key mark (`UILaunchScreen` in
 `Info.plist`, assets `LaunchBackground` and `LaunchMark`, light and dark). The
-mark PNGs are drawn from the same SVG as the app icon; redraw them if it
-changes. Until the first page loads, `OpeningView` in `ContentView.swift` shows
-the mark in the same place with its centre simmering, then _Opening your
+mark PNGs are drawn from `public/brand/mark.svg` (and `mark-dark.svg`); redraw
+them if it changes. Until the first page loads, `OpeningView` in `ContentView.swift` shows
+the mark in the same place (`LowkeyMark`, the SVG's paths drawn in code)
+with its key gently lifting and settling, then _Opening your
 kitchen_, then after eight seconds a Try again. See
 `design_handoff_trivet_loading/`.
 
@@ -110,7 +111,7 @@ the sheet's states are drawn in `design_handoff_trivet_share/`).
   `TrivetShare/SharedLink.swift` must match `src/lib/social-links.ts`.
 - The App Group name appears in both `.entitlements` files,
   `SharedLink.appGroup` and `PendingShare.appGroup`; all four must match.
-- The extension is a separate program, so the palette and the Trivet mark are
+- The extension is a separate program, so the palette and `LowkeyMark` are
   copied into `ShareViewController.swift`. If either changes, change both.
 - Its build number must match the app's (`CURRENT_PROJECT_VERSION` on both
   targets), or App Store Connect rejects the upload.
@@ -123,10 +124,10 @@ words being read.
 
 ## App icon
 
-`TrivetBox/Assets.xcassets/AppIcon.appiconset/AppIcon.png`, drawn from
-`ios/app-icon.svg`: the site's own mark (`src/app/icon.svg`) on a full-bleed
-green square, since iOS rounds the corners itself. It must stay 1024 x 1024
-with no transparency, or App Store Connect rejects the upload.
+`TrivetBox/Assets.xcassets/AppIcon.appiconset/AppIcon.png`: Laura's mark
+(`public/brand/mark.svg`) on a full-bleed square, since iOS rounds the corners
+itself. It must stay 1024 x 1024 with no transparency, or App Store Connect
+rejects the upload.
 
 ## Links open in the app
 
