@@ -113,7 +113,7 @@ export async function deleteAccount(userId: string): Promise<void> {
   );
 }
 
-/** One of Trivet's own stored files, rather than a photo on another site. */
+/** One of Low Key Meal's own stored files, rather than a photo on another site. */
 function isStored(url: string): boolean {
   return (
     url.startsWith("/uploads/") || url.includes(".blob.vercel-storage.com/")

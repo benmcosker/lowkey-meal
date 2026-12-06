@@ -9,7 +9,7 @@ import { getCurrentUser } from "@/lib/session";
 import { SITE_NAME, isTrivetApp } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Not found · Trivet",
+  title: "Not found · Low Key Meal",
 };
 
 /**
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
  */
 export default async function NotFound() {
   const signedIn = Boolean(await getCurrentUser());
-  // "What Trivet is" goes to `/`, which sends the app straight to Sign in -
+  // "What Low Key Meal is" goes to `/`, which sends the app straight to Sign in -
   // so inside the app it would be a second Sign in button.
   const inApp = isTrivetApp((await headers()).get("user-agent"));
 
@@ -100,7 +100,7 @@ export default async function NotFound() {
             </LinkButton>
             {inApp ? null : (
               <LinkButton href="/" size="large" sx={{ px: 0 }}>
-                What Trivet is
+                What Low Key Meal is
               </LinkButton>
             )}
           </>

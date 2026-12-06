@@ -503,7 +503,7 @@ export function UploadWorkflow({
   /*
    * Take what the share sheet left with the app, once, and read it. The app
    * forgets it only after every file has arrived, so a page that fails here
-   * leaves it waiting for the next time Trivet comes forward.
+   * leaves it waiting for the next time Low Key Meal comes forward.
    */
   const sharedTaken = useRef(false);
   useEffect(() => {
@@ -519,7 +519,7 @@ export function UploadWorkflow({
         item = await takeSharedItem(bridge);
       } catch {
         setError(
-          "What you shared didn't come through. Share it to Trivet again, or add it below.",
+          "What you shared didn't come through. Share it to Low Key Meal again, or add it below.",
         );
         return;
       }
@@ -1211,7 +1211,7 @@ function HandoffNote({ handoff }: { handoff: Handoff }) {
       ) : (
         <>
           {site} is one of a few sites that only answer a real browser, so there
-          was nothing for Trivet to read.
+          was nothing for Low Key Meal to read.
         </>
       )}{" "}
       Open it yourself, print the page to a PDF — choose Print, then Save as PDF

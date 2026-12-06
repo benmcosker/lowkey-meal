@@ -36,7 +36,7 @@ final class PrintBridge: NSObject, WKScriptMessageHandler {
 
         let info = UIPrintInfo(dictionary: nil)
         info.outputType = .general
-        info.jobName = webView.title ?? "Trivet"
+        info.jobName = webView.title ?? "Low Key Meal"
 
         let controller = UIPrintInteractionController.shared
         controller.printInfo = info

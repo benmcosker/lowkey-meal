@@ -48,7 +48,7 @@ describe.skipIf(!hasDb)("reviews", () => {
           stars: 1,
           body: "Shit recipe",
         }),
-      ).rejects.toThrow("language Trivet doesn't publish");
+      ).rejects.toThrow("language Low Key Meal doesn't publish");
       expect(await getReviewSummary(recipeId, householdId)).toEqual({
         average: null,
         count: 0,

@@ -142,7 +142,7 @@ export function SuggestDinnersDialog<T extends RankableRecipe>({
               color: "text.secondary",
             }}
           >
-            Nothing to pick from yet. Trivet picks from recipes sorted as
+            Nothing to pick from yet. Low Key Meal picks from recipes sorted as
             dinners.
           </Typography>
         ) : (

@@ -126,7 +126,9 @@ describe("describeExchange", () => {
       JSON.stringify({
         jsonrpc: "2.0",
         id: null,
-        error: { message: "This assistant is no longer connected to Trivet." },
+        error: {
+          message: "This assistant is no longer connected to Low Key Meal.",
+        },
       }),
     );
     expect(row).toMatchObject({
@@ -135,7 +137,7 @@ describe("describeExchange", () => {
       arguments: null,
       status: 403,
       outcome: "refused",
-      detail: "This assistant is no longer connected to Trivet.",
+      detail: "This assistant is no longer connected to Low Key Meal.",
     });
   });
 

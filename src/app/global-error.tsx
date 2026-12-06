@@ -44,8 +44,8 @@ export default function GlobalError({
             Something went wrong.
           </h1>
           <p style={{ fontSize: 17, lineHeight: 1.5, margin: "0 0 24px" }}>
-            Trivet hit a problem it could not recover from, and it has been
-            reported. Reloading usually puts it right.
+            Low Key Meal hit a problem it could not recover from, and it has
+            been reported. Reloading usually puts it right.
           </p>
           {/* A plain anchor: a full reload, not a move within a broken app. */}
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
@@ -59,7 +59,7 @@ export default function GlobalError({
               textTransform: "uppercase",
             }}
           >
-            Reload Trivet
+            Reload Low Key Meal
           </a>
         </main>
       </body>

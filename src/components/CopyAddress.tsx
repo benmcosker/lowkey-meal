@@ -7,7 +7,7 @@ import { useState } from "react";
 import { fonts } from "@/theme/theme";
 
 /**
- * Trivet's address for AI assistants, with a Copy button: the one thing a
+ * Low Key Meal's address for AI assistants, with a Copy button: the one thing a
  * person has to paste into their assistant (MCP-PLAN.md). Drawn on the
  * assistants board (https://claude.ai/artifact/GroZmtNXWFLMiFvP7jNn6b).
  *
@@ -52,7 +52,7 @@ export function CopyAddress({
         type="text"
         readOnly
         value={address}
-        aria-label="Trivet's address for assistants"
+        aria-label="Low Key Meal's address for assistants"
         onFocus={(event: React.FocusEvent<HTMLInputElement>) =>
           event.currentTarget.select()
         }

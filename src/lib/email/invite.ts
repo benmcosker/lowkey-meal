@@ -15,7 +15,7 @@ export type InviteEmailKind = "family" | "outside";
  * person they know sent it.
  *
  * So it leads with that person's name rather than the product's: "Ben invited
- * you" is a message, "You've been invited to Trivet" is a newsletter, and the
+ * you" is a message, "You've been invited to Low Key Meal" is a newsletter, and the
  * second is the one that gets filtered. It says what joining actually does,
  * because the two kinds of invite do very different things - one hands over a
  * household's whole library, the other starts an empty one - and somebody

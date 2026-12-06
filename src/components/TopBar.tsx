@@ -36,45 +36,29 @@ const chromeText = {
  * boundary. Only the serialisable parts of the user are handed in.
  */
 /**
- * The mark: a ring on three legs, holding a dish.
- *
- * Inline rather than an <img> to `icon.svg`, for the same reason the
- * placeholder was two CSS circles: it inherits the palette, so the dark
- * scheme needs no second asset. `currentColor` carries the ring and legs;
- * the hub is explicit because it is the one part that does not follow the
- * text colour.
- *
- * Round caps on the legs are the only soft ends in the identity. They
- * describe feet; everything else here is square by rule.
+ * The logo lockup: the pan with its key above the name (one file). Plain <picture>
+ * elements rather than inline SVG so the dark scheme swaps files with the
+ * browser's own media query and nothing is handed across the RSC boundary.
+ * The files are Laura's outlines in `public/brand`.
  */
-function TrivetMark({ size = 26 }: { size?: number }) {
+function Logo() {
   return (
     <Box
-      component="svg"
-      viewBox="0 0 100 100"
-      aria-hidden
-      sx={{
-        width: size,
-        height: size,
-        flexShrink: 0,
-        fill: "none",
-        color: "primary.main",
-      }}
+      component="span"
+      sx={{ display: "flex", alignItems: "center", gap: "10px" }}
     >
-      <circle cx="50" cy="50" r="30" stroke="currentColor" strokeWidth="10" />
-      <path
-        d="M50 80V95 M24 35 11 27.5 M76 35 89 27.5"
-        stroke="currentColor"
-        strokeWidth="10"
-        strokeLinecap="round"
-      />
-      <Box
-        component="circle"
-        cx="50"
-        cy="50"
-        r="11"
-        sx={{ fill: "secondary.main" }}
-      />
+      <picture>
+        <source
+          media="(prefers-color-scheme: dark)"
+          srcSet="/brand/wordmark-dark.svg"
+        />
+        <img
+          src="/brand/wordmark.svg"
+          alt="Low Key Meal"
+          width={96}
+          height={29}
+        />
+      </picture>
     </Box>
   );
 }
@@ -138,7 +122,7 @@ export function TopBar({
         <Box
           component="a"
           href="/"
-          aria-label="Trivet, home"
+          aria-label="Low Key Meal, home"
           sx={{
             display: "flex",
             alignItems: "center",
@@ -149,25 +133,7 @@ export function TopBar({
             order: 1,
           }}
         >
-          <TrivetMark />
-          <Box
-            component="span"
-            sx={{
-              fontFamily: fonts.serif,
-              fontSize: 23,
-              letterSpacing: "-0.015em",
-              color: "text.primary",
-              whiteSpace: "nowrap",
-            }}
-          >
-            {/*
-              Set plainly: "Meal Magic" was two words and took a roman/italic
-              split, and one word has nothing to split. The mark itself - this
-              and the placeholder device above it - is a design job of its own
-              rather than something to improvise during a rename.
-            */}
-            Trivet
-          </Box>
+          <Logo />
         </Box>
 
         {userName ? (
@@ -297,7 +263,7 @@ export function TopBar({
            * flexGrow spacer that used to stand in for the nav - so both
            * defaulted to `order: 0` and sorted ahead of the wordmark's
            * `order: 1`. The spacer then grew, and the signed-out header read
-           * "Sign in | Trivet", right-aligned, with the wordmark second.
+           * "Sign in | Low Key Meal", right-aligned, with the wordmark second.
            */
           <Button
             component={Link}

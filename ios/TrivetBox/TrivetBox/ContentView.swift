@@ -474,7 +474,7 @@ struct OpeningView: View {
                     .opacity(showLine ? 1 : 0)
                 }
                 .accessibilityElement(children: .contain)
-                .accessibilityLabel("Opening Trivet")
+                .accessibilityLabel("Opening Low Key Meal")
         }
         // Centred on the whole screen, as the launch screen centres its image.
         .ignoresSafeArea()
@@ -504,7 +504,7 @@ struct NoConnectionView: View {
         VStack(alignment: .leading, spacing: 0) {
             TrivetMark()
                 .frame(width: 56, height: 56)
-                .accessibilityLabel("Trivet")
+                .accessibilityLabel("Low Key Meal")
             Text("No connection yet")
                 .font(.system(size: 40, design: .serif))
                 .foregroundStyle(ink)
@@ -513,7 +513,7 @@ struct NoConnectionView: View {
                 .fill(ink)
                 .frame(height: 1)
                 .padding(.top, 18)
-            Text("Trivet needs a connection to open. Check your signal or Wi-Fi, then try again.")
+            Text("Low Key Meal needs a connection to open. Check your signal or Wi-Fi, then try again.")
                 .font(.system(size: 18, design: .serif))
                 .foregroundStyle(softInk)
                 .lineSpacing(4)

@@ -111,7 +111,7 @@ describe("looksLikeImpersonation", () => {
   });
 
   it("reads the claim from the name loosely", () => {
-    expect(claimedAssistant("ChatGPT for Trivet")).toBe("ChatGPT");
+    expect(claimedAssistant("ChatGPT for Low Key Meal")).toBe("ChatGPT");
     expect(claimedAssistant("chat gpt")).toBe("ChatGPT");
     expect(claimedAssistant("gemini")).toBe("Gemini");
     expect(claimedAssistant("Google")).toBe("Gemini");

@@ -3,7 +3,7 @@ import { z } from "zod";
 
 /**
  * Ready-made asks (MCP-PLAN.md, phase 4): MCP prompts, which an assistant
- * shows in its prompt menu once Trivet is connected (in Claude, under +).
+ * shows in its prompt menu once Low Key Meal is connected (in Claude, under +).
  * Each is only a starting message in the person's voice, naming the tools to
  * use; the person can edit it before sending, and the tools enforce the
  * rules whatever it says.
@@ -23,7 +23,7 @@ export function registerPrompts(server: McpServer, canPlan: boolean) {
     {
       title: "Plan my week",
       description:
-        "Suggest dinners for the open evenings of a week from your Trivet library, with anything you'd like taken into account.",
+        "Suggest dinners for the open evenings of a week from your Low Key Meal library, with anything you'd like taken into account.",
       argsSchema: {
         week: z
           .string()
@@ -40,13 +40,13 @@ export function registerPrompts(server: McpServer, canPlan: boolean) {
     ({ week, wishes }) => {
       const which = week?.trim() || "next";
       const lines = [
-        `Help me plan ${/^\d{4}-\d{2}-\d{2}$/.test(which) ? `the week of ${which}` : `${which} week`} in Trivet.`,
+        `Help me plan ${/^\d{4}-\d{2}-\d{2}$/.test(which) ? `the week of ${which}` : `${which} week`} in Low Key Meal.`,
         "Look at what's already planned with get_week, then use suggest_dinners for the open evenings, and search_recipes if my wishes call for something it didn't pick.",
         wishes?.trim() ? `Take this into account: ${wishes.trim()}` : "",
         "Show me the week as a short list, a day per line, with each dish's time and why it fits.",
         canPlan
           ? "Ask me before planning anything. Once I've agreed, plan them with plan_dinner and tell me what's new on the shopping list."
-          : "Don't plan anything; I'll add the ones I like in Trivet.",
+          : "Don't plan anything; I'll add the ones I like in Low Key Meal.",
       ];
       return ask(lines.filter(Boolean).join("\n"));
     },
@@ -57,7 +57,7 @@ export function registerPrompts(server: McpServer, canPlan: boolean) {
     {
       title: "What can I make with…",
       description:
-        "Dishes from your Trivet library that use an ingredient you have.",
+        "Dishes from your Low Key Meal library that use an ingredient you have.",
       argsSchema: {
         ingredient: z
           .string()
@@ -68,7 +68,7 @@ export function registerPrompts(server: McpServer, canPlan: boolean) {
       ask(
         [
           `What can I make with ${ingredient.trim()}?`,
-          "Search my Trivet library for it with search_recipes (page through if there are more), and read the most promising with get_recipe.",
+          "Search my Low Key Meal library for it with search_recipes (page through if there are more), and read the most promising with get_recipe.",
           "Give me up to three, best first: the dish, how long it takes, and what else I'd need. If nothing uses it, suggest recipes that would work with a close stand-in, and say that's what they are.",
           canPlan
             ? "If I pick one, ask which day and plan it with plan_dinner."
@@ -83,7 +83,8 @@ export function registerPrompts(server: McpServer, canPlan: boolean) {
     "still_to_buy",
     {
       title: "What do I still need to buy?",
-      description: "This week's shopping list from Trivet, ready for the shop.",
+      description:
+        "This week's shopping list from Low Key Meal, ready for the shop.",
     },
     () =>
       ask(

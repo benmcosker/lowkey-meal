@@ -13,7 +13,7 @@ export type EmailMessage = {
   subject: string;
   /**
    * Who the mail says it is from, in front of the verified address. Defaults
-   * to the app's name. An invitation sets "Ben McOsker via Trivet", because a
+   * to the app's name. An invitation sets "Ben McOsker via Low Key Meal", because a
    * stranger trusts a person they know before they trust a product - see
    * `from.ts`. Only the name varies; the address never does.
    */

@@ -151,7 +151,7 @@ describe("the page", () => {
   it("has everything on the recipe, and no photos", () => {
     const page = toRecipePage([recipe()], "The McMullens", on);
     for (const text of [
-      "The McMullens: recipes from Trivet",
+      "The McMullens: recipes from Low Key Meal",
       "1 recipe, downloaded November 20, 2026",
       "Serves 4 · Prep 15 min · Cook 1 hr 15 min · Oven 400°F · Dinner",
       "1/2 cup flour, for dredging",

@@ -29,7 +29,7 @@ export function ConsentForm({
   canPlan,
 }: {
   assistant: string;
-  /** Where approving sends the person: the one fact Trivet can vouch for. */
+  /** Where approving sends the person: the one fact Low Key Meal can vouch for. */
   destination: Destination;
   /** Its name claims Claude, ChatGPT or Gemini, but it doesn't go there. */
   impersonating: boolean;
@@ -63,7 +63,7 @@ export function ConsentForm({
   return (
     <Box sx={{ maxWidth: 560 }}>
       <Typography sx={{ fontFamily: fonts.serif, fontSize: 20, mb: 3 }}>
-        {assistant} would like to use your Trivet.{" "}
+        {assistant} would like to use your Low Key Meal.{" "}
         <Link href="/assistants" sx={{ fontSize: "0.85em" }}>
           How this works
         </Link>
@@ -89,8 +89,8 @@ export function ConsentForm({
           <PaperNote label="Can't connect this">
             It calls itself {assistant}, but it doesn&apos;t send you back to{" "}
             {assistant}&apos;s own address. Anyone can give an assistant any
-            name, so Trivet won&apos;t connect it. Connect {assistant} from its
-            own settings instead.
+            name, so Low Key Meal won&apos;t connect it. Connect {assistant}{" "}
+            from its own settings instead.
           </PaperNote>
         </Box>
       ) : destination.kind === "other" ? (
@@ -98,7 +98,7 @@ export function ConsentForm({
           <PaperNote label="Check this first">
             This isn&apos;t Claude, ChatGPT or Gemini. Only connect it if you
             set it up yourself and know {destination.host}: whoever runs it will
-            see what you see in Trivet.
+            see what you see in Low Key Meal.
           </PaperNote>
         </Box>
       ) : null}
@@ -107,7 +107,7 @@ export function ConsentForm({
         <Typography>
           It will be able to <strong>see</strong> your household&apos;s recipes
           and the shared library, your week&apos;s plan, the shopping list and
-          the pantry - what you see in Trivet, and nothing more.
+          the pantry - what you see in Low Key Meal, and nothing more.
         </Typography>
         {canPlan ? (
           <FormControlLabel
@@ -122,9 +122,9 @@ export function ConsentForm({
         ) : null}
         <Typography color="text.secondary" variant="body2">
           It can never delete a recipe, change your household, save a recipe
-          without your review, or text anyone. Whatever it plans shows in Trivet
-          for you to undo, and you can disconnect it at any time from the
-          Household page.
+          without your review, or text anyone. Whatever it plans shows in Low
+          Key Meal for you to undo, and you can disconnect it at any time from
+          the Household page.
         </Typography>
       </Stack>
 

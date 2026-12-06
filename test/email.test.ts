@@ -28,9 +28,9 @@ describe("the reset email", () => {
   it("carries the link, and says the link is the point", () => {
     const { subject, text } = resetPasswordEmail({
       url: LINK,
-      brand: "Trivet",
+      brand: "Low Key Meal",
     });
-    expect(subject).toBe("Reset your Trivet password");
+    expect(subject).toBe("Reset your Low Key Meal password");
     expect(text).toContain(LINK);
   });
 
@@ -40,7 +40,7 @@ describe("the reset email", () => {
    * the window is stated, and stated in the units a person thinks in.
    */
   it("says how long it is good for, in hours", () => {
-    const { text } = resetPasswordEmail({ url: LINK, brand: "Trivet" });
+    const { text } = resetPasswordEmail({ url: LINK, brand: "Low Key Meal" });
     expect(text).toContain("1 hour");
     expect(text).not.toContain("3600");
   });
@@ -48,7 +48,7 @@ describe("the reset email", () => {
   it("switches to minutes when the window is under an hour", () => {
     const { text } = resetPasswordEmail({
       url: LINK,
-      brand: "Trivet",
+      brand: "Low Key Meal",
       ttlSeconds: 900,
     });
     expect(text).toContain("15 minutes");
@@ -60,7 +60,7 @@ describe("the reset email", () => {
    * ignoring it is safe, or it reads as a breach notice.
    */
   it("tells an unexpected recipient that nothing has happened", () => {
-    const { text } = resetPasswordEmail({ url: LINK, brand: "Trivet" });
+    const { text } = resetPasswordEmail({ url: LINK, brand: "Low Key Meal" });
     expect(text).toMatch(/if this was not you/i);
     expect(text).toMatch(/password stays as it is/i);
   });
@@ -162,7 +162,7 @@ describe("what is actually sent to Resend", () => {
 
     await resendSender.send({ to: "a@example.com", subject: "s", text: "t" });
 
-    expect(body().from).toBe('"Trivet" <info@trivetbox.com>');
+    expect(body().from).toBe('"Low Key Meal" <info@trivetbox.com>');
   });
 
   it("sends an invitation as the person who sent it", async () => {
@@ -173,10 +173,12 @@ describe("what is actually sent to Resend", () => {
       to: "a@example.com",
       subject: "s",
       text: "t",
-      fromName: "Ben McOsker via Trivet",
+      fromName: "Ben McOsker via Low Key Meal",
     });
 
-    expect(body().from).toBe('"Ben McOsker via Trivet" <info@trivetbox.com>');
+    expect(body().from).toBe(
+      '"Ben McOsker via Low Key Meal" <info@trivetbox.com>',
+    );
   });
 
   it("keeps the verified address when EMAIL_FROM already carries a name", async () => {
@@ -188,6 +190,6 @@ describe("what is actually sent to Resend", () => {
 
     await resendSender.send({ to: "a@example.com", subject: "s", text: "t" });
 
-    expect(body().from).toBe('"Trivet" <info@trivetbox.com>');
+    expect(body().from).toBe('"Low Key Meal" <info@trivetbox.com>');
   });
 });

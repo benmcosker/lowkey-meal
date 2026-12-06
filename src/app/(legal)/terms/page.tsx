@@ -124,12 +124,12 @@ export default async function TermsPage() {
         The shared library and reviews
       </Typography>
       <Typography sx={{ mb: 1 }}>
-        Every household sees Trivet&apos;s shared library, a set of base recipes
-        written for Trivet, alongside its own. Members can review the recipes
-        they can see. Reviews must be about cooking, and must not be offensive,
-        abusive, hateful, sexual, or copied from someone who has not given
-        permission. There is no tolerance for objectionable content or abusive
-        members.
+        Every household sees Low Key Meal&apos;s shared library, a set of base
+        recipes written for Low Key Meal, alongside its own. Members can review
+        the recipes they can see. Reviews must be about cooking, and must not be
+        offensive, abusive, hateful, sexual, or copied from someone who has not
+        given permission. There is no tolerance for objectionable content or
+        abusive members.
       </Typography>
       <Typography sx={{ mb: 1 }}>
         The recipes your household adds, with their photos, are private to your

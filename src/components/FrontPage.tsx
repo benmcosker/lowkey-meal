@@ -10,7 +10,7 @@ import { SITE_DESCRIPTION, SITE_NAME, siteUrl } from "@/lib/site";
 /**
  * What a visitor who is not signed in sees at trivetbox.com.
  *
- * Two readers. A person, who should learn in one screen what Trivet is and
+ * Two readers. A person, who should learn in one screen what Low Key Meal is and
  * find the way in. And the classifiers behind workplace web filters, which
  * decide what a site is from the words they can read on it: until this page
  * existed they found a redirect to a sign-in form, filed the site as unknown
@@ -24,11 +24,11 @@ import { SITE_DESCRIPTION, SITE_NAME, siteUrl } from "@/lib/site";
 const FEATURES = [
   {
     title: "Bring in any recipe",
-    body: "Photograph a recipe card or a cookbook page, paste a link, upload a PDF or share a caption from your phone. Trivet reads it into a recipe you can check and edit: ingredients, method, timings, oven temperature.",
+    body: "Photograph a recipe card or a cookbook page, paste a link, upload a PDF or share a caption from your phone. Low Key Meal reads it into a recipe you can check and edit: ingredients, method, timings, oven temperature.",
   },
   {
     title: "Plan the week together",
-    body: "One plan for the whole household. Pick dinners for the evenings ahead, or let Trivet suggest them from what you have not had for a while, what fits a weeknight and what everyone rated well.",
+    body: "One plan for the whole household. Pick dinners for the evenings ahead, or let Low Key Meal suggest them from what you have not had for a while, what fits a weeknight and what everyone rated well.",
   },
   {
     title: "The list writes itself",
@@ -138,7 +138,7 @@ export function FrontPage() {
         <Grid size={{ xs: 12, md: 5 }}>
           <Screenshot
             src="/front/plan.jpg"
-            alt="This week's dinners in Trivet, one evening per day"
+            alt="This week's dinners in Low Key Meal, one evening per day"
             preload
           />
         </Grid>
@@ -175,7 +175,7 @@ export function FrontPage() {
         <Grid size={{ xs: 12, md: 5 }} sx={{ order: { xs: 2, md: 1 } }}>
           <Screenshot
             src="/front/upload.jpg"
-            alt="Adding a recipe in Trivet from a photo, a PDF, a link or text"
+            alt="Adding a recipe in Low Key Meal from a photo, a PDF, a link or text"
           />
         </Grid>
         <Grid size={{ xs: 12, md: 7 }} sx={{ order: { xs: 1, md: 2 } }}>

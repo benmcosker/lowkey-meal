@@ -173,7 +173,10 @@ describe.skipIf(!hasDb)("sharing", () => {
     it("says so for an unknown address, your own household, and a hidden one", async () => {
       expect(
         await shareWithHousehold(stew, ours.householdId, "nobody@example.com"),
-      ).toEqual({ ok: false, error: "Nobody on Trivet has that address." });
+      ).toEqual({
+        ok: false,
+        error: "Nobody on Low Key Meal has that address.",
+      });
       expect(
         await shareWithHousehold(stew, ours.householdId, await emailOf(ours)),
       ).toEqual({ ok: false, error: "That address is in your own household." });
@@ -188,7 +191,10 @@ describe.skipIf(!hasDb)("sharing", () => {
           ours.householdId,
           await emailOf(friends),
         ),
-      ).toEqual({ ok: false, error: "Nobody on Trivet has that address." });
+      ).toEqual({
+        ok: false,
+        error: "Nobody on Low Key Meal has that address.",
+      });
     });
 
     it("leaves a household that hides the owner, though shared before", async () => {

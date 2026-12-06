@@ -1,5 +1,5 @@
 /**
- * Something shared to Trivet from the iPhone share sheet, handed to the upload
+ * Something shared to Low Key Meal from the iPhone share sheet, handed to the upload
  * page by the app rather than in the page's address.
  *
  * A link fits in `/upload?url=…`. Screenshots, photos and PDFs do not, and
@@ -103,39 +103,39 @@ export function readSharedSummary(raw: unknown): SharedSummary | null {
   return null;
 }
 
-/** The band's overline: `Shared to Trivet · 2 screenshots`. */
+/** The band's overline: `Shared to Low Key Meal · 2 screenshots`. */
 export function sharedLabel(summary: SharedSummary): string {
   const plural = (n: number, one: string) => `${n} ${one}${n === 1 ? "" : "s"}`;
   if (summary.pages) return `Scanned · ${plural(summary.pages, "page")}`;
   if (summary.kind === "text") {
     return summary.screenshots
-      ? `Shared to Trivet · ${plural(summary.screenshots, "screenshot")}`
-      : "Shared to Trivet · Some text";
+      ? `Shared to Low Key Meal · ${plural(summary.screenshots, "screenshot")}`
+      : "Shared to Low Key Meal · Some text";
   }
   if (summary.files[0].type === "application/pdf") {
-    return "Shared to Trivet · 1 PDF";
+    return "Shared to Low Key Meal · 1 PDF";
   }
-  return `Shared to Trivet · ${plural(summary.files.length, "photo")}`;
+  return `Shared to Low Key Meal · ${plural(summary.files.length, "photo")}`;
 }
 
 /** The band's sentence, while it is being read. */
 export function sharedSentence(summary: SharedSummary): string {
   if (summary.kind === "text") {
     return summary.screenshots || summary.pages
-      ? "Read on your phone. Trivet is turning the words into a recipe."
-      : "Trivet is turning it into a recipe.";
+      ? "Read on your phone. Low Key Meal is turning the words into a recipe."
+      : "Low Key Meal is turning it into a recipe.";
   }
   if (summary.files[0].type === "application/pdf") {
-    return "Trivet is reading it now.";
+    return "Low Key Meal is reading it now.";
   }
   if (summary.pages) {
     return summary.files.length === 1
-      ? "Trivet is reading the scan."
-      : "Trivet is reading the pages as one recipe.";
+      ? "Low Key Meal is reading the scan."
+      : "Low Key Meal is reading the pages as one recipe.";
   }
   return summary.files.length === 1
-    ? "Trivet is reading the photo."
-    : "Trivet is reading them as one recipe.";
+    ? "Low Key Meal is reading the photo."
+    : "Low Key Meal is reading them as one recipe.";
 }
 
 /** A file from the base64 the app sends. */

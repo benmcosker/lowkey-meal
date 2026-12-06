@@ -2,10 +2,10 @@
  * Rewriting the shared library's words, safely.
  *
  * Shared recipes are seen by every household, so their wording is the part of
- * Trivet with copyright exposure: a method copied from a meal-kit card or a
+ * Low Key Meal with copyright exposure: a method copied from a meal-kit card or a
  * cookbook is someone else's prose. Ingredients and quantities are facts and
  * stay as they are. What changes is a recipe's title, description, notes and
- * instructions, rewritten in Trivet's own words, each description ending
+ * instructions, rewritten in Low Key Meal's own words, each description ending
  * "Adapted from <source>" (except sources in `UNCREDITED_SOURCES`).
  *
  * The flow, and why it is three steps:

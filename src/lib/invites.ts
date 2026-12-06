@@ -107,9 +107,9 @@ export async function emailInvite(params: {
       householdName: params.householdName,
       expiresInDays: INVITE_TTL_DAYS,
     });
-    // "Ben McOsker via Trivet", the pattern person-initiated mail uses, so
+    // "Ben McOsker via Low Key Meal", the pattern person-initiated mail uses, so
     // the sender column names somebody the recipient knows. A blank name
-    // falls back to plain "Trivet" rather than "via Trivet" from nobody.
+    // falls back to plain "Low Key Meal" rather than "via Low Key Meal" from nobody.
     const inviter = params.inviterName.trim();
     const result = await getEmailSender().send({
       to: params.email,

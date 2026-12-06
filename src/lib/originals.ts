@@ -1,5 +1,5 @@
 /**
- * Clearing out stored files Trivet no longer keeps.
+ * Clearing out stored files Low Key Meal no longer keeps.
  *
  * Two kinds, both at public (if unguessable) addresses in the blob store:
  *
