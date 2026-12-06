@@ -5,7 +5,9 @@
 	<key>com.apple.developer.associated-domains</key>
 	<array>
 		<string>applinks:trivetbox.com</string>
+		<string>applinks:lowkeymeal.com</string>
 		<string>webcredentials:trivetbox.com</string>
+		<string>webcredentials:lowkeymeal.com</string>
 	</array>
 	<key>com.apple.security.application-groups</key>
 	<array>
