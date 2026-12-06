@@ -29,7 +29,7 @@ export function AiConsentGate({
   children,
 }: {
   agreed: boolean;
-  /** Something was shared to Low Key Meal and will be read once they agree. */
+  /** Something was shared to Lowkey Meal and will be read once they agree. */
   waiting: boolean;
   children: ReactNode;
 }) {
@@ -54,7 +54,7 @@ export function AiConsentGate({
   return (
     <Stack spacing={2}>
       {waiting ? (
-        <PaperNote label="Shared to Low Key Meal">
+        <PaperNote label="Shared to Lowkey Meal">
           Waiting until you agree, then read straight away.
         </PaperNote>
       ) : null}
@@ -67,11 +67,11 @@ export function AiConsentGate({
       <Card>
         <CardContent>
           <Typography variant="h2" sx={{ mb: 1 }}>
-            Before Low Key Meal reads a recipe for you
+            Before Lowkey Meal reads a recipe for you
           </Typography>
           <Stack spacing={1.5} sx={{ mb: 3, maxWidth: "62ch" }}>
             <Typography>
-              Low Key Meal reads recipes with Claude, an AI model made by
+              Lowkey Meal reads recipes with Claude, an AI model made by
               Anthropic. Whatever you add here (a photo, a PDF, a web page or
               text you paste) is sent to Anthropic to be read, and the recipe
               comes back for you to check before it is saved.

@@ -4,7 +4,7 @@
  *
  * Anyone can register an assistant and call it anything, "Claude" included,
  * and its name and website are whatever the registrant typed. The one thing
- * Low Key Meal can vouch for is the callback address the sign-in code goes to:
+ * Lowkey Meal can vouch for is the callback address the sign-in code goes to:
  * Better Auth only accepts a callback the assistant registered, and the
  * request carrying it is signed. So the consent screen names that address,
  * and says so plainly when it isn't one of the assistants people mean.
@@ -29,7 +29,7 @@ const KNOWN: { name: string; hosts: string[]; exact?: string[] }[] = [
 const LOCAL = new Set(["localhost", "127.0.0.1", "[::1]", "::1"]);
 
 export type Destination =
-  /** One of the assistants Low Key Meal supports, at its own address. */
+  /** One of the assistants Lowkey Meal supports, at its own address. */
   | { kind: "known"; host: string; assistant: string }
   /** A tool on the person's own computer: Claude Code, Cursor, an inspector. */
   | { kind: "local" }
@@ -61,7 +61,7 @@ export function destinationOf(redirectUri: string | undefined): Destination {
 
 /**
  * The name of a supported assistant that a registrant's chosen name claims
- * to be, if any: "Claude", "ChatGPT for Low Key Meal" and "gemini" all claim one.
+ * to be, if any: "Claude", "ChatGPT for Lowkey Meal" and "gemini" all claim one.
  */
 export function claimedAssistant(name: string): string | null {
   const lower = name.toLowerCase();

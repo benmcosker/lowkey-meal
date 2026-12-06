@@ -10,7 +10,7 @@ describe("fromAddress", () => {
   it("takes the address out of an EMAIL_FROM that already has a name", () => {
     // So setting a name in the environment later cannot override the name a
     // particular mail chose.
-    expect(fromAddress("Low Key Meal <info@trivetbox.com>")).toBe(
+    expect(fromAddress("Lowkey Meal <info@trivetbox.com>")).toBe(
       "info@trivetbox.com",
     );
   });
@@ -19,15 +19,15 @@ describe("fromAddress", () => {
 describe("fromHeader", () => {
   it("puts a display name in front of the verified address", () => {
     // The bug this exists for: a bare address showed in Gmail as "info".
-    expect(fromHeader("info@trivetbox.com", "Low Key Meal")).toBe(
-      '"Low Key Meal" <info@trivetbox.com>',
+    expect(fromHeader("info@trivetbox.com", "Lowkey Meal")).toBe(
+      '"Lowkey Meal" <info@trivetbox.com>',
     );
   });
 
   it("names the inviter on an invitation", () => {
     expect(
-      fromHeader("info@trivetbox.com", "Ben McOsker via Low Key Meal"),
-    ).toBe('"Ben McOsker via Low Key Meal" <info@trivetbox.com>');
+      fromHeader("info@trivetbox.com", "Ben McOsker via Lowkey Meal"),
+    ).toBe('"Ben McOsker via Lowkey Meal" <info@trivetbox.com>');
   });
 
   it("never changes the address, whatever the name says", () => {
@@ -71,8 +71,8 @@ describe("cleanDisplayName", () => {
   });
 
   it("leaves an ordinary name alone, accents and apostrophes included", () => {
-    expect(cleanDisplayName("Siobhán O'Brien via Low Key Meal")).toBe(
-      "Siobhán O'Brien via Low Key Meal",
+    expect(cleanDisplayName("Siobhán O'Brien via Lowkey Meal")).toBe(
+      "Siobhán O'Brien via Lowkey Meal",
     );
   });
 });

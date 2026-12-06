@@ -1,5 +1,5 @@
 /**
- * What Low Key Meal costs, in one place.
+ * What Lowkey Meal costs, in one place.
  *
  * The pricing page, the terms and `entitlements.ts` all read it. The price was
  * once written into the terms by hand and a correction missed the first merge,

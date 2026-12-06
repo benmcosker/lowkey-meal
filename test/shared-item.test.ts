@@ -62,26 +62,26 @@ describe("readSharedSummary", () => {
 describe("the band", () => {
   it("says what arrived", () => {
     expect(sharedLabel({ kind: "text", text: "x", screenshots: 2 })).toBe(
-      "Shared to Low Key Meal · 2 screenshots",
+      "Shared to Lowkey Meal · 2 screenshots",
     );
     expect(sharedLabel({ kind: "text", text: "x", screenshots: 1 })).toBe(
-      "Shared to Low Key Meal · 1 screenshot",
+      "Shared to Lowkey Meal · 1 screenshot",
     );
     expect(sharedLabel({ kind: "text", text: "x", screenshots: null })).toBe(
-      "Shared to Low Key Meal · Some text",
+      "Shared to Lowkey Meal · Some text",
     );
     expect(
       sharedLabel({
         kind: "files",
         files: [{ name: "a.pdf", type: "application/pdf", size: 1 }],
       }),
-    ).toBe("Shared to Low Key Meal · 1 PDF");
+    ).toBe("Shared to Lowkey Meal · 1 PDF");
     const photo = { name: "a.jpg", type: "image/jpeg", size: 1 };
     expect(sharedLabel({ kind: "files", files: [photo, photo, photo] })).toBe(
-      "Shared to Low Key Meal · 3 photos",
+      "Shared to Lowkey Meal · 3 photos",
     );
     expect(sharedSentence({ kind: "files", files: [photo, photo] })).toBe(
-      "Low Key Meal is reading them as one recipe.",
+      "Lowkey Meal is reading them as one recipe.",
     );
   });
 });
@@ -164,12 +164,12 @@ describe("a scanned card", () => {
       sharedLabel({ kind: "files", files: [photo, photo], pages: 2 }),
     ).toBe("Scanned · 2 pages");
     expect(sharedSentence({ kind: "files", files: [photo], pages: 1 })).toBe(
-      "Low Key Meal is reading the scan.",
+      "Lowkey Meal is reading the scan.",
     );
     expect(
       sharedSentence({ kind: "text", text: "x", screenshots: null, pages: 1 }),
     ).toBe(
-      "Read on your phone. Low Key Meal is turning the words into a recipe.",
+      "Read on your phone. Lowkey Meal is turning the words into a recipe.",
     );
   });
 });

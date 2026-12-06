@@ -14,7 +14,7 @@ export { REPORT_REASONS, type ReportTarget };
  *
  * Apple's guideline 1.2, for apps where people see each other's content: a
  * way to report objectionable content with a timely answer, and a way to
- * block an abusive user. Low Key Meal's shared content is the shared library and
+ * block an abusive user. Lowkey Meal's shared content is the shared library and
  * the reviews on it, and the people behind it are households, so a household
  * is what is hidden. See `HouseholdBlock` and `ContentReport` in the schema.
  */
@@ -181,7 +181,7 @@ async function tellAdmins(
   for (const address of to) {
     const result = await getEmailSender().send({
       to: address,
-      subject: "Low Key Meal: shared content reported",
+      subject: "Lowkey Meal: shared content reported",
       text,
     });
     if (!result.ok) reportError("[report] email failed:", result.error);

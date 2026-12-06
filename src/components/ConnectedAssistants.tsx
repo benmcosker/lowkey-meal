@@ -38,7 +38,7 @@ const linkSx = {
 } as const;
 
 /**
- * The AI assistants this person has connected to Low Key Meal (MCP-PLAN.md), each
+ * The AI assistants this person has connected to Lowkey Meal (MCP-PLAN.md), each
  * with a Disconnect that takes effect on its next request.
  *
  * Always drawn, unlike Hidden households: this is where people find out the
@@ -51,7 +51,7 @@ export function ConnectedAssistants({
   address,
 }: {
   assistants: ConnectedAssistant[];
-  /** Low Key Meal's MCP address, `/api/mcp` on this site. */
+  /** Lowkey Meal's MCP address, `/api/mcp` on this site. */
   address: string;
 }) {
   const router = useRouter();
@@ -89,7 +89,7 @@ export function ConnectedAssistants({
           Connected assistants
         </Typography>
         <Typography color="text.secondary" sx={{ mb: 2 }}>
-          They see what you see in Low Key Meal, and plan if you allowed it.
+          They see what you see in Lowkey Meal, and plan if you allowed it.
           Disconnecting one stops it at once.
         </Typography>
         <Stack divider={<Divider />}>

@@ -127,7 +127,7 @@ describe("describeExchange", () => {
         jsonrpc: "2.0",
         id: null,
         error: {
-          message: "This assistant is no longer connected to Low Key Meal.",
+          message: "This assistant is no longer connected to Lowkey Meal.",
         },
       }),
     );
@@ -137,7 +137,7 @@ describe("describeExchange", () => {
       arguments: null,
       status: 403,
       outcome: "refused",
-      detail: "This assistant is no longer connected to Low Key Meal.",
+      detail: "This assistant is no longer connected to Lowkey Meal.",
     });
   });
 

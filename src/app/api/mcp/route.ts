@@ -13,7 +13,7 @@ import { withSigningKeyRetry } from "@/lib/mcp/signing-keys";
 import { reportError } from "@/lib/report-error";
 
 /**
- * Low Key Meal's MCP endpoint, https://trivetbox.com/api/mcp (MCP-PLAN.md).
+ * Lowkey Meal's MCP endpoint, https://trivetbox.com/api/mcp (MCP-PLAN.md).
  *
  * Streamable HTTP, stateless: each request builds a server for the person the
  * access token belongs to, answers, and is done, so it runs on Vercel's
@@ -50,7 +50,7 @@ const protectedHandler = requireMcpAuth(
       // which would only send the assistant round the sign-in again.
       return refused(
         403,
-        "This assistant is no longer connected to Low Key Meal. Reconnect it from the assistant's settings.",
+        "This assistant is no longer connected to Lowkey Meal. Reconnect it from the assistant's settings.",
       );
     }
 
@@ -60,7 +60,7 @@ const protectedHandler = requireMcpAuth(
     if (!allowance.ok) {
       const response = refused(
         429,
-        "Low Key Meal has had a lot of requests from your assistants today. Try again tomorrow.",
+        "Lowkey Meal has had a lot of requests from your assistants today. Try again tomorrow.",
       );
       response.headers.set("retry-after", String(allowance.retryAfterSeconds));
       return response;
@@ -86,7 +86,7 @@ const protectedHandler = requireMcpAuth(
      * "Unsupported protocol version" (400) on every request.
      *
      * The default response shaping answers in plain JSON unless a tool sends
-     * something mid-call, which none of Low Key Meal's do. (`responseMode: "json"`
+     * something mid-call, which none of Lowkey Meal's do. (`responseMode: "json"`
      * would say the same but warns on every handler, which here is every
      * request.)
      */
@@ -132,7 +132,7 @@ function notOffered(): Response {
       error: {
         code: -32000,
         message:
-          "Low Key Meal answers each request over POST and keeps no stream or session open.",
+          "Lowkey Meal answers each request over POST and keeps no stream or session open.",
       },
       id: null,
     },

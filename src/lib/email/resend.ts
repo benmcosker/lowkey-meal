@@ -59,7 +59,7 @@ export const resendSender: EmailSender = {
     }
     // Every mail gets a display name, never a bare address: Gmail shows a
     // bare `info@trivetbox.com` as "info". Defaults to the app's name, so the
-    // reset mail reads "Low Key Meal" with nothing passed.
+    // reset mail reads "Lowkey Meal" with nothing passed.
     const from = fromHeader(emailFrom, fromName ?? APP_NAME);
 
     try {

@@ -1,5 +1,5 @@
 /**
- * Low Key Meal's designated agent for copyright notices, exactly as filed with the
+ * Lowkey Meal's designated agent for copyright notices, exactly as filed with the
  * US Copyright Office's DMCA Designated Agent Directory (November 2026).
  *
  * The law asks that the details on the service match the directory

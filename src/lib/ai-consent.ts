@@ -6,7 +6,7 @@ import { prisma } from "./db";
  * Permission to send what somebody imports to Anthropic to be read.
  *
  * App Store guideline 5.1.2(i): personal data may go to a third-party AI only
- * once the person has been told who it goes to and has said yes. Low Key Meal asks
+ * once the person has been told who it goes to and has said yes. Lowkey Meal asks
  * once, on the Add a recipe page, before the first import, and the Household
  * page can take it back.
  *
@@ -67,7 +67,7 @@ export function aiConsentRefusal(): NextResponse {
   return NextResponse.json(
     {
       error:
-        "Low Key Meal needs your permission before it sends a recipe to Anthropic " +
+        "Lowkey Meal needs your permission before it sends a recipe to Anthropic " +
         "to be read. Reload this page to give it, or type the recipe in.",
       code: AI_CONSENT_REQUIRED,
     },

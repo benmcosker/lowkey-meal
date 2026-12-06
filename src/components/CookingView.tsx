@@ -147,7 +147,7 @@ function useWakeLock(): { held: boolean; unavailable: boolean } {
  */
 export function CookingView({
   recipeId,
-  recipeTitle = "Low Key Meal",
+  recipeTitle = "Lowkey Meal",
   recipeHref,
   steps,
   ingredients,

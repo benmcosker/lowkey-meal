@@ -6,15 +6,15 @@ import { prisma } from "./db";
 /**
  * Whose shared recipes every household sees: the base library's.
  *
- * Low Key Meal's shared library is the set of base recipes written for it - their
- * words rewritten, their photos taken for Low Key Meal - and nothing else. A
+ * Lowkey Meal's shared library is the set of base recipes written for it - their
+ * words rewritten, their photos taken for Lowkey Meal - and nothing else. A
  * household's own recipes are its own; sharing them with every household
  * there is, and every one there will be, is republishing whatever they were
  * copied from, and no reminder or rewrite makes that as safe as not doing it.
  *
  * The library is the household of anyone listed in `LIBRARY_EMAILS`, read
  * like `ADMIN_EMAILS` and falling back to it when unset, because the person
- * who runs Low Key Meal is the person whose household holds the library. Unset
+ * who runs Lowkey Meal is the person whose household holds the library. Unset
  * both, and no recipe is shared with anybody.
  */
 export function libraryEmails(

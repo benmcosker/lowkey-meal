@@ -175,7 +175,7 @@ describe.skipIf(!hasDb)("sharing", () => {
         await shareWithHousehold(stew, ours.householdId, "nobody@example.com"),
       ).toEqual({
         ok: false,
-        error: "Nobody on Low Key Meal has that address.",
+        error: "Nobody on Lowkey Meal has that address.",
       });
       expect(
         await shareWithHousehold(stew, ours.householdId, await emailOf(ours)),
@@ -193,7 +193,7 @@ describe.skipIf(!hasDb)("sharing", () => {
         ),
       ).toEqual({
         ok: false,
-        error: "Nobody on Low Key Meal has that address.",
+        error: "Nobody on Lowkey Meal has that address.",
       });
     });
 

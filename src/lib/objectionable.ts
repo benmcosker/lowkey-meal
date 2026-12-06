@@ -1,9 +1,9 @@
 /**
- * Words Low Key Meal won't publish where other households can read them.
+ * Words Lowkey Meal won't publish where other households can read them.
  *
  * App Store guideline 1.2: an app with content people write for each other
  * needs a way to filter objectionable material before it is posted, beside
- * reporting and blocking (`moderation.ts`). In Low Key Meal that writing is a
+ * reporting and blocking (`moderation.ts`). In Lowkey Meal that writing is a
  * review's text, the name a person signs up with (shown on their reviews) and
  * a household's name (shown on its reviews and shares). Each of those is
  * checked on the server before it is saved; recipes are not, because they
@@ -132,7 +132,7 @@ const PATTERN = new RegExp(
 );
 
 /**
- * Whether the text contains a word Low Key Meal won't publish. Accents are
+ * Whether the text contains a word Lowkey Meal won't publish. Accents are
  * ignored, so "fück" is read as "fuck".
  */
 export function isObjectionable(text: string | null | undefined): boolean {
@@ -148,6 +148,6 @@ export function isObjectionable(text: string | null | undefined): boolean {
  */
 export const OBJECTIONABLE_REFUSAL = {
   review:
-    "That review includes language Low Key Meal doesn't publish. Reword it and save again.",
-  name: "That name includes language Low Key Meal doesn't allow. Choose another.",
+    "That review includes language Lowkey Meal doesn't publish. Reword it and save again.",
+  name: "That name includes language Lowkey Meal doesn't allow. Choose another.",
 } as const;

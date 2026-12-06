@@ -14,12 +14,12 @@
  * Import-free, so a test can reach it without standing up the transport.
  */
 
-/** Long enough for any real name and "via Low Key Meal"; short of a sentence. */
+/** Long enough for any real name and "via Lowkey Meal"; short of a sentence. */
 const MAX_DISPLAY_NAME = 64;
 
 /**
  * The address part of `EMAIL_FROM`, whether it was set bare
- * (`info@trivetbox.com`) or already with a name (`Low Key Meal <info@...>`).
+ * (`info@trivetbox.com`) or already with a name (`Lowkey Meal <info@...>`).
  * Either way the name here wins, so the env var cannot override what a
  * particular mail says it is from.
  */

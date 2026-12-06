@@ -1,9 +1,9 @@
 /**
- * Where Low Key Meal's MCP server lives, and what an assistant can be allowed to do.
+ * Where Lowkey Meal's MCP server lives, and what an assistant can be allowed to do.
  * See MCP-PLAN.md.
  *
  * The resource is the address assistants connect to, and the audience every
- * token for it is bound to: a token issued for Low Key Meal's MCP server is no good
+ * token for it is bound to: a token issued for Lowkey Meal's MCP server is no good
  * anywhere else, and a token issued for anything else is no good here.
  */
 

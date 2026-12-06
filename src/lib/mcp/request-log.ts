@@ -1,13 +1,13 @@
 import { prisma } from "../db";
 
 /**
- * An admin-only record of what assistants ask Low Key Meal (/admin/assistants).
+ * An admin-only record of what assistants ask Lowkey Meal (/admin/assistants).
  *
  * Temporary, while assistants are new: kept RETENTION_DAYS, off with
  * MCP_REQUEST_LOG=off, and removable as a unit (this file, its table, the
  * lines in the MCP route and the admin page).
  *
- * What a person typed to their assistant never reaches Low Key Meal. What arrives
+ * What a person typed to their assistant never reaches Lowkey Meal. What arrives
  * is the tool calls the assistant chose to make, `search_recipes` with
  * `{"query":"grouper"}`, and that is what is kept: one row per JSON-RPC
  * message, matched to its answer by id so each row says whether it worked.

@@ -133,11 +133,11 @@ export const auth = betterAuth({
     updateAge: 60 * 60 * 24,
   },
   /*
-   * Low Key Meal as the sign-in for people's AI assistants (MCP-PLAN.md).
+   * Lowkey Meal as the sign-in for people's AI assistants (MCP-PLAN.md).
    *
-   * `mcp()` makes Low Key Meal an OAuth 2.1 provider whose tokens are bound to the
+   * `mcp()` makes Lowkey Meal an OAuth 2.1 provider whose tokens are bound to the
    * MCP server's address; `jwt()` signs them. An assistant sends the person to
-   * Low Key Meal's own sign-in, then to the consent page, where they approve what
+   * Lowkey Meal's own sign-in, then to the consent page, where they approve what
    * it may do (look; plan too, once the write tools exist). Signing in grants
    * nothing by itself.
    *

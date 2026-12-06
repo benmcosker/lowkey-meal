@@ -494,11 +494,11 @@ function InviteForm({
                * while the field had focus, and vanished at the first key.
                * This is the one moment before an irreversible send, and the
                * one place the lock can be explained before it turns away
-               * somebody who signs up with a different address. "Low Key Meal
+               * somebody who signs up with a different address. "Lowkey Meal
                * emails it" also sets it apart from Text it, which opens your
                * own phone.
                */
-              helperText="Low Key Meal emails it. Only that address can use it."
+              helperText="Lowkey Meal emails it. Only that address can use it."
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               type="email"
@@ -626,7 +626,7 @@ function EmailAgainButton({ inviteId }: { inviteId: string }) {
  *
  * `Text it` opens the inviter's own Messages with the link written in, and
  * they choose who it goes to. It is deliberately not a phone field that
- * Low Key Meal texts from its own number - see `invite-text.ts` for why that would
+ * Lowkey Meal texts from its own number - see `invite-text.ts` for why that would
  * break the carrier registration the shopping-list texts depend on.
  *
  * `Copy link` is for everywhere `sms:` does nothing: a desktop without

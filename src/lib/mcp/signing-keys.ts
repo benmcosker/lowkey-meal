@@ -66,7 +66,8 @@ export function withSigningKeyRetry(
           jsonrpc: "2.0",
           error: {
             code: -32000,
-            message: "Trivet couldn't check this request just now. Try again.",
+            message:
+              "Lowkey Meal couldn't check this request just now. Try again.",
           },
           id: null,
         },

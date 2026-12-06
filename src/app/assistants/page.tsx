@@ -30,11 +30,11 @@ const CLAUDE_STEPS: ReactNode[] = [
     then <strong>Connectors</strong>.
   </>,
   <>
-    Choose <strong>Add custom connector</strong>. Call it Low Key Meal and paste
+    Choose <strong>Add custom connector</strong>. Call it Lowkey Meal and paste
     the address above.
   </>,
   <>
-    Choose <strong>Connect</strong>. Low Key Meal&apos;s sign-in opens; sign in
+    Choose <strong>Connect</strong>. Lowkey Meal&apos;s sign-in opens; sign in
     as you always do.
   </>,
   <>
@@ -46,7 +46,7 @@ const CLAUDE_STEPS: ReactNode[] = [
  * From OpenAI's own guide to adding a custom MCP server
  * (developers.openai.com/api/docs/guides/custom-mcp-server). ChatGPT signs in
  * with a Client ID Metadata Document or dynamic registration, both of which
- * Low Key Meal accepts.
+ * Lowkey Meal accepts.
  */
 const CHATGPT_STEPS: ReactNode[] = [
   <>
@@ -55,13 +55,13 @@ const CHATGPT_STEPS: ReactNode[] = [
     <strong>Add custom MCP server</strong>.
   </>,
   <>
-    Call it Low Key Meal, paste the address above and choose{" "}
+    Call it Lowkey Meal, paste the address above and choose{" "}
     <strong>OAuth</strong>. Tick{" "}
     <strong>I understand and want to continue</strong>, then{" "}
     <strong>Create as a plugin</strong>.
   </>,
   <>
-    Choose <strong>Connect Low Key Meal</strong>. Low Key Meal&apos;s sign-in
+    Choose <strong>Connect Lowkey Meal</strong>. Lowkey Meal&apos;s sign-in
     opens; sign in as you always do.
   </>,
   <>
@@ -71,7 +71,7 @@ const CHATGPT_STEPS: ReactNode[] = [
 
 /**
  * As Ben connected Gemini on 14 November: Connectors, +, Connect to an MCP
- * server, then Google's own account-linking screens before Low Key Meal's.
+ * server, then Google's own account-linking screens before Lowkey Meal's.
  */
 const GEMINI_STEPS: ReactNode[] = [
   <>
@@ -84,7 +84,7 @@ const GEMINI_STEPS: ReactNode[] = [
     accept the risks of a custom app and to link your account: accept, then{" "}
     <strong>Agree and continue</strong>.
   </>,
-  <>Low Key Meal&apos;s sign-in opens; sign in as you always do.</>,
+  <>Lowkey Meal&apos;s sign-in opens; sign in as you always do.</>,
   <>
     Choose what it may do and <strong>Connect</strong>, then{" "}
     <strong>Connect</strong> once more in Gemini to save it.
@@ -238,7 +238,7 @@ export default function AssistantsPage() {
           <Steps steps={GEMINI_STEPS} />
           <Typography variant="body2" color="text.muted" sx={{ maxWidth: 480 }}>
             Custom connectors depend on your Google account and where you live.
-            Low Key Meal shows as Google on its own screen, sending you back to
+            Lowkey Meal shows as Google on its own screen, sending you back to
             Google&apos;s account-linking address.
           </Typography>
         </Section>

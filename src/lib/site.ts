@@ -6,17 +6,17 @@
  * Those filters (Zscaler, Forcepoint and the like) decide what a site is from
  * what they can read on it, and until the front page existed that was a
  * redirect to a sign-in form - which is what a phishing page looks like too.
- * The words here and on the front page are what lets them file Low Key Meal under
+ * The words here and on the front page are what lets them file Lowkey Meal under
  * food.
  */
 
-export const SITE_NAME = "Low Key Meal";
+export const SITE_NAME = "Lowkey Meal";
 
 export const SITE_TITLE =
-  "Low Key Meal: recipe box, meal planner and grocery list";
+  "Lowkey Meal: recipe box, meal planner and grocery list";
 
 export const SITE_DESCRIPTION =
-  "Low Key Meal keeps a household's recipes in one place, plans the week's dinners and writes the shopping list. Bring in recipes from a photo of a card, a cookbook page, a link or a PDF.";
+  "Lowkey Meal keeps a household's recipes in one place, plans the week's dinners and writes the shopping list. Bring in recipes from a photo of a card, a cookbook page, a link or a PDF.";
 
 /**
  * The public origin. `BETTER_AUTH_URL` is the app's own origin in every
@@ -41,7 +41,7 @@ export function isProductionSite(
  * (`applicationNameForUserAgent` in ios/TrivetBox/TrivetBox/ContentView.swift).
  *
  * Someone who opened the app has the app already, so the front page - which
- * exists to say what Low Key Meal is - is skipped for them and they go straight to
+ * exists to say what Lowkey Meal is - is skipped for them and they go straight to
  * signing in. Builds from before the marker show the front page, which has a
  * Sign in button of its own.
  */
