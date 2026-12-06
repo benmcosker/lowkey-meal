@@ -29,7 +29,7 @@ export function AiConsentGate({
   children,
 }: {
   agreed: boolean;
-  /** Something was shared to Trivet and will be read once they agree. */
+  /** Something was shared to Low Key Meal and will be read once they agree. */
   waiting: boolean;
   children: ReactNode;
 }) {

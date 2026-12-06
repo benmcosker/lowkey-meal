@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 /**
  * The web app manifest, served at /manifest.webmanifest.
  *
- * What makes "Add to Home Screen" open Trivet as an app rather than a browser
+ * What makes "Add to Home Screen" open Low Key Meal as an app rather than a browser
  * tab, and the first of the pieces the offline shopping list needs
  * (OFFLINE-BROWSING-PLAN.md, Phase 0). The iPhone app in ios/ does not read
  * it; it wraps the site directly.

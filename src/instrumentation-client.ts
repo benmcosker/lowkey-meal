@@ -13,7 +13,7 @@ import {
  *
  * The DSN is the public one: it is built into the page, which is how a
  * browser knows where to report, and it can only send reports, never read
- * them. Without it this is off. Reports go through `/monitoring` on Trivet's
+ * them. Without it this is off. Reports go through `/monitoring` on Low Key Meal's
  * own address (`tunnelRoute` in next.config.ts), so an ad blocker that knows
  * Sentry's address does not swallow them.
  *

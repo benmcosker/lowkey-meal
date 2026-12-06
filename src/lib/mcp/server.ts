@@ -20,7 +20,7 @@ import {
 } from "./tools";
 
 /**
- * Trivet's MCP server for one signed-in person (MCP-PLAN.md).
+ * Low Key Meal's MCP server for one signed-in person (MCP-PLAN.md).
  *
  * A new one per request: the route is stateless, and every tool closes over
  * the household the access token belongs to, so nothing an assistant sends

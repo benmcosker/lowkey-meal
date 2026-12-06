@@ -503,7 +503,7 @@ export function UploadWorkflow({
   /*
    * Take what the share sheet left with the app, once, and read it. The app
    * forgets it only after every file has arrived, so a page that fails here
-   * leaves it waiting for the next time Trivet comes forward.
+   * leaves it waiting for the next time Low Key Meal comes forward.
    */
   const sharedTaken = useRef(false);
   useEffect(() => {

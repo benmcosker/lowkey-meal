@@ -10,7 +10,7 @@ import { SITE_DESCRIPTION, SITE_NAME, siteUrl } from "@/lib/site";
 /**
  * What a visitor who is not signed in sees at trivetbox.com.
  *
- * Two readers. A person, who should learn in one screen what Trivet is and
+ * Two readers. A person, who should learn in one screen what Low Key Meal is and
  * find the way in. And the classifiers behind workplace web filters, which
  * decide what a site is from the words they can read on it: until this page
  * existed they found a redirect to a sign-in form, filed the site as unknown

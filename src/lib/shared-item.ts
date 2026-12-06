@@ -1,5 +1,5 @@
 /**
- * Something shared to Trivet from the iPhone share sheet, handed to the upload
+ * Something shared to Low Key Meal from the iPhone share sheet, handed to the upload
  * page by the app rather than in the page's address.
  *
  * A link fits in `/upload?url=…`. Screenshots, photos and PDFs do not, and
@@ -103,7 +103,7 @@ export function readSharedSummary(raw: unknown): SharedSummary | null {
   return null;
 }
 
-/** The band's overline: `Shared to Trivet · 2 screenshots`. */
+/** The band's overline: `Shared to Low Key Meal · 2 screenshots`. */
 export function sharedLabel(summary: SharedSummary): string {
   const plural = (n: number, one: string) => `${n} ${one}${n === 1 ? "" : "s"}`;
   if (summary.pages) return `Scanned · ${plural(summary.pages, "page")}`;

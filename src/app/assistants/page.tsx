@@ -46,7 +46,7 @@ const CLAUDE_STEPS: ReactNode[] = [
  * From OpenAI's own guide to adding a custom MCP server
  * (developers.openai.com/api/docs/guides/custom-mcp-server). ChatGPT signs in
  * with a Client ID Metadata Document or dynamic registration, both of which
- * Trivet accepts.
+ * Low Key Meal accepts.
  */
 const CHATGPT_STEPS: ReactNode[] = [
   <>
@@ -71,7 +71,7 @@ const CHATGPT_STEPS: ReactNode[] = [
 
 /**
  * As Ben connected Gemini on 14 November: Connectors, +, Connect to an MCP
- * server, then Google's own account-linking screens before Trivet's.
+ * server, then Google's own account-linking screens before Low Key Meal's.
  */
 const GEMINI_STEPS: ReactNode[] = [
   <>

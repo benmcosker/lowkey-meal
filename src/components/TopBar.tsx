@@ -263,7 +263,7 @@ export function TopBar({
            * flexGrow spacer that used to stand in for the nav - so both
            * defaulted to `order: 0` and sorted ahead of the wordmark's
            * `order: 1`. The spacer then grew, and the signed-out header read
-           * "Sign in | Trivet", right-aligned, with the wordmark second.
+           * "Sign in | Low Key Meal", right-aligned, with the wordmark second.
            */
           <Button
             component={Link}

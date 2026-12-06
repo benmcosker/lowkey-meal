@@ -1,8 +1,8 @@
 /**
  * The text an invite goes out as, and the link that opens it in Messages.
  *
- * Sent from the inviter's own phone, never from Trivet's number. That is not
- * a technical preference. Trivet's texting is registered with the carriers
+ * Sent from the inviter's own phone, never from Low Key Meal's number. That is not
+ * a technical preference. Low Key Meal's texting is registered with the carriers
  * for one purpose - the shopping list, to members who ticked a box agreeing
  * to it - and the public page that registration points at (`/sms`) promises
  * a member only ever enters their own number, "never anybody else's". An

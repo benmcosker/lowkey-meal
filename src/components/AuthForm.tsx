@@ -112,7 +112,7 @@ export function AuthForm({
                 {/*
                  * Somebody who arrived from an invite link is holding a code
                  * already, and telling them they need one is the wrong first
-                 * line - while nothing said what Trivet even is, which is the
+                 * line - while nothing said what Low Key Meal even is, which is the
                  * one question a stranger has that copy alone can answer.
                  */}
                 {isSignUp

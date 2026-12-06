@@ -42,7 +42,7 @@ export function socialSite(address: string): SocialSite | null {
   return null;
 }
 
-/** What to say when somebody pastes a link Trivet cannot read. */
+/** What to say when somebody pastes a link Low Key Meal cannot read. */
 export function socialAdvice(site: SocialSite): string {
   const name = site === "instagram" ? "Instagram" : "TikTok";
   return (

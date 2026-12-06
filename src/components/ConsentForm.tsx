@@ -29,7 +29,7 @@ export function ConsentForm({
   canPlan,
 }: {
   assistant: string;
-  /** Where approving sends the person: the one fact Trivet can vouch for. */
+  /** Where approving sends the person: the one fact Low Key Meal can vouch for. */
   destination: Destination;
   /** Its name claims Claude, ChatGPT or Gemini, but it doesn't go there. */
   impersonating: boolean;

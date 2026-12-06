@@ -6,7 +6,7 @@ import { prisma } from "./db";
  * Permission to send what somebody imports to Anthropic to be read.
  *
  * App Store guideline 5.1.2(i): personal data may go to a third-party AI only
- * once the person has been told who it goes to and has said yes. Trivet asks
+ * once the person has been told who it goes to and has said yes. Low Key Meal asks
  * once, on the Add a recipe page, before the first import, and the Household
  * page can take it back.
  *

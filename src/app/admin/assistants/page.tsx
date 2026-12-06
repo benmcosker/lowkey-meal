@@ -21,7 +21,7 @@ import { requireUser } from "@/lib/session";
 import { fonts } from "@/theme/theme";
 
 /**
- * What assistants have asked Trivet: admin only, temporary
+ * What assistants have asked Low Key Meal: admin only, temporary
  * (`request-log.ts`). Drawn on https://claude.ai/artifact/Bkrx4QPg1WjvdnAU9SRKpG:
  * visits (B) under the summary strip (C), stacking on a phone.
  *

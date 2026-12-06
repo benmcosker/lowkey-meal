@@ -20,7 +20,7 @@ import { recordAssistantAction } from "./activity";
 import { siteOrigin } from "./resource";
 
 /**
- * What Trivet's MCP tools answer with (MCP-PLAN.md). Each takes the signed-in
+ * What Low Key Meal's MCP tools answer with (MCP-PLAN.md). Each takes the signed-in
  * person's household and goes through the same functions the website uses,
  * so an assistant sees exactly what the person sees: their household's
  * recipes and the shared library, minus hidden households, and nothing of
@@ -205,7 +205,7 @@ export async function getPantryTool(ctx: ToolContext) {
 const today = () => new Date().toISOString().slice(0, 10);
 
 /**
- * A dinner for each open evening of a week, from today on, by Trivet's own
+ * A dinner for each open evening of a week, from today on, by Low Key Meal's own
  * ranking (`suggest-dinners.ts`): dinners only, nothing rated low here,
  * nothing already on the week, variety across the evenings. Proposes only;
  * nothing is planned until `plan_dinner` is called.

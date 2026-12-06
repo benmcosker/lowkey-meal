@@ -133,11 +133,11 @@ export const auth = betterAuth({
     updateAge: 60 * 60 * 24,
   },
   /*
-   * Trivet as the sign-in for people's AI assistants (MCP-PLAN.md).
+   * Low Key Meal as the sign-in for people's AI assistants (MCP-PLAN.md).
    *
-   * `mcp()` makes Trivet an OAuth 2.1 provider whose tokens are bound to the
+   * `mcp()` makes Low Key Meal an OAuth 2.1 provider whose tokens are bound to the
    * MCP server's address; `jwt()` signs them. An assistant sends the person to
-   * Trivet's own sign-in, then to the consent page, where they approve what
+   * Low Key Meal's own sign-in, then to the consent page, where they approve what
    * it may do (look; plan too, once the write tools exist). Signing in grants
    * nothing by itself.
    *

@@ -29,7 +29,7 @@ export const metadata: Metadata = {
  */
 export default async function NotFound() {
   const signedIn = Boolean(await getCurrentUser());
-  // "What Trivet is" goes to `/`, which sends the app straight to Sign in -
+  // "What Low Key Meal is" goes to `/`, which sends the app straight to Sign in -
   // so inside the app it would be a second Sign in button.
   const inApp = isTrivetApp((await headers()).get("user-agent"));
 

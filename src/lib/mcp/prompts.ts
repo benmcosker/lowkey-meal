@@ -3,7 +3,7 @@ import { z } from "zod";
 
 /**
  * Ready-made asks (MCP-PLAN.md, phase 4): MCP prompts, which an assistant
- * shows in its prompt menu once Trivet is connected (in Claude, under +).
+ * shows in its prompt menu once Low Key Meal is connected (in Claude, under +).
  * Each is only a starting message in the person's voice, naming the tools to
  * use; the person can edit it before sending, and the tools enforce the
  * rules whatever it says.

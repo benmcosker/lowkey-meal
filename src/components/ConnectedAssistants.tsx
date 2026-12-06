@@ -38,7 +38,7 @@ const linkSx = {
 } as const;
 
 /**
- * The AI assistants this person has connected to Trivet (MCP-PLAN.md), each
+ * The AI assistants this person has connected to Low Key Meal (MCP-PLAN.md), each
  * with a Disconnect that takes effect on its next request.
  *
  * Always drawn, unlike Hidden households: this is where people find out the
@@ -51,7 +51,7 @@ export function ConnectedAssistants({
   address,
 }: {
   assistants: ConnectedAssistant[];
-  /** Trivet's MCP address, `/api/mcp` on this site. */
+  /** Low Key Meal's MCP address, `/api/mcp` on this site. */
   address: string;
 }) {
   const router = useRouter();

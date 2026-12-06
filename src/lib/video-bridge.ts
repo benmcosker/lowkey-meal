@@ -1,7 +1,7 @@
 /**
  * Importing a recipe from a video the person has, on the iPhone.
  *
- * Trivet does not scrape Instagram or TikTok. Instead the person screen-records a
+ * Low Key Meal does not scrape Instagram or TikTok. Instead the person screen-records a
  * reel (or picks a cooking video from Photos), and the app reads it on the
  * phone: the words on screen, with Vision, and the spoken words, with the
  * system's on-device speech recognition. The upload page's "From a video"

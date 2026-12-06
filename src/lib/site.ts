@@ -6,7 +6,7 @@
  * Those filters (Zscaler, Forcepoint and the like) decide what a site is from
  * what they can read on it, and until the front page existed that was a
  * redirect to a sign-in form - which is what a phishing page looks like too.
- * The words here and on the front page are what lets them file Trivet under
+ * The words here and on the front page are what lets them file Low Key Meal under
  * food.
  */
 
@@ -41,7 +41,7 @@ export function isProductionSite(
  * (`applicationNameForUserAgent` in ios/TrivetBox/TrivetBox/ContentView.swift).
  *
  * Someone who opened the app has the app already, so the front page - which
- * exists to say what Trivet is - is skipped for them and they go straight to
+ * exists to say what Low Key Meal is - is skipped for them and they go straight to
  * signing in. Builds from before the marker show the front page, which has a
  * Sign in button of its own.
  */

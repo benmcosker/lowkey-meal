@@ -25,8 +25,8 @@ export const APP_NAME = "Low Key Meal";
 /**
  * The name on the A2P 10DLC campaign registration. These have to match.
  *
- * **This is deliberately still the old name.** The app was renamed to Trivet;
- * this was not, and changing it here is not a tidy-up - it is a promise to a
+ * **This is deliberately still the old name.** The app has been renamed twice
+ * (Trivet, then Low Key Meal); this was not, and changing it here is not a tidy-up - it is a promise to a
  * carrier. The registered campaign says "McMullen Meal Magic", every message
  * body carries it, and vetting compares the two. Rename this before the
  * campaign is re-registered and messages stop being delivered: not bounced,
@@ -36,7 +36,7 @@ export const APP_NAME = "Low Key Meal";
  * than substance, and both are written up in the README. Re-registering under
  * a new brand name means going through that again.
  *
- * So the order is: register "Trivet" with the carrier, wait for approval, and
+ * So the order is: register "Low Key Meal" with the carrier, wait for approval, and
  * only then change this line - along with the two tests that pin it,
  * `test/sms-consent.test.ts` and `test/sms-message.test.ts`. Those tests
  * failing is the tripwire, and it is there on purpose.
