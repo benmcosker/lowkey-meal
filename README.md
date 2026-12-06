@@ -6,9 +6,9 @@ card, pasted text, or screenshots of a caption shared from your phone, plan a
 dinner for each night from your library, and take the resulting shopping list
 to the shop.
 
-Live at [trivetbox.com](https://trivetbox.com), and on iPhone in a family beta
-(TestFlight, build 5). Releases are tagged: `v2.0.0` is the current one, with
-its notes on GitHub, and each TestFlight build gets an `app-<version>-<build>`
+Live at [lowkeymeal.com](https://lowkeymeal.com) (formerly trivetbox.com, which
+redirects), and on iPhone in a family beta (TestFlight). Releases are tagged:
+`v2.0.0` is the current one, with its notes on GitHub, and each TestFlight build gets an `app-<version>-<build>`
 tag (`app-1.0-5`) so a tester's report can be traced to the code they ran.
 
 ## Demo video
@@ -175,11 +175,11 @@ the same URL and this command does not need editing every time.
 
 ## iPhone app
 
-A thin native app in [`ios/`](ios/) wraps trivetbox.com in a SwiftUI web view:
+A thin native app in [`ios/`](ios/) wraps lowkeymeal.com in a SwiftUI web view:
 a home-screen icon, sign-in that persists, the camera for recipe cards, and
 links to other sites opened in Safari. Every feature still lives on the website,
 so a change ships to the app the moment it ships to the web. It is in a family
-beta through TestFlight (build 5). [`ios/README.md`](ios/README.md) covers
+beta through TestFlight. [`ios/README.md`](ios/README.md) covers
 building it, sending a build to TestFlight, and its known gaps.
 
 What is native, because the web cannot do it:
@@ -223,7 +223,7 @@ on their own subscription; Lowkey Meal only answers with data. The plan is
 ### Connecting
 
 The how-to for people lives in the app, at
-[trivetbox.com/assistants](https://trivetbox.com/assistants): public, linked
+[lowkeymeal.com/assistants](https://lowkeymeal.com/assistants): public, linked
 from the footer, the Household page and the consent screen. In short:
 
 In Gemini on the web: **Connectors → + → Connect to an MCP server**, paste the
@@ -231,12 +231,12 @@ address, accept Google's account-linking screens, then sign in and approve.
 In ChatGPT on the web: **Plugins → + → Add custom MCP server**, paste the
 address, choose OAuth, then sign in and approve (some plans need Developer
 mode on first). In the Claude app or on claude.ai: **Settings → Connectors → Add custom
-connector**, paste `https://trivetbox.com/api/mcp`, then sign in to Lowkey Meal and
+connector**, paste `https://lowkeymeal.com/api/mcp`, then sign in to Lowkey Meal and
 approve on the consent screen, ticking **Also let it plan** if it may change the
 plan, pantry and list. Other assistants that support remote MCP servers
 with OAuth take the same address, including tools that sign in through a
 callback on your own computer, such as Claude Code
-(`claude mcp add --transport http trivet https://trivetbox.com/api/mcp`) or
+(`claude mcp add --transport http trivet https://lowkeymeal.com/api/mcp`) or
 Cursor. Nothing to install, and nothing in the iPhone
 app: the assistant talks to the website.
 
@@ -255,7 +255,7 @@ Look, behind the `recipes:read` scope:
 | `get_shopping_list`  | The week's list as Lowkey Meal builds it: merged and scaled, minus pantry staples and ticked items, plus extras                    |
 | `get_pantry`         | The household's staples                                                                                                            |
 | `suggest_dinners`    | Lowkey Meal's own pick for each open evening of a week, with why; plans nothing                                                    |
-| `import_recipe_link` | A trivetbox.com link that opens Add a recipe already reading a web page; saves nothing                                             |
+| `import_recipe_link` | A lowkeymeal.com link that opens Add a recipe already reading a web page; saves nothing                                            |
 
 Plan, behind `plan:write`, only if the person ticks **Also let it plan** on the
 consent screen (it starts unticked):
