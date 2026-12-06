@@ -181,7 +181,7 @@ async function tellAdmins(
   for (const address of to) {
     const result = await getEmailSender().send({
       to: address,
-      subject: "Trivet: shared content reported",
+      subject: "Low Key Meal: shared content reported",
       text,
     });
     if (!result.ok) reportError("[report] email failed:", result.error);

@@ -519,7 +519,7 @@ export function UploadWorkflow({
         item = await takeSharedItem(bridge);
       } catch {
         setError(
-          "What you shared didn't come through. Share it to Trivet again, or add it below.",
+          "What you shared didn't come through. Share it to Low Key Meal again, or add it below.",
         );
         return;
       }
@@ -1211,7 +1211,7 @@ function HandoffNote({ handoff }: { handoff: Handoff }) {
       ) : (
         <>
           {site} is one of a few sites that only answer a real browser, so there
-          was nothing for Trivet to read.
+          was nothing for Low Key Meal to read.
         </>
       )}{" "}
       Open it yourself, print the page to a PDF — choose Print, then Save as PDF

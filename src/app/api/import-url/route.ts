@@ -97,7 +97,7 @@ async function handleImport(request: Request) {
     return NextResponse.json(
       {
         error:
-          "That address is not on the public web, so Trivet cannot read it.",
+          "That address is not on the public web, so Low Key Meal cannot read it.",
       },
       { status: 400 },
     );

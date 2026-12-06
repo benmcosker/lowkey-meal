@@ -385,6 +385,6 @@ export function importRecipeLinkTool(input: { url: string }) {
   return {
     ok: true as const,
     link: `${siteOrigin()}/upload?url=${encodeURIComponent(page.toString())}`,
-    note: "Give the person this link. Trivet reads the page and shows the recipe for them to check and save; nothing is saved until they do.",
+    note: "Give the person this link. Low Key Meal reads the page and shows the recipe for them to check and save; nothing is saved until they do.",
   };
 }

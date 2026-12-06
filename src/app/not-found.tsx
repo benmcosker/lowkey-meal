@@ -9,7 +9,7 @@ import { getCurrentUser } from "@/lib/session";
 import { SITE_NAME, isTrivetApp } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Not found · Trivet",
+  title: "Not found · Low Key Meal",
 };
 
 /**
@@ -100,7 +100,7 @@ export default async function NotFound() {
             </LinkButton>
             {inApp ? null : (
               <LinkButton href="/" size="large" sx={{ px: 0 }}>
-                What Trivet is
+                What Low Key Meal is
               </LinkButton>
             )}
           </>

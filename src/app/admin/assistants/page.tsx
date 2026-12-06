@@ -186,7 +186,7 @@ export default async function AssistantRequestsPage({
       >
         The last {RETENTION_DAYS} days. Each visit is one sitting: the calls one
         person&apos;s assistant made within a few minutes. Never what they
-        typed, only what it asked Trivet.
+        typed, only what it asked Low Key Meal.
         {requestLogEnabled() ? "" : " Logging is switched off."}
       </Typography>
 

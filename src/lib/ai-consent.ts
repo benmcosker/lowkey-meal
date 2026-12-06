@@ -67,7 +67,7 @@ export function aiConsentRefusal(): NextResponse {
   return NextResponse.json(
     {
       error:
-        "Trivet needs your permission before it sends a recipe to Anthropic " +
+        "Low Key Meal needs your permission before it sends a recipe to Anthropic " +
         "to be read. Reload this page to give it, or type the recipe in.",
       code: AI_CONSENT_REQUIRED,
     },

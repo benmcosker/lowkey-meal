@@ -88,7 +88,7 @@ export async function shareWithHousehold(
   });
   const target = user?.household;
   if (!target) {
-    return { ok: false, error: "Nobody on Trivet has that address." };
+    return { ok: false, error: "Nobody on Low Key Meal has that address." };
   }
   if (target.id === ownerHouseholdId) {
     return { ok: false, error: "That address is in your own household." };
@@ -102,7 +102,7 @@ export async function shareWithHousehold(
     },
   });
   if (hidden > 0) {
-    return { ok: false, error: "Nobody on Trivet has that address." };
+    return { ok: false, error: "Nobody on Low Key Meal has that address." };
   }
 
   await prisma.recipeShare.upsert({

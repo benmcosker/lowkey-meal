@@ -1,4 +1,4 @@
-# Trivet
+# Low Key Meal
 
 Recipe box, weekly meal planner and grocery list for one household.
 Add a recipe from a link, a PDF, a photograph of a printed or handwritten
@@ -64,7 +64,7 @@ the same URL and this command does not need editing every time.
   household it names (see **Sharing**, below).
 - **Invites by text or email.** A new code comes with **Text it**, which opens
   your own Messages with the invite written in, and **Copy link** for anywhere
-  else. Give their email address and Trivet sends the invitation itself, from
+  else. Give their email address and Low Key Meal sends the invitation itself, from
   your name. Either way the link is `/sign-up?code=...`, so the person you
   invite taps once and lands on a form with the code already filled in.
 - **Recipe library.** Create, edit and delete recipes with ingredients, method,
@@ -127,7 +127,7 @@ the same URL and this command does not need editing every time.
   `ADMIN_EMAILS` and answering 404 to everybody else.
 - **Sharing.** Two ways a recipe reaches another household, and only two:
   - **The shared library:** the base recipes every household starts with and
-    sees, written for Trivet with photos taken for it. They belong to the
+    sees, written for Low Key Meal with photos taken for it. They belong to the
     household of the addresses in `LIBRARY_EMAILS` (falling back to
     `ADMIN_EMAILS`), and only that household can share a recipe with
     everyone, after a second tap that says what sharing asks: your own words,
@@ -184,16 +184,16 @@ building it, sending a build to TestFlight, and its known gaps.
 
 What is native, because the web cannot do it:
 
-- **Share to Trivet.** A share extension puts Trivet in the iPhone share sheet
+- **Share to Low Key Meal.** A share extension puts Low Key Meal in the iPhone share sheet
   for a recipe page from Safari or Chrome, a recipe in Notes or Messages, a
   photo of a card, a PDF, or screenshots of a TikTok or Instagram caption -
   neither app lets a caption be copied, so screenshots are the way in. The
   screenshots are read on the phone with Vision's text recognition, and only
-  the words travel; the sheet shows what it read before you leave. Trivet then
+  the words travel; the sheet shows what it read before you leave. Low Key Meal then
   opens on the Add a recipe page with the share already being read.
   [`SHARE-SHEET-PLAN.md`](SHARE-SHEET-PLAN.md),
   [`design_handoff_trivet_share/`](design_handoff_trivet_share/).
-- **Launch and opening.** A launch screen in Trivet's colours with the mark,
+- **Launch and opening.** A launch screen in Low Key Meal's colours with the mark,
   then the same mark with its centre simmering until the first page fades in,
   instead of a white screen. After eight seconds it says the connection is
   slow; with no connection at all, a plain screen with Try again.
@@ -213,11 +213,11 @@ goes native.
 
 ## AI assistants (MCP)
 
-Trivet is an MCP server, so a person can connect their own AI assistant to
-their Trivet once and then ask it things like _"what can I make with the
+Low Key Meal is an MCP server, so a person can connect their own AI assistant to
+their Low Key Meal once and then ask it things like _"what can I make with the
 grouper I bought?"_, _"what's on the plan this week?"_ or _"what's on the list
 that we don't already have?"_. The thinking happens in the person's assistant,
-on their own subscription; Trivet only answers with data. The plan is
+on their own subscription; Low Key Meal only answers with data. The plan is
 [`MCP-PLAN.md`](MCP-PLAN.md).
 
 ### Connecting
@@ -231,7 +231,7 @@ address, accept Google's account-linking screens, then sign in and approve.
 In ChatGPT on the web: **Plugins → + → Add custom MCP server**, paste the
 address, choose OAuth, then sign in and approve (some plans need Developer
 mode on first). In the Claude app or on claude.ai: **Settings → Connectors → Add custom
-connector**, paste `https://trivetbox.com/api/mcp`, then sign in to Trivet and
+connector**, paste `https://trivetbox.com/api/mcp`, then sign in to Low Key Meal and
 approve on the consent screen, ticking **Also let it plan** if it may change the
 plan, pantry and list. Other assistants that support remote MCP servers
 with OAuth take the same address, including tools that sign in through a
@@ -252,9 +252,9 @@ Look, behind the `recipes:read` scope:
 | `search_recipes`     | Recipes matching words, an ingredient, a tag or a course, 20 at a time (up to 50), with the total and how to page through the rest |
 | `get_recipe`         | One recipe in full: ingredients, method, timings, oven, equipment, nutrition per serving, notes, source                            |
 | `get_week`           | A week's plan, Monday to Sunday, each meal with its slot, servings and recipe                                                      |
-| `get_shopping_list`  | The week's list as Trivet builds it: merged and scaled, minus pantry staples and ticked items, plus extras                         |
+| `get_shopping_list`  | The week's list as Low Key Meal builds it: merged and scaled, minus pantry staples and ticked items, plus extras                   |
 | `get_pantry`         | The household's staples                                                                                                            |
-| `suggest_dinners`    | Trivet's own pick for each open evening of a week, with why; plans nothing                                                         |
+| `suggest_dinners`    | Low Key Meal's own pick for each open evening of a week, with why; plans nothing                                                   |
 | `import_recipe_link` | A trivetbox.com link that opens Add a recipe already reading a web page; saves nothing                                             |
 
 Plan, behind `plan:write`, only if the person ticks **Also let it plan** on the
@@ -276,7 +276,7 @@ only look is never shown the planning tools at all.
 
 Each change is recorded with the assistant that made it, and the latest shows
 under that assistant on the Household page ("Latest: Planned Cacio e Pepe for
-dinner on 2026-11-20"). Everything an assistant plans shows in Trivet to undo.
+dinner on 2026-11-20"). Everything an assistant plans shows in Low Key Meal to undo.
 An assistant can never delete a recipe, change the household, save a recipe
 without a person's review, or text the list.
 
@@ -288,7 +288,7 @@ since shared recipes are other people's words.
 
 ### Using it
 
-Once connected, ask in an ordinary chat, with Trivet switched on for that chat
+Once connected, ask in an ordinary chat, with Low Key Meal switched on for that chat
 (in Claude, the connectors menu under **+**). For example:
 
 - _What can I make with the grouper I bought?_
@@ -303,8 +303,8 @@ plan**.
 
 ### Ready-made asks
 
-Trivet also offers three MCP prompts, which Claude lists under **+** once
-Trivet is connected: **Plan my week** (with anything to take into account),
+Low Key Meal also offers three MCP prompts, which Claude lists under **+** once
+Low Key Meal is connected: **Plan my week** (with anything to take into account),
 **What can I make with…** and **What do I still need to buy?**. Each is a
 starting message that names the tools to use; it mentions planning only to an
 assistant that is allowed to plan.
@@ -314,7 +314,7 @@ assistant that is allowed to plan.
 - **`/api/mcp`:** the MCP endpoint, Streamable HTTP and stateless. Each
   request builds a server for the person the token belongs to
   ([`src/lib/mcp/`](src/lib/mcp/)).
-- **Sign-in:** Better Auth's `mcp()` plugin makes Trivet the OAuth 2.1
+- **Sign-in:** Better Auth's `mcp()` plugin makes Low Key Meal the OAuth 2.1
   provider, with `jwt()` signing the tokens. Assistants register by Client ID
   Metadata Document (`@better-auth/cimd`) or by dynamic registration.
   Registering grants nothing: every grant needs a person to sign in and
@@ -478,9 +478,9 @@ schema is present.
 
 ### Email and copyright notices
 
-Trivet sends through Resend and receives through ImprovMX, which forwards
+Low Key Meal sends through Resend and receives through ImprovMX, which forwards
 `copyright@trivetbox.com` (and any other alias set up in its dashboard) to the
-owner's inbox; nothing is stored. `copyright@` is the address of Trivet's DMCA
+owner's inbox; nothing is stored. `copyright@` is the address of Low Key Meal's DMCA
 designated agent, registered with the US Copyright Office on 19 November 2026
 and due for renewal by 19 November 2029. The agent's published details live in
 `src/lib/copyright-agent.ts` and appear in the terms' Copyright section. The
@@ -551,7 +551,7 @@ Two rejections were worth writing down, because neither is about the code:
   messaging service provider, acting only to transmit messages on our behalf"
   is doing real work in that sentence.
 
-**The app is called Trivet; the text messages still say McMullen Meal Magic.**
+**The app is called Low Key Meal; the text messages still say McMullen Meal Magic.**
 That is not an oversight. `BRAND` in `src/lib/legal.ts` is the name on the
 approved A2P campaign, it appears in every message body, and carrier vetting
 compares the two. Renaming it before the campaign is re-registered would not
@@ -560,7 +560,7 @@ messages, which is the same failure as being unregistered. The order is:
 register the new name, wait for approval, then change that one constant and the
 two tests that pin it. Those tests failing is the tripwire, and it is deliberate.
 
-The policy pages are another matter. Since 20 November 2026 they say Trivet:
+The policy pages are another matter. Since 20 November 2026 they say Low Key Meal:
 the campaign is not expected to be re-reviewed, and a reviewer reading a page
 is a person, where the filter reading messages is not. The old name is left in
 the message body, the opt-in box that promises those messages, and one line on
@@ -650,10 +650,10 @@ and privacy policy; the sign-up route refuses without it and records the date
 (`termsAcceptedAt`). Accounts from before 20 November 2026 have no date.
 
 **A household can download its own recipes**, which the terms promise until
-the day Trivet closes. The Household page offers a page to read or print
+the day Low Key Meal closes. The Household page offers a page to read or print
 (`.html`) and schema.org recipe data other apps import (`.json`), built by
 `src/lib/recipe-export.ts` and served by `/api/export` as an attachment. No
-photos: they would be links into Trivet's storage, which is the thing that
+photos: they would be links into Low Key Meal's storage, which is the thing that
 would be gone. Not the shared library or recipes other households shared,
 which are theirs. The iPhone app turns the attachment into the share sheet
 (`ContentView.swift`) from build 8; older builds show the file in place.
@@ -771,7 +771,7 @@ basket one search at a time.
 says it is not accepting new applications and has no waitlist (checked again in
 November 2026). A development key reaches only Instacart's test server, where a
 list opens but cannot be checked out, so it is not worth setting in production.
-A monthly reminder re-checks the page; once Trivet is on the public App Store,
+A monthly reminder re-checks the page; once Low Key Meal is on the public App Store,
 the plan is to ask Instacart about an integration directly.
 
 The integration is kept intact rather than deleted, but it says nothing about

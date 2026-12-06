@@ -51,7 +51,7 @@ const karla = localFont({
 export const metadata: Metadata = {
   // Absolute addresses for link previews and the sitemap, from one place.
   metadataBase: new URL(siteUrl()),
-  title: "Trivet",
+  title: "Low Key Meal",
   description: SITE_DESCRIPTION,
   openGraph: {
     siteName: SITE_NAME,
@@ -59,7 +59,10 @@ export const metadata: Metadata = {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     images: [
-      { url: "/front/plan.jpg", alt: "A week of dinners planned in Trivet" },
+      {
+        url: "/front/plan.jpg",
+        alt: "A week of dinners planned in Low Key Meal",
+      },
     ],
   },
   twitter: { card: "summary_large_image" },

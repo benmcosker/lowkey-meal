@@ -231,7 +231,7 @@ export function toRecipePage(
   householdName: string,
   on: Date,
 ): string {
-  const title = `${householdName}: recipes from Trivet`;
+  const title = `${householdName}: recipes from Low Key Meal`;
   const date = on.toLocaleDateString("en-US", {
     day: "numeric",
     month: "long",

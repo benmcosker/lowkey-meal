@@ -219,7 +219,7 @@ export function lineFor(row: LogRow): Line {
     default:
       words = plain(
         row.method === "prompts/get"
-          ? "Used one of Trivet’s ready-made asks"
+          ? "Used one of Low Key Meal’s ready-made asks"
           : (row.tool ?? row.method),
       );
   }

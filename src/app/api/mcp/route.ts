@@ -49,7 +49,7 @@ const protectedHandler = requireMcpAuth(
       // which would only send the assistant round the sign-in again.
       return refused(
         403,
-        "This assistant is no longer connected to Trivet. Reconnect it from the assistant's settings.",
+        "This assistant is no longer connected to Low Key Meal. Reconnect it from the assistant's settings.",
       );
     }
 
@@ -59,7 +59,7 @@ const protectedHandler = requireMcpAuth(
     if (!allowance.ok) {
       const response = refused(
         429,
-        "Trivet has had a lot of requests from your assistants today. Try again tomorrow.",
+        "Low Key Meal has had a lot of requests from your assistants today. Try again tomorrow.",
       );
       response.headers.set("retry-after", String(allowance.retryAfterSeconds));
       return response;
@@ -131,7 +131,7 @@ function notOffered(): Response {
       error: {
         code: -32000,
         message:
-          "Trivet answers each request over POST and keeps no stream or session open.",
+          "Low Key Meal answers each request over POST and keeps no stream or session open.",
       },
       id: null,
     },

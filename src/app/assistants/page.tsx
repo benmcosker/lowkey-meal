@@ -30,12 +30,12 @@ const CLAUDE_STEPS: ReactNode[] = [
     then <strong>Connectors</strong>.
   </>,
   <>
-    Choose <strong>Add custom connector</strong>. Call it Trivet and paste the
-    address above.
+    Choose <strong>Add custom connector</strong>. Call it Low Key Meal and paste
+    the address above.
   </>,
   <>
-    Choose <strong>Connect</strong>. Trivet&apos;s sign-in opens; sign in as you
-    always do.
+    Choose <strong>Connect</strong>. Low Key Meal&apos;s sign-in opens; sign in
+    as you always do.
   </>,
   <>
     Choose what it may do, then <strong>Connect</strong> again. That&apos;s it.
@@ -55,13 +55,14 @@ const CHATGPT_STEPS: ReactNode[] = [
     <strong>Add custom MCP server</strong>.
   </>,
   <>
-    Call it Trivet, paste the address above and choose <strong>OAuth</strong>.
-    Tick <strong>I understand and want to continue</strong>, then{" "}
+    Call it Low Key Meal, paste the address above and choose{" "}
+    <strong>OAuth</strong>. Tick{" "}
+    <strong>I understand and want to continue</strong>, then{" "}
     <strong>Create as a plugin</strong>.
   </>,
   <>
-    Choose <strong>Connect Trivet</strong>. Trivet&apos;s sign-in opens; sign in
-    as you always do.
+    Choose <strong>Connect Low Key Meal</strong>. Low Key Meal&apos;s sign-in
+    opens; sign in as you always do.
   </>,
   <>
     Choose what it may do, then <strong>Connect</strong>. That&apos;s it.
@@ -83,7 +84,7 @@ const GEMINI_STEPS: ReactNode[] = [
     accept the risks of a custom app and to link your account: accept, then{" "}
     <strong>Agree and continue</strong>.
   </>,
-  <>Trivet&apos;s sign-in opens; sign in as you always do.</>,
+  <>Low Key Meal&apos;s sign-in opens; sign in as you always do.</>,
   <>
     Choose what it may do and <strong>Connect</strong>, then{" "}
     <strong>Connect</strong> once more in Gemini to save it.
@@ -237,7 +238,7 @@ export default function AssistantsPage() {
           <Steps steps={GEMINI_STEPS} />
           <Typography variant="body2" color="text.muted" sx={{ maxWidth: 480 }}>
             Custom connectors depend on your Google account and where you live.
-            Trivet shows as Google on its own screen, sending you back to
+            Low Key Meal shows as Google on its own screen, sending you back to
             Google&apos;s account-linking address.
           </Typography>
         </Section>

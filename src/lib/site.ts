@@ -10,12 +10,13 @@
  * food.
  */
 
-export const SITE_NAME = "Trivet";
+export const SITE_NAME = "Low Key Meal";
 
-export const SITE_TITLE = "Trivet: recipe box, meal planner and grocery list";
+export const SITE_TITLE =
+  "Low Key Meal: recipe box, meal planner and grocery list";
 
 export const SITE_DESCRIPTION =
-  "Trivet keeps a household's recipes in one place, plans the week's dinners and writes the shopping list. Bring in recipes from a photo of a card, a cookbook page, a link or a PDF.";
+  "Low Key Meal keeps a household's recipes in one place, plans the week's dinners and writes the shopping list. Bring in recipes from a photo of a card, a cookbook page, a link or a PDF.";
 
 /**
  * The public origin. `BETTER_AUTH_URL` is the app's own origin in every

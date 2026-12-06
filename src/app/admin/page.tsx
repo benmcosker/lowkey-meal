@@ -178,7 +178,7 @@ export default async function AdminPage() {
       </Typography>
       <Typography variant="body2" sx={{ mb: 3 }}>
         <Link href="/admin/assistants">Assistant requests</Link>: what AI
-        assistants asked Trivet, kept 14 days.
+        assistants asked Low Key Meal, kept 14 days.
       </Typography>
 
       <AdminReports reports={reports} />

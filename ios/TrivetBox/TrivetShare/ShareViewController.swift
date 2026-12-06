@@ -305,7 +305,7 @@ struct ShareSheetView: View {
             VStack(alignment: .leading, spacing: 0) {
                 TrivetMark()
                     .frame(width: 44, height: 44)
-                    .accessibilityLabel("Trivet")
+                    .accessibilityLabel("Low Key Meal")
 
                 if model.state == .reading {
                     ProgressView()
@@ -352,7 +352,7 @@ struct ShareSheetView: View {
                             .tracking(1.6)
                             .foregroundStyle(green)
                             .padding(.top, 32)
-                        Text("Keep Trivet up front: in any share sheet, tap More, then Edit, then the + beside Trivet.")
+                        Text("Keep Low Key Meal up front: in any share sheet, tap More, then Edit, then the + beside Low Key Meal.")
                             .font(.system(size: 15))
                             .foregroundStyle(softInk)
                             .lineSpacing(3)
@@ -471,7 +471,7 @@ struct ShareSheetView: View {
         case .reading: return ""
         case .readingImages(let count):
             return count == 1 ? "Reading the image" : "Reading \(count) images"
-        case .ready, .readyText, .readyPhotos, .readyPDF: return "Ready for Trivet"
+        case .ready, .readyText, .readyPhotos, .readyPDF: return "Ready for Low Key Meal"
         case .social: return "Screenshot it instead"
         case .noLink: return "Nothing to read in that"
         case .refused(.tooMany): return "Six at a time"
@@ -488,30 +488,30 @@ struct ShareSheetView: View {
         case .readingImages:
             return "Finding the words, here on your phone. Nothing has been sent anywhere."
         case .ready(let host):
-            return "The recipe from \(host) is waiting. Open Trivet and it will be read on the Add a recipe page."
+            return "The recipe from \(host) is waiting. Open Low Key Meal and it will be read on the Add a recipe page."
         case .readyText(let screenshots?, _, _):
             let what = screenshots == 1 ? "1 screenshot is" : "\(screenshots) screenshots are"
-            return "The words from \(what) waiting. Open Trivet and they will be read on the Add a recipe page."
+            return "The words from \(what) waiting. Open Low Key Meal and they will be read on the Add a recipe page."
         case .readyText:
-            return "The recipe's text is waiting. Open Trivet and it will be read on the Add a recipe page."
+            return "The recipe's text is waiting. Open Low Key Meal and it will be read on the Add a recipe page."
         case .readyPhotos(let count):
             return count == 1
-                ? "Your photo is waiting. Open Trivet and it will be read as a card on the Add a recipe page."
-                : "Your \(count) photos are waiting. Open Trivet and they will be read as one recipe on the Add a recipe page."
+                ? "Your photo is waiting. Open Low Key Meal and it will be read as a card on the Add a recipe page."
+                : "Your \(count) photos are waiting. Open Low Key Meal and they will be read as one recipe on the Add a recipe page."
         case .readyPDF:
-            return "Your PDF is waiting. Open Trivet and it will be read on the Add a recipe page."
+            return "Your PDF is waiting. Open Low Key Meal and it will be read on the Add a recipe page."
         case .social(let name):
-            return "\(name) doesn't share captions with other apps. Take screenshots of the caption and share those to Trivet."
+            return "\(name) doesn't share captions with other apps. Take screenshots of the caption and share those to Low Key Meal."
         case .noLink:
             return "Share the recipe page itself, screenshots of the recipe, or its text."
         case .refused(.tooMany(let count)):
-            return "Trivet reads up to six screenshots or photos as one recipe, and you picked \(count). Share the six that hold the recipe."
+            return "Low Key Meal reads up to six screenshots or photos as one recipe, and you picked \(count). Share the six that hold the recipe."
         case .refused(.tooBig(let megabytes)):
-            return "Trivet takes PDFs up to 20 MB, and this one is \(megabytes) MB. A screenshot of each page will go through."
+            return "Low Key Meal takes PDFs up to 20 MB, and this one is \(megabytes) MB. A screenshot of each page will go through."
         case .refused(.mixed):
             return "Share one PDF on its own, or up to six screenshots and photos."
         case .failed:
-            return "Trivet couldn't keep that. Try sharing it again, or add it in Trivet under Upload."
+            return "Low Key Meal couldn't keep that. Try sharing it again, or add it in Low Key Meal under Upload."
         }
     }
 }

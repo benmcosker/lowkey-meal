@@ -498,7 +498,7 @@ function InviteForm({
                * emails it" also sets it apart from Text it, which opens your
                * own phone.
                */
-              helperText="Trivet emails it. Only that address can use it."
+              helperText="Low Key Meal emails it. Only that address can use it."
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               type="email"

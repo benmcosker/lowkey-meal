@@ -124,7 +124,7 @@ nonisolated enum VideoReader {
             SFSpeechRecognizer.requestAuthorization { continuation.resume(returning: $0) }
         }
         guard status == .authorized else {
-            return ("", "Speech recognition isn't allowed for Trivet, so only the words on screen were read. You can allow it in Settings.")
+            return ("", "Speech recognition isn't allowed for Low Key Meal, so only the words on screen were read. You can allow it in Settings.")
         }
         guard let recognizer = SFSpeechRecognizer(locale: .current) ?? SFSpeechRecognizer(locale: Locale(identifier: "en-US")),
               recognizer.isAvailable
@@ -132,7 +132,7 @@ nonisolated enum VideoReader {
             return ("", "Speech recognition isn't available right now.")
         }
         guard recognizer.supportsOnDeviceRecognition else {
-            return ("", "This language can't be recognised on the phone, so the spoken words were skipped. Trivet only uses on-device recognition.")
+            return ("", "This language can't be recognised on the phone, so the spoken words were skipped. Low Key Meal only uses on-device recognition.")
         }
 
         let request = SFSpeechURLRecognitionRequest(url: url)

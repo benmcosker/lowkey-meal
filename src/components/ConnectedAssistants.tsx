@@ -89,7 +89,7 @@ export function ConnectedAssistants({
           Connected assistants
         </Typography>
         <Typography color="text.secondary" sx={{ mb: 2 }}>
-          They see what you see in Trivet, and plan if you allowed it.
+          They see what you see in Low Key Meal, and plan if you allowed it.
           Disconnecting one stops it at once.
         </Typography>
         <Stack divider={<Divider />}>

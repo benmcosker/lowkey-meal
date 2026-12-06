@@ -14,8 +14,8 @@ import type { MetadataRoute } from "next";
  */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Trivet",
-    short_name: "Trivet",
+    name: "Low Key Meal",
+    short_name: "Low Key Meal",
     description:
       "Recipe box, weekly meal planner and grocery list for your household.",
     start_url: "/",

@@ -30,8 +30,8 @@ export type InviteTextKind = "family" | "outside";
  */
 export function inviteMessage(link: string, kind: InviteTextKind): string {
   return kind === "family"
-    ? `Join our recipe box on Trivet: ${link}`
-    : `Start your own recipe box on Trivet: ${link}`;
+    ? `Join our recipe box on Low Key Meal: ${link}`
+    : `Start your own recipe box on Low Key Meal: ${link}`;
 }
 
 /**

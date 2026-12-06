@@ -118,7 +118,7 @@ export function AuthForm({
                 {isSignUp
                   ? initialInviteCode
                     ? "A shared recipe box, weekly meal planner and shopping list. Your invite code is filled in."
-                    : "Trivet is invite-only. You will need a code from someone already using it."
+                    : "Low Key Meal is invite-only. You will need a code from someone already using it."
                   : "Sign in to see the family recipe box."}
               </Typography>
             </Box>

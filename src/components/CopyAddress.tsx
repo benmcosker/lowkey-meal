@@ -52,7 +52,7 @@ export function CopyAddress({
         type="text"
         readOnly
         value={address}
-        aria-label="Trivet's address for assistants"
+        aria-label="Low Key Meal's address for assistants"
         onFocus={(event: React.FocusEvent<HTMLInputElement>) =>
           event.currentTarget.select()
         }

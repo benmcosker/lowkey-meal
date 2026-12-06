@@ -148,6 +148,6 @@ export function isObjectionable(text: string | null | undefined): boolean {
  */
 export const OBJECTIONABLE_REFUSAL = {
   review:
-    "That review includes language Trivet doesn't publish. Reword it and save again.",
-  name: "That name includes language Trivet doesn't allow. Choose another.",
+    "That review includes language Low Key Meal doesn't publish. Reword it and save again.",
+  name: "That name includes language Low Key Meal doesn't allow. Choose another.",
 } as const;

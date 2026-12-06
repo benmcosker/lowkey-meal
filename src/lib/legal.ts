@@ -20,7 +20,7 @@
  * one is a display string with no promise attached to it: nothing outside the
  * app reads it, so it follows the rename freely.
  */
-export const APP_NAME = "Trivet";
+export const APP_NAME = "Low Key Meal";
 
 /**
  * The name on the A2P 10DLC campaign registration. These have to match.
