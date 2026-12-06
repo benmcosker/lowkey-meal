@@ -509,6 +509,37 @@ or renew are in [`DEPLOYING.md`](DEPLOYING.md#the-dmca-agent).
 The integration tests share one database and clean up after themselves, which
 means running them against a database you care about will empty it.
 
+## Name and brand
+
+The app was called Trivet until December 2026 and is now **Lowkey Meal** (one
+word, as the wordmark writes it). The rename was done in stages so that nothing
+users or Apple depend on moved:
+
+- **Changed:** the display name everywhere people read it (pages, emails, the
+  MCP descriptions, the iOS home-screen and share-sheet names), the logo, the
+  favicon, the app icon and launch mark, and the palette (dark teal and orange;
+  see Colour contrast below).
+- **Not changed, on purpose:** the bundle IDs (`com.trivetbox.app` and
+  `.TrivetShare`), the app group, the Xcode target and folder names, and the
+  domain `trivetbox.com`. A new bundle ID would be a new app in App Store
+  Connect, and the domain is tied to the iOS entitlements, sign-in cookies and
+  the email sender. Moving to `lowkeymeal.com` is a separate, phased change.
+  `BRAND` (the text-message name) is covered under Notes and limitations.
+- **Where the artwork lives:** the logo files are in `public/brand/` (a lockup
+  in light and dark, which the top bar swaps with a `<picture>`), the favicon is
+  `src/app/icon.svg`, the app icon and launch marks are in
+  `ios/TrivetBox/TrivetBox/Assets.xcassets`, and the two phone screenshots on the
+  public front page are `public/front/plan.jpg` and `upload.jpg`. The logo
+  was drawn by a family member; the Illustrator source is kept with her, not here.
+- **Retaking the front-page screenshots:** build and start the app, seed the
+  demo household (`npm run browse:seed`, then `seed:demo`), record AI consent
+  for that user, and screenshot `/plan` and `/upload` at 393x750 with
+  `deviceScaleFactor: 2`, light mode.
+- **Old names in the code:** a few identifiers still say Trivet (`isTrivetApp`,
+  `trivetHosts`, the `trivetScan` and `trivetVideo` bridge handlers, the stored
+  note prefix `Trivet side: `). They are invisible to users and changing them
+  needs a migration or an iOS release.
+
 ## Colour contrast
 
 Contrast is checked in two places, and both run on every pull request:
