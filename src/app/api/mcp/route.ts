@@ -9,6 +9,7 @@ import { claimAssistantCall } from "@/lib/mcp/activity";
 import { recordMcpExchange, requestLogEnabled } from "@/lib/mcp/request-log";
 import { MCP_SCOPES, mcpResource } from "@/lib/mcp/resource";
 import { trivetMcpServer } from "@/lib/mcp/server";
+import { withSigningKeyRetry } from "@/lib/mcp/signing-keys";
 import { reportError } from "@/lib/report-error";
 
 /**
@@ -139,8 +140,14 @@ function notOffered(): Response {
   );
 }
 
+/**
+ * A failed read of the signing keys is tried again once, then answered 503
+ * rather than crashing (signing-keys.ts).
+ */
+const checkedHandler = withSigningKeyRetry(protectedHandler);
+
 async function answer(request: Request): Promise<Response> {
-  return request.method === "POST" ? protectedHandler(request) : notOffered();
+  return request.method === "POST" ? checkedHandler(request) : notOffered();
 }
 
 async function handler(request: Request): Promise<Response> {
