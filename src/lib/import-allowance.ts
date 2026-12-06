@@ -9,7 +9,7 @@ import {
 /**
  * The monthly allowance of recipes a household may have read.
  *
- * Reading a recipe is the one thing Low Key Meal does that costs money every time,
+ * Reading a recipe is the one thing Lowkey Meal does that costs money every time,
  * so how many a household gets is what the paid plan is mostly for. This is
  * the product limit; `upload-quota.ts` is the separate, much looser daily
  * ceiling against a runaway loop, and both apply.

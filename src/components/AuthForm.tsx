@@ -112,13 +112,13 @@ export function AuthForm({
                 {/*
                  * Somebody who arrived from an invite link is holding a code
                  * already, and telling them they need one is the wrong first
-                 * line - while nothing said what Low Key Meal even is, which is the
+                 * line - while nothing said what Lowkey Meal even is, which is the
                  * one question a stranger has that copy alone can answer.
                  */}
                 {isSignUp
                   ? initialInviteCode
                     ? "A shared recipe box, weekly meal planner and shopping list. Your invite code is filled in."
-                    : "Low Key Meal is invite-only. You will need a code from someone already using it."
+                    : "Lowkey Meal is invite-only. You will need a code from someone already using it."
                   : "Sign in to see the family recipe box."}
               </Typography>
             </Box>

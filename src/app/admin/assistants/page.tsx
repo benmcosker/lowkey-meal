@@ -21,7 +21,7 @@ import { requireUser } from "@/lib/session";
 import { fonts } from "@/theme/theme";
 
 /**
- * What assistants have asked Low Key Meal: admin only, temporary
+ * What assistants have asked Lowkey Meal: admin only, temporary
  * (`request-log.ts`). Drawn on https://claude.ai/artifact/Bkrx4QPg1WjvdnAU9SRKpG:
  * visits (B) under the summary strip (C), stacking on a phone.
  *
@@ -186,7 +186,7 @@ export default async function AssistantRequestsPage({
       >
         The last {RETENTION_DAYS} days. Each visit is one sitting: the calls one
         person&apos;s assistant made within a few minutes. Never what they
-        typed, only what it asked Low Key Meal.
+        typed, only what it asked Lowkey Meal.
         {requestLogEnabled() ? "" : " Logging is switched off."}
       </Typography>
 

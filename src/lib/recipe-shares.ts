@@ -6,12 +6,12 @@ import { prisma } from "./db";
  * Sharing a recipe with one household, by the email of someone in it.
  *
  * By address rather than from a list, because a list of households to pick
- * from would either be every household on Low Key Meal - names nobody else needs
+ * from would either be every household on Lowkey Meal - names nobody else needs
  * to see - or only the ones linked by an invite, which leaves out the two
  * friends who were both invited by somebody else. An address is something
  * you only have for people you know.
  *
- * The cost of that is that the box answers whether an address is on Low Key Meal.
+ * The cost of that is that the box answers whether an address is on Lowkey Meal.
  * Signup is by invitation and only a signed-in household can ask, and each
  * household gets `LOOKUPS_PER_HOUR` tries, so it cannot be used to sweep a
  * list of addresses.
@@ -50,7 +50,7 @@ async function claimLookup(householdId: string, now = Date.now()) {
  * Share this household's recipe with the household of whoever has `email`.
  *
  * A household either side has hidden is answered as though the address were
- * not on Low Key Meal: hiding a household is meant to end contact, and "they hid
+ * not on Lowkey Meal: hiding a household is meant to end contact, and "they hid
  * you" is not news to deliver through a share box.
  */
 export async function shareWithHousehold(
@@ -88,7 +88,7 @@ export async function shareWithHousehold(
   });
   const target = user?.household;
   if (!target) {
-    return { ok: false, error: "Nobody on Low Key Meal has that address." };
+    return { ok: false, error: "Nobody on Lowkey Meal has that address." };
   }
   if (target.id === ownerHouseholdId) {
     return { ok: false, error: "That address is in your own household." };
@@ -102,7 +102,7 @@ export async function shareWithHousehold(
     },
   });
   if (hidden > 0) {
-    return { ok: false, error: "Nobody on Low Key Meal has that address." };
+    return { ok: false, error: "Nobody on Lowkey Meal has that address." };
   }
 
   await prisma.recipeShare.upsert({

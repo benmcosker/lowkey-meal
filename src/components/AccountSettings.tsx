@@ -135,7 +135,7 @@ export function AiConsent({
         </Typography>
         <Typography color="text.secondary" sx={{ mb: 2 }}>
           You agreed {agreed} that recipes you add from a photo, a PDF, a web
-          page or text are sent to Anthropic to be read. If you stop, Low Key
+          page or text are sent to Anthropic to be read. If you stop, Lowkey
           Meal asks again before it reads another. Typing a recipe in
           doesn&apos;t need this.
         </Typography>

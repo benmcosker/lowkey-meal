@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 /**
  * The front door. Signed in goes to the library, the iPhone app goes to
  * signing in (it is the app already), and everyone else - people and web
- * filters alike - reads what Low Key Meal is (`FrontPage`).
+ * filters alike - reads what Lowkey Meal is (`FrontPage`).
  */
 export default async function Home() {
   if (await getCurrentUser()) redirect("/recipes");

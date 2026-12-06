@@ -12,13 +12,13 @@ describe("inviteEmail", () => {
     // newsletter, and the second is the one that gets filtered.
     const { subject, text } = inviteEmail({
       link,
-      brand: "Low Key Meal",
+      brand: "Lowkey Meal",
       inviterName: "Ben",
       kind: "family",
       expiresInDays: 14,
     });
 
-    expect(subject).toBe("Ben invited you to Low Key Meal");
+    expect(subject).toBe("Ben invited you to Lowkey Meal");
     expect(text.startsWith("Ben has invited you")).toBe(true);
   });
 
@@ -27,14 +27,14 @@ describe("inviteEmail", () => {
     // one. Somebody deciding whether to click deserves to know which.
     const family = inviteEmail({
       link,
-      brand: "Low Key Meal",
+      brand: "Lowkey Meal",
       inviterName: "Ben",
       kind: "family",
       expiresInDays: 14,
     }).text;
     const outside = inviteEmail({
       link,
-      brand: "Low Key Meal",
+      brand: "Lowkey Meal",
       inviterName: "Ben",
       kind: "outside",
       householdName: "The Garcias",
@@ -49,7 +49,7 @@ describe("inviteEmail", () => {
   it("carries the link, the expiry and a way to ignore it", () => {
     const { text } = inviteEmail({
       link,
-      brand: "Low Key Meal",
+      brand: "Lowkey Meal",
       inviterName: "Ben",
       kind: "family",
       expiresInDays: 14,
@@ -66,13 +66,13 @@ describe("inviteEmail", () => {
   it("does not sign a mail with an empty name", () => {
     const { subject, text } = inviteEmail({
       link,
-      brand: "Low Key Meal",
+      brand: "Lowkey Meal",
       inviterName: "  ",
       kind: "family",
       expiresInDays: 1,
     });
 
-    expect(subject).toBe("Someone invited you to Low Key Meal");
+    expect(subject).toBe("Someone invited you to Lowkey Meal");
     expect(text).toMatch(/1 day\b/);
     expect(text).toMatch(/who sent this/);
   });
@@ -111,8 +111,8 @@ describe("emailInvite", () => {
     expect(send).toHaveBeenCalledWith(
       expect.objectContaining({
         to: "sister@example.com",
-        fromName: "Ben via Low Key Meal",
-        subject: "Ben invited you to Low Key Meal",
+        fromName: "Ben via Lowkey Meal",
+        subject: "Ben invited you to Lowkey Meal",
         text: expect.stringContaining(
           "https://trivetbox.com/sign-up?code=ABC123",
         ),
@@ -120,7 +120,7 @@ describe("emailInvite", () => {
     );
   });
 
-  it("sends as plain Low Key Meal, not 'via Low Key Meal' from nobody, with no name", async () => {
+  it("sends as plain Lowkey Meal, not 'via Lowkey Meal' from nobody, with no name", async () => {
     vi.stubEnv("EMAIL_LOG_ONLY", "true");
     const send = vi.spyOn(consoleEmailSender, "send");
 

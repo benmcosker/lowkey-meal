@@ -80,7 +80,7 @@ export function checkEnv(
 /** A single message naming everything that is wrong, rather than one per boot. */
 export function formatMissingRequired(missing: string[]): string {
   return [
-    `Low Key Meal cannot start: ${missing.length} required environment ` +
+    `Lowkey Meal cannot start: ${missing.length} required environment ` +
       `variable${missing.length === 1 ? "" : "s"} missing.`,
     ...missing.map((key) => `  - ${key}`),
     "",

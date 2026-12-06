@@ -103,7 +103,7 @@ const recipeShape = z.object({
   carbsG: z.number().int().min(0).max(1000).nullable().optional(),
   fatG: z.number().int().min(0).max(500).nullable().optional(),
   /**
-   * The four figures above are Low Key Meal's estimate from the ingredients, not
+   * The four figures above are Lowkey Meal's estimate from the ingredients, not
    * numbers the source printed. Set by the importer; the review form clears
    * it when somebody types their own figures.
    */

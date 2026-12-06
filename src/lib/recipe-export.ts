@@ -5,10 +5,10 @@ import { COURSE_LABEL } from "./recipe-schema";
 /**
  * "Download our recipes": a household's own recipes as a file it keeps.
  *
- * The terms promise it: if Low Key Meal closes, everyone can take their recipes
- * with them until it does. So the file must make sense with Low Key Meal gone, which
- * is why there are no photos (they would be links into Low Key Meal's storage) and
- * nothing that needs Low Key Meal to read.
+ * The terms promise it: if Lowkey Meal closes, everyone can take their recipes
+ * with them until it does. So the file must make sense with Lowkey Meal gone, which
+ * is why there are no photos (they would be links into Lowkey Meal's storage) and
+ * nothing that needs Lowkey Meal to read.
  *
  * Two shapes of the same recipes:
  * - **A page** (`.html`): opens in any browser, prints, and reads like the
@@ -231,7 +231,7 @@ export function toRecipePage(
   householdName: string,
   on: Date,
 ): string {
-  const title = `${householdName}: recipes from Low Key Meal`;
+  const title = `${householdName}: recipes from Lowkey Meal`;
   const date = on.toLocaleDateString("en-US", {
     day: "numeric",
     month: "long",
@@ -268,7 +268,7 @@ ${recipes.map(recipeHtml).join("\n")}
 `;
 }
 
-/** "trivet-recipes-2026-11-20.html". */
+/** "lowkey-meal-recipes-2026-11-20.html". */
 export function exportFileName(on: Date, extension: "html" | "json"): string {
-  return `trivet-recipes-${on.toISOString().slice(0, 10)}.${extension}`;
+  return `lowkey-meal-recipes-${on.toISOString().slice(0, 10)}.${extension}`;
 }

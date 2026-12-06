@@ -37,7 +37,7 @@ const UNIT: Record<MacroKey, string> = {
  * failed to fill is what would read as a gap, and most of the library is
  * photographed cards, which rarely print any of this.
  *
- * The one exception to "no caption": figures Low Key Meal estimated from the
+ * The one exception to "no caption": figures Lowkey Meal estimated from the
  * ingredients, rather than read off the recipe, say so in the heading. That
  * is the case the paragraph above warns about in reverse - an estimate shown
  * bare would read exactly as certain as the oven temperature.

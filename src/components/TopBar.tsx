@@ -54,7 +54,7 @@ function Logo() {
         />
         <img
           src="/brand/wordmark.svg"
-          alt="Low Key Meal"
+          alt="Lowkey Meal"
           width={96}
           height={29}
         />
@@ -122,7 +122,7 @@ export function TopBar({
         <Box
           component="a"
           href="/"
-          aria-label="Low Key Meal, home"
+          aria-label="Lowkey Meal, home"
           sx={{
             display: "flex",
             alignItems: "center",
@@ -263,7 +263,7 @@ export function TopBar({
            * flexGrow spacer that used to stand in for the nav - so both
            * defaulted to `order: 0` and sorted ahead of the wordmark's
            * `order: 1`. The spacer then grew, and the signed-out header read
-           * "Sign in | Low Key Meal", right-aligned, with the wordmark second.
+           * "Sign in | Lowkey Meal", right-aligned, with the wordmark second.
            */
           <Button
             component={Link}

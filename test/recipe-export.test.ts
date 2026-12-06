@@ -70,7 +70,7 @@ describe("the pieces", () => {
 
   it("names the file for the day", () => {
     expect(exportFileName(new Date("2026-11-20T09:00:00Z"), "json")).toBe(
-      "trivet-recipes-2026-11-20.json",
+      "lowkey-meal-recipes-2026-11-20.json",
     );
   });
 });
@@ -151,7 +151,7 @@ describe("the page", () => {
   it("has everything on the recipe, and no photos", () => {
     const page = toRecipePage([recipe()], "The McMullens", on);
     for (const text of [
-      "The McMullens: recipes from Low Key Meal",
+      "The McMullens: recipes from Lowkey Meal",
       "1 recipe, downloaded November 20, 2026",
       "Serves 4 · Prep 15 min · Cook 1 hr 15 min · Oven 400°F · Dinner",
       "1/2 cup flour, for dredging",

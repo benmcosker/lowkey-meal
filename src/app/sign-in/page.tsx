@@ -20,7 +20,7 @@ export default async function SignInPage({
       {deleted === "1" ? (
         <Box sx={{ mb: 3 }}>
           <PaperNote label="Your account is deleted" tone="good">
-            Everything in it is gone from Low Key Meal. Thank you for cooking
+            Everything in it is gone from Lowkey Meal. Thank you for cooking
             with us.
           </PaperNote>
         </Box>

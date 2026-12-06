@@ -107,7 +107,7 @@ export function ReportOrHide({
         <DialogTitle>Report this {what}</DialogTitle>
         <DialogContent>
           <DialogContentText sx={{ mb: 1.5 }}>
-            Low Key Meal&apos;s admins read every report within a day, and take
+            Lowkey Meal&apos;s admins read every report within a day, and take
             down what breaks the rules. {household.name} isn&apos;t told who
             reported it.
           </DialogContentText>
