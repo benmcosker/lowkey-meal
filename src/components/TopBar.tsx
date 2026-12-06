@@ -36,7 +36,7 @@ const chromeText = {
  * boundary. Only the serialisable parts of the user are handed in.
  */
 /**
- * The logo: the pan with its key above it, then the name. Plain <picture>
+ * The logo lockup: the pan with its key above the name (one file). Plain <picture>
  * elements rather than inline SVG so the dark scheme swaps files with the
  * browser's own media query and nothing is handed across the RSC boundary.
  * The files are Laura's outlines in `public/brand`.
@@ -47,13 +47,6 @@ function Logo() {
       component="span"
       sx={{ display: "flex", alignItems: "center", gap: "10px" }}
     >
-      <picture>
-        <source
-          media="(prefers-color-scheme: dark)"
-          srcSet="/brand/mark-dark.svg"
-        />
-        <img src="/brand/mark.svg" alt="" width={44} height={22} />
-      </picture>
       <picture>
         <source
           media="(prefers-color-scheme: dark)"
