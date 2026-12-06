@@ -29,7 +29,10 @@ nonisolated private let rule = dynamic(light: 0xcfc6b2, dark: 0x403830)
 /// The hosts that stay inside the app. Must match WKAppBoundDomains in
 /// ios/TrivetBox/Info.plist: a navigation to any other host fails in the web
 /// view, so those go to Safari instead.
-private let trivetHosts: Set<String> = ["trivetbox.com", "www.trivetbox.com"]
+private let trivetHosts: Set<String> = [
+    "trivetbox.com", "www.trivetbox.com",
+    "lowkeymeal.com", "www.lowkeymeal.com",
+]
 
 /// What the web view and the screen around it share.
 @Observable

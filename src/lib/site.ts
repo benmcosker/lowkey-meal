@@ -27,6 +27,20 @@ export function siteUrl(env: Record<string, string | undefined> = process.env) {
 }
 
 /**
+ * Every origin that serves this app, old and new. During the move from
+ * trivetbox.com to lowkeymeal.com both answer, and the sign-in endpoints refuse
+ * a request whose Origin they do not trust, so each has to be listed. The
+ * primary (`BETTER_AUTH_URL`) is trusted already; this adds the rest.
+ * DOMAIN-CUTOVER.md, phase 1.
+ */
+export const SITE_ORIGINS = [
+  "https://trivetbox.com",
+  "https://www.trivetbox.com",
+  "https://lowkeymeal.com",
+  "https://www.lowkeymeal.com",
+] as const;
+
+/**
  * Whether this deployment is the one people use. Preview deployments carry
  * their own addresses and are not for indexing.
  */

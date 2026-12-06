@@ -19,6 +19,7 @@ import { pruneUnapprovedAssistants } from "./mcp/access";
 import { BASE_SCOPES, MCP_SCOPES, mcpResource } from "./mcp/resource";
 import { isObjectionable, OBJECTIONABLE_REFUSAL } from "./objectionable";
 import { parsePhone } from "./phone";
+import { SITE_ORIGINS } from "./site";
 import { reportError } from "@/lib/report-error";
 
 const SIGN_UP_PATH = "/sign-up/email";
@@ -68,6 +69,7 @@ function readEmail(body: unknown): string {
 }
 
 export const auth = betterAuth({
+  trustedOrigins: [...SITE_ORIGINS],
   database: prismaAdapter(prisma, { provider: "postgresql" }),
   emailAndPassword: {
     enabled: true,
