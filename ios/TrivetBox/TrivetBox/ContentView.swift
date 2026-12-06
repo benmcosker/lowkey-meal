@@ -136,7 +136,7 @@ final class WebState {
 /// gives it a home-screen icon, keeps the family signed in, and says plainly
 /// when there is no connection to open it with.
 struct ContentView: View {
-    @State private var state = WebState(home: URL(string: "https://trivetbox.com")!)
+    @State private var state = WebState(home: URL(string: "https://lowkeymeal.com")!)
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {

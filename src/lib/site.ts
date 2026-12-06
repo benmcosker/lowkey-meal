@@ -23,7 +23,7 @@ export const SITE_DESCRIPTION =
  * deployment; the fallback is production's, for anything built without it.
  */
 export function siteUrl(env: Record<string, string | undefined> = process.env) {
-  return (env.BETTER_AUTH_URL ?? "https://trivetbox.com").replace(/\/$/, "");
+  return (env.BETTER_AUTH_URL ?? "https://lowkeymeal.com").replace(/\/$/, "");
 }
 
 /**

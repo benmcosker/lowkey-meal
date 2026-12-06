@@ -8,7 +8,7 @@ import { LinkButton } from "@/components/LinkButton";
 import { SITE_DESCRIPTION, SITE_NAME, siteUrl } from "@/lib/site";
 
 /**
- * What a visitor who is not signed in sees at trivetbox.com.
+ * What a visitor who is not signed in sees at lowkeymeal.com.
  *
  * Two readers. A person, who should learn in one screen what Lowkey Meal is and
  * find the way in. And the classifiers behind workplace web filters, which

@@ -1,6 +1,6 @@
 # Trivet for iPhone
 
-A thin native shell around [trivetbox.com](https://trivetbox.com): one screen,
+A thin native shell around [lowkeymeal.com](https://lowkeymeal.com) (until December 2026 trivetbox.com; both hosts are still listed everywhere below, so old links and builds keep working): one screen,
 the site full-screen, the family kept signed in. Everything Trivet does still
 happens on the site, so a change merged to `main` reaches the app with no new
 build. A new build is only needed when the Swift code here changes.

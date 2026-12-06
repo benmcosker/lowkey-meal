@@ -51,7 +51,7 @@ export default function PrivacyPage() {
       </Typography>
       <Typography color="text.secondary" sx={{ mb: 3 }}>
         {APP_NAME} is a recipe library, weekly meal planner and shopping list
-        for households, on the web at trivetbox.com and as an iPhone app. It is
+        for households, on the web at lowkeymeal.com and as an iPhone app. It is
         run by {COPYRIGHT_AGENT.name} (&ldquo;we&rdquo;), in Providence, Rhode
         Island, USA. It has no advertising and does not sell anyone&apos;s
         information. This policy covers the website and the app.
@@ -225,7 +225,7 @@ export default function PrivacyPage() {
           <strong>Sentry</strong> receives the error reports described above.
         </Item>
         <Item>
-          <strong>ImprovMX</strong> forwards email sent to trivetbox.com
+          <strong>ImprovMX</strong> forwards email sent to lowkeymeal.com
           addresses to us.
         </Item>
       </List>

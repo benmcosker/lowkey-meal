@@ -5,6 +5,7 @@ import { prisma } from "./db";
 import { emailAvailable, getEmailSender } from "./email";
 import { REPORT_REASONS, type ReportTarget } from "./moderation-copy";
 import { visibleRecipes } from "./recipe-visibility";
+import { siteUrl } from "./site";
 import { reportError } from "@/lib/report-error";
 
 export { REPORT_REASONS, type ReportTarget };
@@ -172,8 +173,8 @@ async function tellAdmins(
     `Reason: ${label}`,
     note ? `Their note: ${note}` : null,
     "",
-    `See it: https://trivetbox.com${described.path}`,
-    "Deal with it: https://trivetbox.com/admin",
+    `See it: ${siteUrl()}${described.path}`,
+    `Deal with it: ${siteUrl()}/admin`,
   ]
     .filter((line) => line !== null)
     .join("\n");

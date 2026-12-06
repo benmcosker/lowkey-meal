@@ -80,6 +80,31 @@ const nextConfig: NextConfig = {
    */
   async redirects() {
     return [
+      /**
+       * The old domain, sent to the new one (DOMAIN-CUTOVER.md in the plans
+       * repo). Three things are left on it on purpose:
+       *
+       * - `/api/` and `/.well-known/`: password-reset and invite links already
+       *   in people's inboxes, and the Apple site association file that the
+       *   old domain's Universal Links still read.
+       * - The app: a build from before the move has `trivetbox.com` as its
+       *   home and treats any other host as outside the app, so bouncing it
+       *   to Safari on every launch would be worse than serving it. It sends
+       *   `TrivetApp` in its user agent (`APP_USER_AGENT_MARKER`).
+       *
+       * Temporary (307) for now. Make it permanent once it has been the
+       * redirect for a while, because a browser remembers a 308 and there is
+       * no taking it back.
+       */
+      {
+        source: "/:path((?!api/|\\.well-known/).*)?",
+        has: [{ type: "host", value: "(www\\.)?trivetbox\\.com" }],
+        missing: [
+          { type: "header", key: "user-agent", value: ".*TrivetApp.*" },
+        ],
+        destination: "https://lowkeymeal.com/:path",
+        permanent: false,
+      },
       { source: "/legal/privacy", destination: "/privacy", permanent: true },
       { source: "/legal/terms", destination: "/terms", permanent: true },
       { source: "/legal/sms", destination: "/sms", permanent: true },
