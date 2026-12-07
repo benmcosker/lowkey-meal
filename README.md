@@ -478,9 +478,11 @@ schema is present.
 
 ### Email and copyright notices
 
-Lowkey Meal sends through Resend and receives through ImprovMX, which forwards
-`copyright@trivetbox.com` (and any other alias set up in its dashboard) to the
-owner's inbox; nothing is stored. `copyright@` is the address of Lowkey Meal's DMCA
+Lowkey Meal sends through Resend and receives through two free forwarders, one
+per domain, because each free tier allows only one: ImprovMX for
+`trivetbox.com`, which forwards `copyright@trivetbox.com` (and any other alias
+set up in its dashboard) to the owner's inbox, and Forward Email for
+`lowkeymeal.com`, a catch-all. Nothing is stored by either. `copyright@` is the address of Lowkey Meal's DMCA
 designated agent, registered with the US Copyright Office on 19 November 2026
 and due for renewal by 19 November 2029. The agent's published details live in
 `src/lib/copyright-agent.ts` and appear in the terms' Copyright section. The

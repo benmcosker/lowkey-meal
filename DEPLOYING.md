@@ -156,18 +156,18 @@ person reconnects it once with the new address.
 
 Set these in **Settings → Environment Variables**, for Production and Preview:
 
-| Variable                | Required | Value                                                                                                                                                             |
-| ----------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `DATABASE_URL`          | yes      | Neon **pooled** string                                                                                                                                            |
-| `DIRECT_DATABASE_URL`   | yes      | Neon **direct** string                                                                                                                                            |
-| `BETTER_AUTH_SECRET`    | yes      | `openssl rand -base64 32` — a fresh one, not the dev value                                                                                                        |
-| `BETTER_AUTH_URL`       | yes†     | The production origin, scheme and no trailing slash: `https://trivetbox.com`                                                                                      |
-| `ANTHROPIC_API_KEY`     | no       | Enables PDF extraction                                                                                                                                            |
-| `INSTACART_API_KEY`     | no       | **Not obtainable.** Instacart has closed new developer applications with no waitlist. Leave unset; the provider is hidden until a key exists.                     |
-| `INSTACART_API_BASE`    | no       | Only meaningful once a key exists: `https://connect.dev.instacart.tools` for development, `https://connect.instacart.com` for production                          |
-| `RESEND_API_KEY`        | no       | Enables password resets. Needs Sending access only. Without it `/forgot-password` says so rather than sending nothing                                             |
-| `EMAIL_FROM`            | no       | The sender address — `info@trivetbox.com`. Its domain must be verified under Resend → Domains; an unverified sender is accepted by the API and then not delivered |
-| `BLOB_READ_WRITE_TOKEN` | —        | Seeded by Vercel when the Blob store is connected, then stored like any other — a rotation is pasted in by hand and needs a redeploy (§2)                         |
+| Variable                | Required | Value                                                                                                                                                              |
+| ----------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `DATABASE_URL`          | yes      | Neon **pooled** string                                                                                                                                             |
+| `DIRECT_DATABASE_URL`   | yes      | Neon **direct** string                                                                                                                                             |
+| `BETTER_AUTH_SECRET`    | yes      | `openssl rand -base64 32` — a fresh one, not the dev value                                                                                                         |
+| `BETTER_AUTH_URL`       | yes†     | The production origin, scheme and no trailing slash: `https://lowkeymeal.com`                                                                                      |
+| `ANTHROPIC_API_KEY`     | no       | Enables PDF extraction                                                                                                                                             |
+| `INSTACART_API_KEY`     | no       | **Not obtainable.** Instacart has closed new developer applications with no waitlist. Leave unset; the provider is hidden until a key exists.                      |
+| `INSTACART_API_BASE`    | no       | Only meaningful once a key exists: `https://connect.dev.instacart.tools` for development, `https://connect.instacart.com` for production                           |
+| `RESEND_API_KEY`        | no       | Enables password resets. Needs Sending access only. Without it `/forgot-password` says so rather than sending nothing                                              |
+| `EMAIL_FROM`            | no       | The sender address — `info@lowkeymeal.com`. Its domain must be verified under Resend → Domains; an unverified sender is accepted by the API and then not delivered |
+| `BLOB_READ_WRITE_TOKEN` | —        | Seeded by Vercel when the Blob store is connected, then stored like any other — a rotation is pasted in by hand and needs a redeploy (§2)                          |
 
 Mail goes through Resend rather than Twilio, and that is the one place this
 deployment keeps a second vendor. Twilio sells email — it owns SendGrid, and it
@@ -216,6 +216,39 @@ to `copyright@` and `support@` as never spam: a takedown notice
 nobody sees is the one email this setup exists for. Testing the forward from
 the same Gmail it forwards to does not work (Gmail drops its own message
 coming back); test from any other account.
+
+**`lowkeymeal.com` receives through Forward Email**, not ImprovMX: ImprovMX's
+free tier covers one domain and `trivetbox.com` holds it, and $9 a month was not
+worth it for a hobby app. Forward Email's free plan allows any number of domains
+and forwards without storing anything. Set up 7 December 2026. Three things
+differ from the ImprovMX setup above:
+
+- **DNS is at Wix, not Vercel.** The domain is registered at Wix; its
+  nameservers were pointed at Vercel and then reset, because Vercel's DNS would
+  not accept any record for the zone. Wix's own records page holds all of them.
+  `trivetbox.com` stays on Vercel DNS.
+- **The apex MX records cannot go in Wix's "Other MX records" box**, which only
+  takes subdomains. They go through **Your mailbox → connect a business email →
+  Other**. That form hardcodes the priorities at 10 and 20, and Forward Email's
+  verification accepts them.
+- **The forwarding rule is a TXT record**, and the free plan keeps it in DNS.
+  That makes the destination address public to anyone who looks the domain up,
+  so use Forward Email's **Encrypt** button and publish the encrypted value.
+
+| Name    | Type | Value                                          |
+| ------- | ---- | ---------------------------------------------- |
+| (blank) | MX   | `mx1.forwardemail.net`, priority 10            |
+| (blank) | MX   | `mx2.forwardemail.net`, priority 20            |
+| (blank) | TXT  | `forward-email=` and the encrypted destination |
+
+That one TXT is a catch-all: `support@`, `info@`, `copyright@` and anything else
+at `lowkeymeal.com` reach the owner's inbox. Per-alias rules are possible on the
+free plan (options A to G in Forward Email's FAQ) but not needed. Resend's
+records for this domain are a DKIM TXT on `resend._domainkey`, two CNAMEs on
+`rsend` and `send`, and a `_dmarc` TXT. Its current format uses CNAMEs where the
+older one used an SPF TXT and an MX. The first forwarded test landed in spam,
+as with ImprovMX, so the receiving inbox has a filter marking mail to
+`lowkeymeal.com` as never spam.
 
 ### The DMCA agent
 
