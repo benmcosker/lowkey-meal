@@ -125,7 +125,7 @@ export function trivetMcpServer(
     {
       title: "Get a recipe",
       description:
-        "One recipe in full: ingredients, method, timings, oven, equipment, nutrition per serving, notes and source. Takes the id from search_recipes, get_week or a trivetbox.com recipe link.",
+        "One recipe in full: ingredients, method, timings, oven, equipment, nutrition per serving, notes and source. Takes the id from search_recipes, get_week or a lowkeymeal.com recipe link.",
       inputSchema: {
         id: z
           .string()

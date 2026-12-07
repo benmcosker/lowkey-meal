@@ -14,7 +14,7 @@ export function siteOrigin(
   return (env.BETTER_AUTH_URL ?? "https://lowkeymeal.com").replace(/\/+$/, "");
 }
 
-/** `https://trivetbox.com/api/mcp`, or the local equivalent in development. */
+/** `https://lowkeymeal.com/api/mcp`, or the local equivalent in development. */
 export function mcpResource(
   env: Record<string, string | undefined> = process.env,
 ): string {
