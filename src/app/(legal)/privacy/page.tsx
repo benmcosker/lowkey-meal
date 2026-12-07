@@ -7,12 +7,18 @@ import { COPYRIGHT_AGENT } from "@/lib/copyright-agent";
 import {
   APP_NAME,
   CONTACT_EMAIL,
-  LEGAL_UPDATED,
   SMS_FREQUENCY,
   SMS_NO_SHARING,
   SMS_PROVIDER,
   SMS_RATES,
 } from "@/lib/legal";
+
+/**
+ * This page's own date, not `LEGAL_UPDATED`: that one is shared with the
+ * text-message page, whose wording the carriers reviewed and which did not
+ * change when the mail forwarders did.
+ */
+const PRIVACY_UPDATED = "7 December 2026";
 
 export const metadata: Metadata = {
   title: `Privacy Policy — ${APP_NAME}`,
@@ -225,7 +231,11 @@ export default function PrivacyPage() {
           <strong>Sentry</strong> receives the error reports described above.
         </Item>
         <Item>
-          <strong>ImprovMX</strong> forwards email sent to lowkeymeal.com
+          <strong>Forward Email</strong> forwards email sent to lowkeymeal.com
+          addresses to us.
+        </Item>
+        <Item>
+          <strong>ImprovMX</strong> forwards email sent to trivetbox.com
           addresses to us.
         </Item>
       </List>
@@ -310,7 +320,7 @@ export default function PrivacyPage() {
       </Para>
 
       <Typography variant="body2" color="text.secondary">
-        Last updated {LEGAL_UPDATED}.
+        Last updated {PRIVACY_UPDATED}.
       </Typography>
     </>
   );
