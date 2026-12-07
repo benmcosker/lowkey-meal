@@ -20,7 +20,7 @@ import type { EmailSender, EmailSenderInfo } from "./types";
  * of complexity.
  *
  * `EMAIL_FROM` has to be an address at a domain verified with Resend, which for
- * this deployment means trivetbox.com. An unverified sender is accepted by the
+ * this deployment means lowkeymeal.com. An unverified sender is accepted by the
  * API and then not delivered, so it is treated as a credential here rather than
  * as a setting with a sensible default - a default would be a guess that fails
  * silently.

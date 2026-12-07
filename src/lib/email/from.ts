@@ -19,7 +19,7 @@ const MAX_DISPLAY_NAME = 64;
 
 /**
  * The address part of `EMAIL_FROM`, whether it was set bare
- * (`info@trivetbox.com`) or already with a name (`Lowkey Meal <info@...>`).
+ * (`info@lowkeymeal.com`) or already with a name (`Lowkey Meal <info@...>`).
  * Either way the name here wins, so the env var cannot override what a
  * particular mail says it is from.
  */
