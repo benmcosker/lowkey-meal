@@ -71,7 +71,7 @@ describe("smsHref", () => {
     const href = smsHref("Join: https://lowkeymeal.com/sign-up?code=ABC123");
 
     expect(href).toBe(
-      "sms:?&body=Join%3A%20https%3A%2F%2Ftrivetbox.com%2Fsign-up%3Fcode%3DABC123",
+      "sms:?&body=Join%3A%20https%3A%2F%2Flowkeymeal.com%2Fsign-up%3Fcode%3DABC123",
     );
     expect(decodeURIComponent(href.split("body=")[1])).toBe(
       "Join: https://lowkeymeal.com/sign-up?code=ABC123",
