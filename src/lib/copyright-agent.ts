@@ -15,5 +15,5 @@ export const COPYRIGHT_AGENT = {
   street: "39 Emeline Street",
   cityLine: "Providence, RI 02906",
   phone: "(401) 753-2581",
-  email: "copyright@trivetbox.com",
+  email: "copyright@lowkeymeal.com",
 } as const;
