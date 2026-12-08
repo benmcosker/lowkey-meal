@@ -254,10 +254,12 @@ as with ImprovMX, so the receiving inbox has a filter marking mail to
 
 ### The DMCA agent
 
-Trivet's designated agent for copyright notices is registered with the US
-Copyright Office's DMCA Designated Agent Directory (filed 19 November 2026,
-$6): service provider Benjamin James McOsker, alternate names Trivet,
-trivetbox.com, www.trivetbox.com and Ben McOsker. The published details are
+Lowkey Meal's designated agent for copyright notices is registered with the
+US Copyright Office's DMCA Designated Agent Directory (filed 19 November 2026,
+$6; amended 8 December 2026, $6 again, to add the lowkeymeal.com names and
+email): service provider Benjamin James McOsker, agent email
+`copyright@lowkeymeal.com`, eight alternate names. The directory entry is the
+list of record for those names. The published details are
 in `src/lib/copyright-agent.ts`, which the terms page reads; the law asks that
 the two match, so amend the filing first ($6) and that file the same week.
 **The designation lapses unless renewed every three years: renew by 19
@@ -291,7 +293,7 @@ so nothing is waiting on it.
 ## 5. Check the deploy
 
 ```bash
-curl https://trivetbox.com/api/health
+curl https://lowkeymeal.com/api/health
 ```
 
 Healthy:
@@ -332,7 +334,7 @@ VALUES ('bootstrap-invite', 'PICKSOMETHINGRANDOM',
         now() + interval '7 days', now(), 'bootstrap');
 ```
 
-Then open `https://trivetbox.com/sign-up?code=PICKSOMETHINGRANDOM`.
+Then open `https://lowkeymeal.com/sign-up?code=PICKSOMETHINGRANDOM`.
 
 That row is a placeholder, not a login — it has no password and cannot sign in.
 Delete it once your real account exists:
