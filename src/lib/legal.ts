@@ -55,12 +55,12 @@ export const BRAND = "McMullen Meal Magic";
 /**
  * Where HELP and privacy questions go. Must be an address somebody reads.
  *
- * An ImprovMX alias that forwards to the owner's own inbox (DEPLOYING.md,
+ * A Forward Email alias that forwards to the owner's own inbox (DEPLOYING.md,
  * "Email and copyright notices"), so a personal address is not printed on
  * every public page. If the alias is ever removed, mail here bounces: check
- * it still forwards before changing anything in ImprovMX.
+ * it still forwards before changing anything in Forward Email.
  */
-export const CONTACT_EMAIL = "support@trivetbox.com";
+export const CONTACT_EMAIL = "support@lowkeymeal.com";
 
 /**
  * What people are told to expect, and what the app must then stay under.

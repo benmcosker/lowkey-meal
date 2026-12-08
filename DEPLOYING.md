@@ -205,12 +205,14 @@ domain may carry only one SPF record per name, so a second sender on the bare
 domain means merging its `include:` into that one TXT, not adding another.
 `p=none` asks receiving servers to report, never to reject.
 
-The aliases are in the ImprovMX dashboard, which is the list of record:
-`copyright@trivetbox.com` is the DMCA agent's address (below), and
-`support@trivetbox.com` is `CONTACT_EMAIL`: the address on every policy page
-and in the text-message HELP wording, so it must keep forwarding.
-`info@trivetbox.com` is the sender of Trivet's own emails (`EMAIL_FROM`), so
-a reply to a password reset reaches someone. There is no catch-all, so any other address bounces. Gmail filed the
+Two forwarders, one per domain. On `lowkeymeal.com` Forward Email has a
+catch-all, so `copyright@` (the DMCA agent's address, below), `support@`
+(`CONTACT_EMAIL`: the address on every policy page and in the text-message
+HELP wording, so it must keep forwarding) and `info@` (the sender of the
+app's own emails, `EMAIL_FROM`, so a reply to a password reset reaches
+someone) all arrive. The old `trivetbox.com` aliases stay in the ImprovMX
+dashboard until that domain is retired, because mail already in the wild still
+uses them. On ImprovMX there is no catch-all, so any other address bounces. Gmail filed the
 first forwarded test as junk, so the receiving inbox has filters marking mail
 to `copyright@` and `support@` as never spam: a takedown notice
 nobody sees is the one email this setup exists for. Testing the forward from
