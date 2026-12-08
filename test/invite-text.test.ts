@@ -7,24 +7,24 @@ describe("inviteLink", () => {
   afterEach(() => vi.unstubAllEnvs());
 
   it("is the sign-up page on the configured origin, carrying the code", () => {
-    vi.stubEnv("BETTER_AUTH_URL", "https://trivetbox.com");
+    vi.stubEnv("BETTER_AUTH_URL", "https://lowkeymeal.com");
 
     expect(inviteLink("ABC123")).toBe(
-      "https://trivetbox.com/sign-up?code=ABC123",
+      "https://lowkeymeal.com/sign-up?code=ABC123",
     );
   });
 
   it("ignores a trailing slash or a path on the configured origin", () => {
-    // A base of `https://trivetbox.com/` must not produce `//sign-up`, and a
+    // A base of `https://lowkeymeal.com/` must not produce `//sign-up`, and a
     // base somebody set with a path must not nest the sign-up page under it.
-    vi.stubEnv("BETTER_AUTH_URL", "https://trivetbox.com/");
+    vi.stubEnv("BETTER_AUTH_URL", "https://lowkeymeal.com/");
     expect(inviteLink("ABC123")).toBe(
-      "https://trivetbox.com/sign-up?code=ABC123",
+      "https://lowkeymeal.com/sign-up?code=ABC123",
     );
 
-    vi.stubEnv("BETTER_AUTH_URL", "https://trivetbox.com/recipes");
+    vi.stubEnv("BETTER_AUTH_URL", "https://lowkeymeal.com/recipes");
     expect(inviteLink("ABC123")).toBe(
-      "https://trivetbox.com/sign-up?code=ABC123",
+      "https://lowkeymeal.com/sign-up?code=ABC123",
     );
   });
 
@@ -45,7 +45,7 @@ describe("inviteLink", () => {
 });
 
 describe("the text itself", () => {
-  const link = "https://trivetbox.com/sign-up?code=ABC123";
+  const link = "https://lowkeymeal.com/sign-up?code=ABC123";
 
   it("says what joining means for each kind of invite", () => {
     expect(inviteMessage(link, "family")).toContain("Join our recipe box");
@@ -68,13 +68,13 @@ describe("smsHref", () => {
   it("encodes the link so its ? and = survive inside the body", () => {
     // Unencoded, the link's own query string would be read as the sms:
     // link's, and the body would end at `code`.
-    const href = smsHref("Join: https://trivetbox.com/sign-up?code=ABC123");
+    const href = smsHref("Join: https://lowkeymeal.com/sign-up?code=ABC123");
 
     expect(href).toBe(
-      "sms:?&body=Join%3A%20https%3A%2F%2Ftrivetbox.com%2Fsign-up%3Fcode%3DABC123",
+      "sms:?&body=Join%3A%20https%3A%2F%2Flowkeymeal.com%2Fsign-up%3Fcode%3DABC123",
     );
     expect(decodeURIComponent(href.split("body=")[1])).toBe(
-      "Join: https://trivetbox.com/sign-up?code=ABC123",
+      "Join: https://lowkeymeal.com/sign-up?code=ABC123",
     );
   });
 });

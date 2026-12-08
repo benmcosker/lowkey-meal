@@ -11,7 +11,7 @@ import {
   resetPasswordEmail,
 } from "@/lib/email/reset-password";
 
-const LINK = "https://trivetbox.com/api/auth/reset-password/abc123";
+const LINK = "https://lowkeymeal.com/api/auth/reset-password/abc123";
 
 function withEnv(env: Record<string, string | undefined>) {
   for (const [key, value] of Object.entries(env)) {
@@ -76,11 +76,11 @@ describe("which sender a deployment gets", () => {
     expect(resendSender.info().available).toBe(false);
     expect(resendSender.info().unavailableReason).toContain("EMAIL_FROM");
 
-    withEnv({ RESEND_API_KEY: undefined, EMAIL_FROM: "hi@trivetbox.com" });
+    withEnv({ RESEND_API_KEY: undefined, EMAIL_FROM: "hi@lowkeymeal.com" });
     expect(resendSender.info().available).toBe(false);
     expect(resendSender.info().unavailableReason).toContain("RESEND_API_KEY");
 
-    withEnv({ RESEND_API_KEY: "re_x", EMAIL_FROM: "hi@trivetbox.com" });
+    withEnv({ RESEND_API_KEY: "re_x", EMAIL_FROM: "hi@lowkeymeal.com" });
     expect(resendSender.info().available).toBe(true);
   });
 
@@ -94,7 +94,7 @@ describe("which sender a deployment gets", () => {
       TWILIO_ACCOUNT_SID: "AC.x",
       TWILIO_AUTH_TOKEN: "the-sms-one",
       RESEND_API_KEY: undefined,
-      EMAIL_FROM: "hi@trivetbox.com",
+      EMAIL_FROM: "hi@lowkeymeal.com",
     });
     expect(resendSender.info().available).toBe(false);
     expect(emailAvailable()).toBe(false);
@@ -128,7 +128,7 @@ describe("which sender a deployment gets", () => {
   it("is available in production only with real credentials", () => {
     withEnv({
       RESEND_API_KEY: "re_x",
-      EMAIL_FROM: "hi@trivetbox.com",
+      EMAIL_FROM: "hi@lowkeymeal.com",
       NODE_ENV: "production",
     });
     expect(emailAvailable()).toBe(true);
@@ -157,16 +157,16 @@ describe("what is actually sent to Resend", () => {
   }
 
   it("signs a mail with no sender name as the app, never a bare address", async () => {
-    withEnv({ RESEND_API_KEY: "re_x", EMAIL_FROM: "info@trivetbox.com" });
+    withEnv({ RESEND_API_KEY: "re_x", EMAIL_FROM: "info@lowkeymeal.com" });
     const body = captureSend();
 
     await resendSender.send({ to: "a@example.com", subject: "s", text: "t" });
 
-    expect(body().from).toBe('"Lowkey Meal" <info@trivetbox.com>');
+    expect(body().from).toBe('"Lowkey Meal" <info@lowkeymeal.com>');
   });
 
   it("sends an invitation as the person who sent it", async () => {
-    withEnv({ RESEND_API_KEY: "re_x", EMAIL_FROM: "info@trivetbox.com" });
+    withEnv({ RESEND_API_KEY: "re_x", EMAIL_FROM: "info@lowkeymeal.com" });
     const body = captureSend();
 
     await resendSender.send({
@@ -177,19 +177,19 @@ describe("what is actually sent to Resend", () => {
     });
 
     expect(body().from).toBe(
-      '"Ben McOsker via Lowkey Meal" <info@trivetbox.com>',
+      '"Ben McOsker via Lowkey Meal" <info@lowkeymeal.com>',
     );
   });
 
   it("keeps the verified address when EMAIL_FROM already carries a name", async () => {
     withEnv({
       RESEND_API_KEY: "re_x",
-      EMAIL_FROM: "Old Name <info@trivetbox.com>",
+      EMAIL_FROM: "Old Name <info@lowkeymeal.com>",
     });
     const body = captureSend();
 
     await resendSender.send({ to: "a@example.com", subject: "s", text: "t" });
 
-    expect(body().from).toBe('"Lowkey Meal" <info@trivetbox.com>');
+    expect(body().from).toBe('"Lowkey Meal" <info@lowkeymeal.com>');
   });
 });
