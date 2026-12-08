@@ -19,6 +19,10 @@ import { PAGE_MAX_WIDTH, PAGE_PADDING_X } from "@/theme/page";
  * them, which also means the signed-out sign-in page carries them - the one
  * page a reviewer is guaranteed to land on.
  *
+ * The one place the name carries a ™. A trademark claim needs no
+ * symbol, so this is a notice, not a requirement; keep it to ™ and never
+ * ® until the mark is registered.
+ *
  * Plain MUI Links with an href, never `component={Link}`: this renders inside
  * a server component, and a function crossing that boundary into MUI's client
  * code typechecks, builds, and then fails at render.
@@ -48,7 +52,7 @@ export function SiteFooter({ showPricing = true }: { showPricing?: boolean }) {
         }}
       >
         <Typography variant="body2" color="text.secondary">
-          {APP_NAME}
+          {APP_NAME}™
         </Typography>
         {showPricing && (
           <Link href="/pricing" variant="body2">
