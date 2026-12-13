@@ -15,12 +15,7 @@ import {
   SMS_PURPOSE,
   SMS_RATES,
 } from "@/lib/legal";
-import {
-  PRICE_MONTHLY_USD,
-  PRICE_YEARLY_USD,
-  REFUND_DAYS,
-  TRIAL_DAYS,
-} from "@/lib/pricing";
+import { PRICE_MONTHLY_USD, REFUND_DAYS, TRIAL_DAYS } from "@/lib/pricing";
 
 export const metadata: Metadata = {
   title: `Terms of Service — ${APP_NAME}`,
@@ -225,9 +220,7 @@ export default async function TermsPage() {
         an AI assistant are free. A paid plan, charged per household, adds
         recipe imports beyond the free allowance, shopping lists by text
         message, and sharing with other households.
-        {inApp
-          ? ""
-          : ` It costs US$${PRICE_MONTHLY_USD} a month or US$${PRICE_YEARLY_USD} a year.`}
+        {inApp ? "" : ` It costs US$${PRICE_MONTHLY_USD} a month.`}
       </Typography>
       <Typography sx={{ mb: 1 }}>
         A household that is new to {APP_NAME} gets the paid features free for{" "}

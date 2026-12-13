@@ -5,12 +5,7 @@ import Link from "next/link";
 
 import { inTrivetApp } from "@/lib/in-app";
 import { APP_NAME } from "@/lib/legal";
-import {
-  PRICE_MONTHLY_USD,
-  PRICE_YEARLY_USD,
-  REFUND_DAYS,
-  TRIAL_DAYS,
-} from "@/lib/pricing";
+import { PRICE_MONTHLY_USD, REFUND_DAYS, TRIAL_DAYS } from "@/lib/pricing";
 
 export const metadata: Metadata = {
   title: `Pricing — ${APP_NAME}`,
@@ -54,8 +49,7 @@ export default async function PricingPage() {
         The household plan
       </Typography>
       <Typography sx={{ mb: 1 }}>
-        US${PRICE_MONTHLY_USD} a month, or US${PRICE_YEARLY_USD} a year, for the
-        whole household. It adds:
+        US${PRICE_MONTHLY_USD} a month for the whole household. It adds:
       </Typography>
       <Typography component="div" sx={{ mb: 1 }}>
         <ul>
