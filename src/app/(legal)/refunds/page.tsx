@@ -4,11 +4,7 @@ import Link from "next/link";
 
 import { inTrivetApp } from "@/lib/in-app";
 import { APP_NAME, CONTACT_EMAIL, LEGAL_UPDATED } from "@/lib/legal";
-import {
-  PRICE_MONTHLY_USD,
-  PRICE_YEARLY_USD,
-  REFUND_DAYS,
-} from "@/lib/pricing";
+import { PRICE_MONTHLY_USD, REFUND_DAYS } from "@/lib/pricing";
 
 export const metadata: Metadata = {
   title: `Refund Policy — ${APP_NAME}`,
@@ -32,10 +28,8 @@ export default async function RefundsPage() {
       </Typography>
       <Typography color="text.secondary" sx={{ mb: 3 }}>
         This applies to the paid household plan
-        {inApp
-          ? ""
-          : ` at US$${PRICE_MONTHLY_USD} a month or US$${PRICE_YEARLY_USD} a year`}
-        . {APP_NAME} itself is free to use.
+        {inApp ? "" : ` at US$${PRICE_MONTHLY_USD} a month`}. {APP_NAME} itself
+        is free to use.
       </Typography>
 
       <Typography variant="h2" sx={{ mb: 1 }}>
