@@ -64,17 +64,30 @@ export function AuthForm({
       termsAccepted: boolean;
     }) => ReturnType<typeof signUp.email>;
 
-    const result = isSignUp
-      ? await signUpWithExtras({
-          name,
-          email,
-          password,
-          inviteCode,
-          phone,
-          smsConsent,
-          termsAccepted,
-        })
-      : await signIn.email({ email, password });
+    // A request that never reaches the server (offline, a dropped connection,
+    // airplane mode) makes the client throw rather than return `error`. Safari
+    // words it "Load failed". Without this the button stayed busy for good and
+    // the failure only reached Sentry.
+    let result: Awaited<ReturnType<typeof signIn.email>>;
+    try {
+      result = isSignUp
+        ? await signUpWithExtras({
+            name,
+            email,
+            password,
+            inviteCode,
+            phone,
+            smsConsent,
+            termsAccepted,
+          })
+        : await signIn.email({ email, password });
+    } catch {
+      setError(
+        "Could not reach Lowkey Meal. Check your connection and try again.",
+      );
+      setBusy(false);
+      return;
+    }
 
     if (result.error) {
       setError(result.error.message ?? "Something went wrong. Try again.");
