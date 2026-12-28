@@ -21,7 +21,6 @@ import { formatQuantity } from "./quantity";
 const ML_PER_TSP = 4.92892;
 const ML_PER_TBSP = 14.7868;
 const ML_PER_CUP = 236.588;
-const ML_PER_QUART = 946.353;
 const G_PER_OZ = 28.3495;
 
 /** The multiple of `step` nearest `value`. */
@@ -125,11 +124,9 @@ function volumeToUs(ml: number): Amount | null {
   if (ml < 60) {
     return { quantity: roundTo(ml / ML_PER_TBSP, 1 / 2), unit: "tbsp" };
   }
-  if (ml < 950) {
-    const cups = nearestCup(ml / ML_PER_CUP);
-    return { quantity: cups, unit: cups <= 1 ? "cup" : "cups" };
-  }
-  return { quantity: roundTo(ml / ML_PER_QUART, 1 / 4), unit: "qt" };
+  // Cups all the way up: American recipes say "4 cups" of stock, not a quart.
+  const cups = nearestCup(ml / ML_PER_CUP);
+  return { quantity: cups, unit: cups <= 1 ? "cup" : "cups" };
 }
 
 function weightToUs(grams: number): Amount | null {

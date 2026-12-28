@@ -39,8 +39,8 @@ describe("toUsAmount: volume", () => {
     [250, "ml", "1 cup"],
     [500, "ml", "2 cups"],
     [750, "ml", "3 1/4 cups"],
-    [1, "l", "1 qt"],
-    [2, "L", "2 qt"],
+    [1, "l", "4 1/4 cups"],
+    [2, "L", "8 1/2 cups"],
     [2, "dl", "3/4 cup"],
   ])("%s %s is %s", (quantity, unit, expected) => {
     expect(amount(quantity, unit)).toBe(expected);
