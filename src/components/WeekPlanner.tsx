@@ -555,6 +555,18 @@ const TEXT_ACTION_SX = {
   letterSpacing: "0.12em",
 } as const;
 
+/**
+ * Hidden until its row is approached, but only where something can hover.
+ *
+ * Width alone used to decide this, and an iPad is as wide as a laptop: the
+ * labels were invisible there, still tappable, and still took their space.
+ */
+const HOVER_REVEAL_SX = {
+  opacity: 1,
+  transition: "opacity 120ms",
+  "@media (min-width: 900px) and (hover: hover)": { opacity: 0 },
+} as const;
+
 function addDaysIso(iso: string, days: number): string {
   const date = new Date(`${iso}T00:00:00.000Z`);
   date.setUTCDate(date.getUTCDate() + days);
@@ -857,8 +869,7 @@ export function WeekPlanner({
               // Pulled up to sit on the first line of a name that wrapped.
               mt: "-1px",
               flexShrink: 0,
-              opacity: { xs: 1, md: 0 },
-              transition: "opacity 120ms",
+              ...HOVER_REVEAL_SX,
             }}
           >
             <CloseIcon sx={{ fontSize: 14 }} />
@@ -1497,8 +1508,7 @@ export function WeekPlanner({
                         className="row-actions"
                         sx={{
                           columnGap: "18px",
-                          opacity: { xs: 1, md: 0 },
-                          transition: "opacity 120ms",
+                          ...HOVER_REVEAL_SX,
                         }}
                       >
                         <Button
@@ -1737,7 +1747,9 @@ export function WeekPlanner({
           </Typography>
         ) : (
           /*
-           * Three columns from `md` up, one below. A shopping list is read
+           * Three columns at 1400px, two from `md`, one below. Three at `md`
+           * left an iPad about 30px for a name once the amount and the two
+           * labels had theirs, and "spinach" broke mid-word. A list is read
            * down rather than across, and on a wide screen a single column of
            * forty rows is two screens of scrolling beside an empty half-page.
            *
@@ -1751,7 +1763,10 @@ export function WeekPlanner({
               display: "grid",
               gridTemplateColumns: {
                 xs: "1fr",
-                md: "repeat(3, minmax(0, 1fr))",
+                md: "repeat(2, minmax(0, 1fr))",
+              },
+              "@media (min-width: 1400px)": {
+                gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
               },
               columnGap: "56px",
               rowGap: { xs: 4, md: 6 },
@@ -1797,8 +1812,8 @@ export function WeekPlanner({
                         // Controls stay out of the way until the row is
                         // approached. Forty rows each showing two buttons is
                         // harder to read than the list being trimmed - but on
-                        // touch there is no hover, so they are always visible
-                        // below md.
+                        // touch there is no hover, so they are always visible:
+                        // see HOVER_REVEAL_SX.
                         "&:hover .row-actions, & .row-actions:focus-within": {
                           opacity: 1,
                         },
@@ -1858,8 +1873,7 @@ export function WeekPlanner({
                         className="row-actions"
                         sx={{
                           columnGap: "14px",
-                          opacity: { xs: 1, md: 0 },
-                          transition: "opacity 120ms",
+                          ...HOVER_REVEAL_SX,
                           flexShrink: 0,
                         }}
                       >
