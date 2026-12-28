@@ -201,7 +201,6 @@ describe("usText", () => {
 
 describe("usText: amounts in prose", () => {
   it.each([
-    ["Measuring cup is 200 ml.", "Measuring cup is 3/4 cup."],
     ["Add 250 ml of water.", "Add 1 cup of water."],
     ["Stir in 15 ml oil.", "Stir in 1 tbsp oil."],
     ["Add 500 g of potatoes.", "Add 1 lb of potatoes."],
@@ -211,6 +210,21 @@ describe("usText: amounts in prose", () => {
     ["Heat 2 l of stock.", "Heat 8 1/2 cups of stock."],
   ])("%s", (input, expected) => {
     expect(usText(input)).toBe(expected);
+  });
+
+  it.each([
+    "Measuring cup is 200 ml.",
+    "A cup is about 240 ml.",
+    "1 tablespoon = 15 ml.",
+    "Note: the glass holds 250 ml. Fill it twice.",
+  ])("leaves a sentence that defines a measure alone: %s", (input) => {
+    expect(usText(input)).toBe(input);
+  });
+
+  it("still converts the next sentence after one that defines a measure", () => {
+    expect(usText("Cup is 200 ml. Add 250 ml of water.")).toBe(
+      "Cup is 200 ml. Add 1 cup of water.",
+    );
   });
 
   it("keeps the card's own American figure where it printed one", () => {
