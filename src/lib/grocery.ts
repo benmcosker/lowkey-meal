@@ -47,9 +47,13 @@ const unitAliases: Record<string, string> = {
   tablespoon: "tbsp",
   tablespoons: "tbsp",
   tbs: "tbsp",
+  tbsps: "tbsp",
   teaspoon: "tsp",
   teaspoons: "tsp",
+  tsps: "tsp",
   cups: "cup",
+  // "c." on a recipe card. The full stop is stripped first, so this is "c".
+  c: "cup",
   gram: "g",
   grams: "g",
   kilogram: "kg",
@@ -67,7 +71,9 @@ const unitAliases: Record<string, string> = {
 };
 
 export function normaliseUnit(unit: string | null | undefined): string | null {
-  const value = unit?.trim().toLowerCase();
+  // "tbsp." and "oz." are the same unit as "tbsp" and "oz"; a card that prints
+  // the full stop must not get a shopping line of its own.
+  const value = unit?.trim().toLowerCase().replace(/\.$/, "");
   if (!value) return null;
   return unitAliases[value] ?? value;
 }

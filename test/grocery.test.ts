@@ -63,6 +63,14 @@ describe("normaliseUnit", () => {
     expect(normaliseUnit("  LBS ")).toBe("lb");
   });
 
+  it("treats a printed full stop as part of the abbreviation, not the unit", () => {
+    expect(normaliseUnit("c.")).toBe("cup");
+    expect(normaliseUnit("cup")).toBe("cup");
+    expect(normaliseUnit("Tbsp.")).toBe("tbsp");
+    expect(normaliseUnit("oz.")).toBe("oz");
+    expect(normaliseUnit("tsps")).toBe("tsp");
+  });
+
   it("treats blank and missing units as none", () => {
     expect(normaliseUnit(null)).toBeNull();
     expect(normaliseUnit("   ")).toBeNull();
