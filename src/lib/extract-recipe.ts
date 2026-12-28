@@ -11,7 +11,13 @@ import {
   type ExtractedRecipe,
   type MacroKey,
 } from "./recipe-schema";
-import { celsiusToFahrenheit, toUsAmount, usText } from "./us-units";
+import {
+  celsiusToFahrenheit,
+  glossedAmount,
+  isMetricUnit,
+  toUsAmount,
+  usText,
+} from "./us-units";
 
 /**
  * The collections row's vocabulary, in the words a tag is written in.
@@ -705,7 +711,11 @@ export function toExtractedRecipe(
         // The model is asked for a positive number or null, but a zero or
         // negative would fail validation later; treat it as "no amount".
         ...amountFor(i, us),
-        note: i.note?.trim() ? text(i.note.trim()) : null,
+        note: glossFor(i, us)
+          ? null
+          : i.note?.trim()
+            ? text(i.note.trim())
+            : null,
       })),
     tags: parsed.tags.map((t) => t.trim()).filter(Boolean),
     confidence: parsed.confidence,
@@ -748,5 +758,21 @@ function amountFor(
 ): { quantity: number | null; unit: string | null } {
   const quantity = i.quantity && i.quantity > 0 ? i.quantity : null;
   const unit = i.unit?.trim() || null;
-  return us ? toUsAmount(quantity, unit, i.name) : { quantity, unit };
+  if (!us) return { quantity, unit };
+  return glossFor(i, us) ?? toUsAmount(quantity, unit, i.name);
+}
+
+/**
+ * The card's own American measure for a metric amount, where its note is
+ * exactly that ("15 g flour" with the note "1.5 tablespoons"). Only used in
+ * place of a metric amount: an ingredient already in cups keeps its amount and
+ * its note as they are.
+ */
+function glossFor(
+  i: z.infer<typeof extractionSchema>["ingredients"][number],
+  us: boolean,
+): { quantity: number; unit: string } | null {
+  if (!us || !i.quantity || i.quantity <= 0) return null;
+  if (!isMetricUnit(i.unit)) return null;
+  return glossedAmount(i.note);
 }

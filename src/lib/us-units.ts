@@ -189,6 +189,12 @@ export function gramsPerCup(name: string | null | undefined): number | null {
  * An ingredient's amount in US units, or unchanged when it is already US, has
  * no number, or is too small to convert honestly.
  */
+/** Whether an ingredient's unit is one of the metric ones this file converts. */
+export function isMetricUnit(unit: string | null | undefined): boolean {
+  const key = unit?.trim().toLowerCase().replace(/\.$/, "") ?? "";
+  return key in VOLUME_ML || key in WEIGHT_G;
+}
+
 export function toUsAmount(
   quantity: number | null,
   unit: string | null,
@@ -374,4 +380,64 @@ export function usText(text: string): string {
 /** Centimetres as inches, to the nearest half: a tin is 8 inch, not 7.87. */
 function inches(cm: number): number {
   return Math.max(roundTo(cm / 2.54, 1 / 2), 1 / 2);
+}
+
+const GLOSS_UNIT: Record<string, string> = {
+  cup: "cup",
+  cups: "cups",
+  tablespoon: "tbsp",
+  tablespoons: "tbsp",
+  tbsp: "tbsp",
+  tbsps: "tbsp",
+  teaspoon: "tsp",
+  teaspoons: "tsp",
+  tsp: "tsp",
+  tsps: "tsp",
+  ounce: "oz",
+  ounces: "oz",
+  oz: "oz",
+  pound: "lb",
+  pounds: "lb",
+  lb: "lb",
+  lbs: "lb",
+};
+
+const GLOSS = new RegExp(
+  `^\\(?\\s*(?:about|approx\\.?|approximately|around|roughly)?\\s*(\\d+\\s+\\d+/\\d+|\\d+/\\d+|\\d+(?:\\.\\d+)?)\\s*(${Object.keys(GLOSS_UNIT).join("|")})\\.?\\s*\\)?$`,
+  "i",
+);
+
+/**
+ * The American measure a card printed beside a metric one, when that is all
+ * the ingredient's note says ("1.5 tablespoons"). The card's own figure is the
+ * author's tested one, and a density table cannot beat it, so it replaces the
+ * conversion and the note that carried it.
+ */
+export function glossedAmount(
+  note: string | null | undefined,
+): { quantity: number; unit: string } | null {
+  const match = note ? GLOSS.exec(note.trim()) : null;
+  if (!match) return null;
+  const [whole, fraction] = match[1].includes(" ")
+    ? match[1].split(/\s+/)
+    : [null, match[1]];
+  let quantity = whole ? Number(whole) : 0;
+  if (fraction.includes("/")) {
+    const [n, d] = fraction.split("/").map(Number);
+    if (!d) return null;
+    quantity += n / d;
+  } else {
+    quantity += Number(fraction);
+  }
+  if (!(quantity > 0)) return null;
+  const unit = GLOSS_UNIT[match[2].toLowerCase()];
+  return {
+    quantity,
+    unit:
+      unit === "cup" || unit === "cups"
+        ? quantity <= 1
+          ? "cup"
+          : "cups"
+        : unit,
+  };
 }

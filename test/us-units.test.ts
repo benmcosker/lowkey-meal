@@ -4,6 +4,7 @@ import { parseUnitSystem, toExtractedRecipe } from "@/lib/extract-recipe";
 import { formatAmount } from "@/lib/quantity";
 import {
   celsiusToFahrenheit,
+  glossedAmount,
   gramsPerCup,
   toUsAmount,
   usText,
@@ -384,5 +385,102 @@ describe("keeping a card as written", () => {
     for (const junk of [undefined, null, "metric", 1, "as_written"]) {
       expect(parseUnitSystem(junk)).toBe("US");
     }
+  });
+});
+
+describe("the card's own American measure", () => {
+  it.each([
+    ["1.5 tablespoons", { quantity: 1.5, unit: "tbsp" }],
+    ["0.5 cup", { quantity: 0.5, unit: "cup" }],
+    ["2.5 cups", { quantity: 2.5, unit: "cups" }],
+    ["2 tablespoons", { quantity: 2, unit: "tbsp" }],
+    ["1 teaspoon", { quantity: 1, unit: "tsp" }],
+    ["(2.5 teaspoons)", { quantity: 2.5, unit: "tsp" }],
+    ["about 1/2 cup", { quantity: 0.5, unit: "cup" }],
+    ["1 1/2 tsp", { quantity: 1.5, unit: "tsp" }],
+  ])("reads %s", (note, expected) => {
+    expect(glossedAmount(note)).toEqual(expected);
+  });
+
+  it.each([
+    "at room temperature",
+    "softened, cut in cubes",
+    "2 tablespoons, melted",
+    "for the dough",
+    "",
+    null,
+  ])("does not read %j as a measure", (note) => {
+    expect(glossedAmount(note)).toBeNull();
+  });
+
+  const card = {
+    title: "Milk Bread",
+    description: null,
+    servings: 8,
+    yieldNote: null,
+    prepMinutes: null,
+    cookMinutes: null,
+    restMinutes: null,
+    ovenTemp: null,
+    ovenTempUnit: null,
+    nutrition: null,
+    estimatedNutrition: null,
+    course: null,
+    equipment: [],
+    sourceName: null,
+    notes: null,
+    instructions: ["Mix."],
+    tags: [],
+    confidence: "high",
+  };
+
+  it("uses it instead of converting the metric amount, and drops the note", () => {
+    const recipe = toExtractedRecipe({
+      ...card,
+      ingredients: [
+        { name: "salt", quantity: 10, unit: "g", note: "1 teaspoon" },
+        { name: "flour", quantity: 15, unit: "g", note: "1.5 tablespoons" },
+        { name: "milk", quantity: 100, unit: "ml", note: "0.5 cup" },
+      ],
+    } as never);
+
+    expect(recipe.ingredients).toMatchObject([
+      { name: "salt", quantity: 1, unit: "tsp", note: null },
+      { name: "flour", quantity: 1.5, unit: "tbsp", note: null },
+      { name: "milk", quantity: 0.5, unit: "cup", note: null },
+    ]);
+  });
+
+  it("leaves an ingredient already in cups alone, note and all", () => {
+    const recipe = toExtractedRecipe({
+      ...card,
+      ingredients: [
+        { name: "flour", quantity: 2.5, unit: "cups", note: "2.5 cups" },
+      ],
+    } as never);
+
+    expect(recipe.ingredients[0]).toMatchObject({
+      quantity: 2.5,
+      unit: "cups",
+      note: "2.5 cups",
+    });
+  });
+
+  it("does not use it when the card is kept as written", () => {
+    const recipe = toExtractedRecipe(
+      {
+        ...card,
+        ingredients: [
+          { name: "salt", quantity: 10, unit: "g", note: "1 teaspoon" },
+        ],
+      } as never,
+      "AS_WRITTEN",
+    );
+
+    expect(recipe.ingredients[0]).toMatchObject({
+      quantity: 10,
+      unit: "g",
+      note: "1 teaspoon",
+    });
   });
 });
