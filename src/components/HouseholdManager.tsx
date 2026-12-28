@@ -19,6 +19,7 @@ import {
   createInviteAction,
   emailInviteAgainAction,
   renameHouseholdAction,
+  renameMeAction,
   setDefaultServingsAction,
   revokeInviteAction,
   saveMyPhoneAction,
@@ -76,6 +77,8 @@ export function HouseholdManager({
   invites,
   inviteDays,
   maxNameLength,
+  myName,
+  maxPersonNameLength,
   myPhone,
   myConsent,
   smsConfigured,
@@ -87,6 +90,8 @@ export function HouseholdManager({
   invites: InviteView[];
   inviteDays: number;
   maxNameLength: number;
+  myName: string;
+  maxPersonNameLength: number;
   myPhone: string | null;
   myConsent: boolean;
   smsConfigured: boolean;
@@ -98,6 +103,7 @@ export function HouseholdManager({
         maxLength={maxNameLength}
         defaultServings={defaultServings}
       />
+      <MyName current={myName} maxLength={maxPersonNameLength} />
       <MyPhone
         current={myPhone}
         consented={myConsent}
@@ -267,6 +273,79 @@ function ServingDefault({
  * so nobody gets to type it on another person's behalf: a digit wrong sends
  * the week's shopping to a stranger who never asked for it.
  */
+/** Your own name, as the rest of the household sees it. */
+function MyName({
+  current,
+  maxLength,
+}: {
+  current: string;
+  maxLength: number;
+}) {
+  const [draft, setDraft] = useState(current);
+  const [error, setError] = useState<string | null>(null);
+  const [saved, setSaved] = useState(false);
+  const [pending, startTransition] = useTransition();
+
+  function save(event: FormEvent) {
+    event.preventDefault();
+    setError(null);
+    setSaved(false);
+    startTransition(async () => {
+      const result = await renameMeAction(draft);
+      if (!result.ok) {
+        setError(result.error);
+        return;
+      }
+      setDraft(result.name);
+      setSaved(true);
+    });
+  }
+
+  return (
+    <Card>
+      <CardContent component="form" onSubmit={save}>
+        <Typography variant="h2" sx={{ mb: 1 }}>
+          Your name
+        </Typography>
+        <Typography color="text.secondary" sx={{ mb: 2 }}>
+          How you are listed to everyone in this household.
+        </Typography>
+        <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5}>
+          <TextField
+            label="Name"
+            value={draft}
+            onChange={(e) => {
+              setDraft(e.target.value);
+              setSaved(false);
+            }}
+            slotProps={{ htmlInput: { maxLength } }}
+            fullWidth
+            size="small"
+          />
+          <Button
+            type="submit"
+            variant="outlined"
+            disabled={draft.trim() === current || pending}
+            sx={{ flexShrink: 0 }}
+          >
+            Save
+          </Button>
+        </Stack>
+        {error ? (
+          <Alert severity="error" sx={{ mt: 2 }}>
+            {error}
+          </Alert>
+        ) : null}
+        {saved ? (
+          <Alert severity="success" sx={{ mt: 2 }}>
+            Saved.
+          </Alert>
+        ) : null}
+      </CardContent>
+    </Card>
+  );
+}
+
 function MyPhone({
   current,
   consented,

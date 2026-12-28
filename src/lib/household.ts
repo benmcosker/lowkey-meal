@@ -77,6 +77,29 @@ export async function getHousehold(
 }
 
 export const MAX_HOUSEHOLD_NAME = 80;
+export const MAX_PERSON_NAME = 80;
+
+/**
+ * Change your own display name, and nobody else's.
+ *
+ * It is what the household page lists and what "has no number saved" says, so
+ * it is a person's name rather than a login. Keyed on the caller's own id, as
+ * `saveOwnPhone` is: the action takes no id to act on. Returns the trimmed name
+ * that was saved, or null if it was blank (the old name stays).
+ */
+export async function renameSelf(
+  userId: string,
+  name: string,
+): Promise<string | null> {
+  const trimmed = name.trim().slice(0, MAX_PERSON_NAME);
+  if (!trimmed) return null;
+
+  await prisma.user.update({
+    where: { id: userId },
+    data: { name: trimmed },
+  });
+  return trimmed;
+}
 
 /** Returns the trimmed name that was saved, or null if it was blank. */
 export async function renameHousehold(

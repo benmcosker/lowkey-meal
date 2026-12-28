@@ -13,6 +13,7 @@ import { prisma } from "@/lib/db";
 import { isObjectionable, OBJECTIONABLE_REFUSAL } from "@/lib/objectionable";
 import {
   renameHousehold,
+  renameSelf,
   saveOwnPhone,
   setDefaultServings,
 } from "@/lib/household";
@@ -198,6 +199,27 @@ export async function renameHouseholdAction(
   if (!saved) return { ok: false, error: "Give the household a name." };
 
   revalidatePath("/household");
+  return { ok: true, name: saved };
+}
+
+/** Change your own name. Never anybody else's: it takes no id to act on. */
+export async function renameMeAction(name: string): Promise<RenameResult> {
+  const user = await requireHousehold();
+  if (isObjectionable(name)) {
+    return { ok: false, error: OBJECTIONABLE_REFUSAL.name };
+  }
+
+  let saved: string | null;
+  try {
+    saved = await renameSelf(user.id, name);
+  } catch (error) {
+    reportError("[household] could not rename self", error);
+    return { ok: false, error: "That name could not be saved. Try again." };
+  }
+  if (!saved) return { ok: false, error: "Give yourself a name." };
+
+  revalidatePath("/household");
+  revalidatePath("/plan");
   return { ok: true, name: saved };
 }
 
