@@ -74,6 +74,9 @@ export function SiteFooter({ showPricing = true }: { showPricing?: boolean }) {
         <Link href="/assistants" variant="body2">
           AI assistants
         </Link>
+        <Link href="/support" variant="body2">
+          Support
+        </Link>
       </Box>
     </Box>
   );

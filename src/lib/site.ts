@@ -74,4 +74,5 @@ export const PUBLIC_PATHS = [
   "/terms",
   "/sms",
   "/assistants",
+  "/support",
 ] as const;
