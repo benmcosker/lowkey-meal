@@ -665,6 +665,7 @@ export function toExtractedRecipe(
         ...toUsAmount(
           i.quantity && i.quantity > 0 ? i.quantity : null,
           i.unit?.trim() || null,
+          i.name,
         ),
         note: i.note?.trim() ? usText(i.note.trim()) : null,
       })),

@@ -8,9 +8,12 @@
  * are gone once this has run. Everything here is therefore deterministic and
  * rounded the way a cook would round, never a model's guess.
  *
- * What it will not do is turn grams into cups. That needs a density per
- * ingredient (200 g of flour and 200 g of sugar are different cups), so
- * weights become ounces and pounds, and a weight too small to be useful in
+ * Grams become cups and spoons only for the ingredients in `DENSITIES`, which
+ * says how much a cup of each weighs (200 g of flour and 200 g of sugar are
+ * different cups). Those are estimates, good to within a few percent and then
+ * rounded to a measuring cup; baking by cup was never exact. Any ingredient
+ * not in the table, or whose name looks like something else ("butter beans"),
+ * becomes ounces and pounds instead, and a weight too small to be useful in
  * ounces is left as grams rather than invented into a spoon measure.
  *
  * A plain module with no imports of its own beyond `formatQuantity`, so the
@@ -88,12 +91,108 @@ const WEIGHT_G: Record<string, number> = {
 type Amount = { quantity: number | null; unit: string | null };
 
 /**
+ * Grams in a US cup, by ingredient, from the King Arthur and USDA weight
+ * charts. Tested against the ingredient's name in order, first match wins, so
+ * the specific ("almond flour") sits above the general ("flour").
+ *
+ * A name is matched, not parsed, so the table also has to know what not to
+ * claim: `NOT_THESE` stops "sugar snap peas" being sugar and "flour tortillas"
+ * being flour.
+ */
+const DENSITIES: Array<[RegExp, number, boolean?]> = [
+  // Flours and starches.
+  [/\b(almond flour|ground almonds?|almond meal)\b/, 96],
+  [/\bcoconut flour\b/, 112],
+  [/\brice flour\b/, 158],
+  [/\b(chickpea flour|gram flour|besan)\b/, 92],
+  [/\bcake flour\b/, 115],
+  [/\b(corn ?starch|corn ?flour|potato starch|arrowroot)\b/, 128],
+  [/\bflour\b/, 120],
+  [/\b(rolled oats|porridge oats|oats)\b/, 90],
+  [/\b(semolina|cornmeal|polenta)\b/, 163],
+  [/\bcocoa( powder)?\b|\bcacao powder\b/, 85],
+  // Sugars and syrups.
+  [/\b(icing|powdered|confectioner'?s'?) sugar\b/, 115],
+  [/\b(brown|muscovado|light brown|dark brown) sugar\b/, 215],
+  [/\b(demerara|turbinado)( sugar)?\b/, 200],
+  [/\bsugar\b/, 200],
+  [/\b(honey|golden syrup|corn syrup|treacle|molasses)\b/, 340],
+  [/\b(maple syrup|agave)\b/, 320],
+  // Fats and dairy.
+  [/\b(peanut|almond|nut|cashew) butter\b/, 260],
+  // Butter is tablespoons up to half a cup: "6 tbsp", not "3/8 cup".
+  [/\b(butter|margarine)\b/, 227, true],
+  [
+    /\b(olive|vegetable|canola|sunflower|rapeseed|corn|sesame|avocado|coconut|groundnut) oil\b|^oil\b/,
+    216,
+  ],
+  [/\bcondensed milk\b/, 306],
+  [/\bevaporated milk\b/, 252],
+  [/\b(buttermilk|milk|yogh?urt)\b/, 245],
+  [/\b(sour(ed)? cream|cr[eè]me fra[iî]che)\b/, 230],
+  [/\b(double|heavy|whipping|single|light|thickened)? ?cream\b/, 238],
+  [/\b(cream cheese)\b/, 227],
+  [/\b(mascarpone|ricotta)\b/, 250],
+  [/\b(parmesan|parmigiano|pecorino)\b/, 100],
+  [/\b(cheddar|mozzarella|gruy[eè]re|monterey jack|cheese)\b/, 113],
+  [/\bmayonnaise\b/, 220],
+  // Liquids.
+  [/\b(stock|broth|vinegar)\b/, 240],
+  [/\bwater\b/, 237],
+  // Dry goods.
+  [/\bdesiccated coconut\b|\bshredded coconut\b/, 85],
+  [/\b(chocolate|choc) (chips|chunks)\b/, 170],
+  [/\b(raisins|sultanas|currants)\b/, 150],
+  [/\bpanko\b/, 55],
+  [/\b(bread ?crumbs)\b/, 110],
+  [/\b(couscous)\b/, 175],
+  [/\bquinoa\b/, 170],
+  [
+    /^(?:(?:basmati|jasmine|long[- ]grain|short[- ]grain|white|brown|arborio|risotto)\s+)*rice$/,
+    185,
+  ],
+  // Small amounts, which are spoons in an American kitchen.
+  [/\bbaking powder\b/, 192],
+  [/\b(bicarbonate of soda|baking soda)\b/, 220],
+  [/\b(dry |dried |instant |active dry )?yeast\b/, 144],
+  [/\b(table |fine |sea )?salt\b/, 288],
+];
+
+/** Words that mean the name only looks like something in the table. */
+const NOT_THESE =
+  /\b(beans?|peas?|snap|tortillas?|noodles?|pasta|cookies?|biscuits?|cakes?|crackers?|bars?|kosher|flaky|chocolate(?! (?:chips|chunks))|flakes?|maldon|powder(ed)? milk|milk powder|cooked|cocoa butter)\b/;
+
+/** What a cup of this ingredient weighs, and whether it is measured in spoons. */
+function densityFor(
+  name: string | null | undefined,
+): { grams: number; spoons: boolean } | null {
+  const lower = name?.trim().toLowerCase();
+  if (!lower) return null;
+  // `powdered sugar` and `cocoa powder` are the table's own words; only the
+  // exclusions that name a different product count.
+  const exclusion = NOT_THESE.exec(lower);
+  if (exclusion && !/^(icing|powdered|confectioner)/.test(exclusion[0])) {
+    return null;
+  }
+  for (const [pattern, grams, spoons] of DENSITIES) {
+    if (pattern.test(lower)) return { grams, spoons: spoons ?? false };
+  }
+  return null;
+}
+
+/** Grams per cup for an ingredient, or null when it is not one we know. */
+export function gramsPerCup(name: string | null | undefined): number | null {
+  return densityFor(name)?.grams ?? null;
+}
+
+/**
  * An ingredient's amount in US units, or unchanged when it is already US, has
  * no number, or is too small to convert honestly.
  */
 export function toUsAmount(
   quantity: number | null,
   unit: string | null,
+  name?: string | null,
 ): Amount {
   if (quantity == null || quantity <= 0 || !unit) return { quantity, unit };
   const key = unit.trim().toLowerCase().replace(/\.$/, "");
@@ -102,26 +201,37 @@ export function toUsAmount(
   if (mlEach) return volumeToUs(quantity * mlEach) ?? { quantity, unit };
 
   const gEach = WEIGHT_G[key];
-  if (gEach) return weightToUs(quantity * gEach) ?? { quantity, unit };
+  if (gEach) {
+    const grams = quantity * gEach;
+    const density = densityFor(name);
+    const byVolume = density
+      ? volumeToUs(
+          (grams / density.grams) * ML_PER_CUP,
+          density.spoons ? 110 : 60,
+        )
+      : null;
+    return byVolume ?? weightToUs(grams) ?? { quantity, unit };
+  }
 
   return { quantity, unit };
 }
 
-function volumeToUs(ml: number): Amount | null {
+function volumeToUs(ml: number, cupsFrom = 60): Amount | null {
   // Under an eighth of a teaspoon is a pinch, and a pinch is not a conversion.
   if (ml < 0.6) return null;
 
-  // Spoons come in eighths of a teaspoon, then quarters, then halves of a
-  // tablespoon: the sizes a measuring set has. Past two and a half teaspoons
-  // it is tablespoons, so 14 ml is a tablespoon and not 2 7/8 teaspoons.
+  // The spoons in a measuring set: an eighth for a pinch, then quarters of a
+  // teaspoon, then halves of a tablespoon. Past two and a half teaspoons it is
+  // tablespoons, so 14 ml is a tablespoon and not 2 7/8 teaspoons, and 5 g of
+  // salt is 3/4 teaspoon, not 7/8.
   if (ml < 12.5) {
     const tsp = ml / ML_PER_TSP;
     return {
-      quantity: Math.max(roundTo(tsp, tsp < 1 ? 1 / 8 : 1 / 4), 1 / 8),
+      quantity: tsp < 3 / 16 ? 1 / 8 : Math.max(roundTo(tsp, 1 / 4), 1 / 4),
       unit: "tsp",
     };
   }
-  if (ml < 60) {
+  if (ml < cupsFrom) {
     return { quantity: roundTo(ml / ML_PER_TBSP, 1 / 2), unit: "tbsp" };
   }
   // Cups all the way up: American recipes say "4 cups" of stock, not a quart.

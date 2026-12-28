@@ -2,10 +2,15 @@ import { describe, expect, it } from "vitest";
 
 import { toExtractedRecipe } from "@/lib/extract-recipe";
 import { formatAmount } from "@/lib/quantity";
-import { celsiusToFahrenheit, toUsAmount, usText } from "@/lib/us-units";
+import {
+  celsiusToFahrenheit,
+  gramsPerCup,
+  toUsAmount,
+  usText,
+} from "@/lib/us-units";
 
-const amount = (quantity: number, unit: string) => {
-  const us = toUsAmount(quantity, unit);
+const amount = (quantity: number, unit: string, name?: string) => {
+  const us = toUsAmount(quantity, unit, name);
   return formatAmount(us.quantity, us.unit);
 };
 
@@ -48,6 +53,7 @@ describe("toUsAmount: volume", () => {
 
   it.each([
     [0.6, "ml", "1/8 tsp"],
+    [0.9, "ml", "1/8 tsp"],
     [1.25, "ml", "1/4 tsp"],
     [2.5, "ml", "1/2 tsp"],
     [3.7, "ml", "3/4 tsp"],
@@ -81,6 +87,61 @@ describe("toUsAmount: weight", () => {
 
   it("does not turn a few grams into a spoon, which needs the ingredient", () => {
     expect(amount(5, "g")).toBe("5 g");
+  });
+});
+
+describe("toUsAmount: weight by density", () => {
+  it.each([
+    [125, "g", "plain flour", "1 cup"],
+    [250, "g", "all-purpose flour", "2 cups"],
+    [300, "g", "self-raising flour", "2 1/2 cups"],
+    [100, "g", "caster sugar", "1/2 cup"],
+    [200, "g", "granulated sugar", "1 cup"],
+    [220, "g", "light brown sugar", "1 cup"],
+    [115, "g", "icing sugar", "1 cup"],
+    [115, "g", "unsalted butter", "1/2 cup"],
+    [60, "g", "butter, softened", "4 tbsp"],
+    [28, "g", "butter", "2 tbsp"],
+    [85, "g", "butter", "6 tbsp"],
+    [113, "g", "butter", "1/2 cup"],
+    [170, "g", "butter", "3/4 cup"],
+    [85, "g", "caster sugar", "1/2 cup"],
+    [170, "g", "honey", "1/2 cup"],
+    [240, "g", "whole milk", "1 cup"],
+    [100, "g", "double cream", "1/2 cup"],
+    [30, "g", "cocoa powder", "1/3 cup"],
+    [90, "g", "rolled oats", "1 cup"],
+    [185, "g", "basmati rice", "1 cup"],
+    [100, "g", "olive oil", "1/2 cup"],
+    [100, "g", "ground almonds", "1 cup"],
+    [8, "g", "baking powder", "2 tsp"],
+    [1, "kg", "plain flour", "8 1/3 cups"],
+  ])("%s %s of %s is %s", (quantity, unit, name, expected) => {
+    expect(amount(quantity, unit, name)).toBe(expected);
+  });
+
+  it.each([
+    ["butter beans", 200],
+    ["sugar snap peas", 150],
+    ["flour tortillas", 300],
+    ["milk chocolate", 100],
+    ["peanut butter cookies", 250],
+    ["coconut", 50],
+    ["kosher salt", 20],
+    ["cooked rice", 300],
+    ["chicken breast", 400],
+    ["", 400],
+  ])("does not guess a cup for %j", (name, grams) => {
+    const us = toUsAmount(grams, "g", name);
+    expect(us.unit).toMatch(/^(oz|lb)$/);
+  });
+
+  it("knows its own words from the ones it must refuse", () => {
+    expect(gramsPerCup("powdered sugar")).toBe(115);
+    expect(gramsPerCup("peanut butter")).toBe(260);
+    expect(gramsPerCup("almond flour")).toBe(96);
+    expect(gramsPerCup("cocoa butter")).toBeNull();
+    expect(gramsPerCup("buttermilk")).toBe(245);
   });
 });
 
@@ -180,7 +241,7 @@ describe("a recipe on its way in", () => {
       recipe.ingredients.map((i) =>
         formatAmount(i.quantity ?? null, i.unit ?? null),
       ),
-    ).toEqual(["7 oz", "1 cup", "3 1/2 oz", "2", "1 tsp", "5 g"]);
+    ).toEqual(["1 2/3 cups", "1 cup", "7 tbsp", "2", "1 tsp", "3/4 tsp"]);
     expect(recipe.instructions).toEqual([
       "Heat the oven to 350°F.",
       "Bake 35 minutes in an 8-inch tin.",
