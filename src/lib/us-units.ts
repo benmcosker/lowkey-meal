@@ -267,8 +267,60 @@ const TEMPERATURE =
 const LENGTH =
   /(\b[Aa]\s+)?\b(\d+(?:\.\d+)?)(?:\s*(?:-|–|—|to)\s*(\d+(?:\.\d+)?))?\s?cm\b/g;
 
+const METRIC_UNIT =
+  "(?:kilograms?|kg|grams?|g|millilitres?|milliliters?|ml|centilitres?|cl|decilitres?|dl|litres?|liters?|l)";
+const NUMBER = "\\d+(?:\\.\\d+)?";
+
+/**
+ * A metric amount the card already glossed in American measures: "100 ml milk
+ * (1/2 cup)". The card's own figure is better than ours, so its words win and
+ * the metric goes: "1/2 cup milk".
+ */
+const GLOSSED = new RegExp(
+  `\\b${NUMBER}\\s?${METRIC_UNIT}\\b((?:\\s+[A-Za-z][A-Za-z'-]*){0,3})\\s*\\(([^)]*\\b(?:cups?|tablespoons?|teaspoons?|tbsp|tsp|ounces?|oz|pounds?|lbs?)\\b[^)]*)\\)`,
+  "gi",
+);
+
+/** A bare metric amount in prose, or a range of them: "15 g", "100-150 ml". */
+const AMOUNT = new RegExp(
+  `\\b(${NUMBER})(?:\\s*(?:-|–|—|to)\\s*(${NUMBER}))?\\s?(${METRIC_UNIT})\\b(?![\\w/])`,
+  "gi",
+);
+
+/** One amount as it would be written in a US recipe, or null to leave it. */
+function usAmountText(quantity: number, unit: string): string | null {
+  const us = toUsAmount(quantity, unit);
+  if (us.unit == null || us.quantity == null || us.unit === unit) return null;
+  return `${formatQuantity(us.quantity)} ${us.unit}`;
+}
+
 export function usText(text: string): string {
   return text
+    .replace(
+      GLOSSED,
+      (_whole, noun: string, american: string) => `${american.trim()}${noun}`,
+    )
+    .replace(
+      AMOUNT,
+      (whole, first: string, second: string | undefined, unit: string) => {
+        const a = usAmountText(Number(first), unit);
+        if (!a) return whole;
+        if (!second) return a;
+        const b = usAmountText(Number(second), unit);
+        if (!b) return whole;
+        // "100-150 ml" is "1/2-2/3 cup" when both ends land in one unit, and
+        // two full amounts when they do not.
+        const [qa, ua] = [
+          a.slice(0, a.indexOf(" ")),
+          a.slice(a.indexOf(" ") + 1),
+        ];
+        const [qb, ub] = [
+          b.slice(0, b.indexOf(" ")),
+          b.slice(b.indexOf(" ") + 1),
+        ];
+        return ua === ub ? `${qa}-${qb} ${ua}` : `${a} to ${b}`;
+      },
+    )
     .replace(
       TEMPERATURE,
       (whole, first: string, second: string | undefined, marker: string) => {

@@ -676,9 +676,11 @@ export function toExtractedRecipe(
   const text = us ? usText : (value: string) => value;
   return {
     title: parsed.title.trim(),
-    description: parsed.description?.trim() || null,
+    description: parsed.description?.trim()
+      ? text(parsed.description.trim())
+      : null,
     servings: parsed.servings && parsed.servings > 0 ? parsed.servings : 4,
-    yieldNote: parsed.yieldNote?.trim() || null,
+    yieldNote: parsed.yieldNote?.trim() ? text(parsed.yieldNote.trim()) : null,
     prepMinutes: parsed.prepMinutes ?? null,
     cookMinutes: parsed.cookMinutes ?? null,
     restMinutes: parsed.restMinutes ?? null,
