@@ -287,6 +287,10 @@ const AMOUNT = new RegExp(
   "gi",
 );
 
+/** The start of a sentence that says what a cup, spoon or glass holds. */
+const DEFINES_A_MEASURE =
+  /\b(?:cup|glass|mug|spoon|scoop|tablespoon|teaspoon)s?\b[^.]*(?:\b(?:is|are|equals?|holds?|means?)\b|=)\s*(?:about|roughly|approximately|around)?\s*$/i;
+
 /** One amount as it would be written in a US recipe, or null to leave it. */
 function usAmountText(quantity: number, unit: string): string | null {
   const us = toUsAmount(quantity, unit);
@@ -302,7 +306,20 @@ export function usText(text: string): string {
     )
     .replace(
       AMOUNT,
-      (whole, first: string, second: string | undefined, unit: string) => {
+      (
+        whole,
+        first: string,
+        second: string | undefined,
+        unit: string,
+        offset: number,
+        all: string,
+      ) => {
+        // "Measuring cup is 200 ml" says how big this recipe's cup is. In
+        // cups it would read as nonsense, and it is the one figure the cook
+        // needs exactly as written.
+        const sentence = all.slice(all.lastIndexOf(". ", offset) + 1, offset);
+        if (DEFINES_A_MEASURE.test(sentence)) return whole;
+
         const a = usAmountText(Number(first), unit);
         if (!a) return whole;
         if (!second) return a;
