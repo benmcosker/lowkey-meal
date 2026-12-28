@@ -22,7 +22,13 @@ function subscribe(onChange: () => void) {
   };
 }
 
-function read(): UnitSystem {
+/**
+ * The saved choice, read now. Handlers use this rather than the hook's value:
+ * effects that run on the first commit after hydration (a link or file handed
+ * over by the share sheet) close over the server's "US", and a stale "US"
+ * would convert a card for somebody who chose to keep it as written - for good.
+ */
+export function readImportUnits(): UnitSystem {
   try {
     return window.localStorage.getItem(KEY) === "AS_WRITTEN"
       ? "AS_WRITTEN"
@@ -34,7 +40,11 @@ function read(): UnitSystem {
 }
 
 export function useImportUnits(): [UnitSystem, (next: UnitSystem) => void] {
-  const units = useSyncExternalStore(subscribe, read, () => "US" as const);
+  const units = useSyncExternalStore(
+    subscribe,
+    readImportUnits,
+    () => "US" as const,
+  );
 
   function setUnits(next: UnitSystem) {
     try {

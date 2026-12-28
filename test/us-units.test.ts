@@ -199,6 +199,53 @@ describe("usText", () => {
   });
 });
 
+describe("usText: amounts in prose", () => {
+  it.each([
+    ["Add 250 ml of water.", "Add 1 cup of water."],
+    ["Stir in 15 ml oil.", "Stir in 1 tbsp oil."],
+    ["Add 500 g of potatoes.", "Add 1 lb of potatoes."],
+    ["Add 1 kg of potatoes.", "Add 2 1/4 lb of potatoes."],
+    ["Pour in 100-150 ml of milk.", "Pour in 1/2-2/3 cup of milk."],
+    ["Add 10 g of yeast.", "Add 10 g of yeast."],
+    ["Heat 2 l of stock.", "Heat 8 1/2 cups of stock."],
+  ])("%s", (input, expected) => {
+    expect(usText(input)).toBe(expected);
+  });
+
+  it.each([
+    "Measuring cup is 200 ml.",
+    "A cup is about 240 ml.",
+    "1 tablespoon = 15 ml.",
+    "Note: the glass holds 250 ml. Fill it twice.",
+  ])("leaves a sentence that defines a measure alone: %s", (input) => {
+    expect(usText(input)).toBe(input);
+  });
+
+  it("still converts the next sentence after one that defines a measure", () => {
+    expect(usText("Cup is 200 ml. Add 250 ml of water.")).toBe(
+      "Cup is 200 ml. Add 1 cup of water.",
+    );
+  });
+
+  it("keeps the card's own American figure where it printed one", () => {
+    expect(
+      usText(
+        "Combine 15 g flour (1.5 tablespoons) with 100 ml milk (1/2 cup).",
+      ),
+    ).toBe("Combine 1.5 tablespoons flour with 1/2 cup milk.");
+  });
+
+  it.each([
+    "Preheat to 350°F.",
+    "Add 2 cups of flour.",
+    "Use a 9x13 dish.",
+    "Rest 10 minutes.",
+    "Add 1 egg and 2 g",
+  ])("leaves %s alone", (input) => {
+    expect(usText(input)).toBe(input);
+  });
+});
+
 describe("a recipe on its way in", () => {
   const card = {
     title: "Sticky Toffee Pudding",
