@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { findSimilarlyTitled } from "@/lib/duplicates";
-import { extractRecipeFromText } from "@/lib/extract-recipe";
+import { extractRecipeFromText, parseUnitSystem } from "@/lib/extract-recipe";
 import { PASTED_TEXT_REFUSAL, readPastedText } from "@/lib/pasted-text";
 import { getCurrentHousehold } from "@/lib/session";
 import { refuseWithoutAiConsent } from "@/lib/ai-consent";
@@ -83,6 +83,7 @@ async function handle(request: Request) {
     link: pasted.link,
     fromScreenshots: body?.origin === "screenshots",
     fromScan: body?.origin === "scan",
+    units: parseUnitSystem(body?.units),
   });
   if (!extraction.ok) {
     return NextResponse.json({ error: extraction.error }, { status: 422 });

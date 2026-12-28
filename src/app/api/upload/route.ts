@@ -12,6 +12,8 @@ import {
   extractRecipeFromImages,
   extractRecipeFromPdf,
   MAX_CARD_IMAGE_BYTES,
+  parseUnitSystem,
+  type UnitSystem,
 } from "@/lib/extract-recipe";
 import { inspectImage, type SupportedImageType } from "@/lib/image-inspect";
 import { refuseWithoutAiConsent } from "@/lib/ai-consent";
@@ -105,7 +107,8 @@ async function handleUpload(request: Request) {
     return NextResponse.json({ error: "No file received." }, { status: 400 });
   }
   // Several photos are one recipe that ran past one picture.
-  if (files.length > 1) return handlePhotos(files, user);
+  const units = parseUnitSystem(formData.get("units"));
+  if (files.length > 1) return handlePhotos(files, user, units);
   const file = files[0];
 
   // The largest thing either path accepts, checked before the body is read
@@ -173,8 +176,8 @@ async function handleUpload(request: Request) {
   // storing anything - a card we cannot read should not leave files behind.
   const extraction =
     card.kind === "PDF"
-      ? await extractRecipeFromPdf(bytes, file.name)
-      : await extractRecipeFromImage(bytes, card.contentType, file.name);
+      ? await extractRecipeFromPdf(bytes, file.name, units)
+      : await extractRecipeFromImage(bytes, card.contentType, file.name, units);
   if (!extraction.ok) {
     return NextResponse.json({ error: extraction.error }, { status: 422 });
   }
@@ -230,6 +233,7 @@ const MAX_PHOTOS = 6;
 async function handlePhotos(
   files: File[],
   user: { id: string; householdId: string },
+  units: UnitSystem,
 ) {
   if (files.length > MAX_PHOTOS) {
     return NextResponse.json(
@@ -310,7 +314,7 @@ async function handlePhotos(
     );
   }
 
-  const extraction = await extractRecipeFromImages(images);
+  const extraction = await extractRecipeFromImages(images, units);
   if (!extraction.ok) {
     return NextResponse.json({ error: extraction.error }, { status: 422 });
   }

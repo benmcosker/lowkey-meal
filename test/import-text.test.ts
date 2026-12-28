@@ -69,6 +69,7 @@ describe("POST /api/import-text", () => {
       link: "https://www.tiktok.com/@cook/video/1",
       fromScreenshots: false,
       fromScan: false,
+      units: "US",
     });
     const payload = await response.json();
     expect(payload).toMatchObject({
@@ -89,6 +90,18 @@ describe("POST /api/import-text", () => {
     await post({ text: caption, origin: "scan" });
     expect(mocks.extractRecipeFromText).toHaveBeenCalledWith(
       expect.objectContaining({ fromScan: true, fromScreenshots: false }),
+    );
+  });
+
+  it("passes on a request to keep the card as written, and nothing else", async () => {
+    await post({ text: caption, units: "AS_WRITTEN" });
+    expect(mocks.extractRecipeFromText).toHaveBeenLastCalledWith(
+      expect.objectContaining({ units: "AS_WRITTEN" }),
+    );
+
+    await post({ text: caption, units: "metric" });
+    expect(mocks.extractRecipeFromText).toHaveBeenLastCalledWith(
+      expect.objectContaining({ units: "US" }),
     );
   });
 
