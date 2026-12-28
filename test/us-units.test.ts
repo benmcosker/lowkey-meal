@@ -46,8 +46,21 @@ describe("toUsAmount: volume", () => {
     expect(amount(quantity, unit)).toBe(expected);
   });
 
-  it("leaves a trace of liquid alone", () => {
-    expect(amount(1, "ml")).toBe("1 ml");
+  it.each([
+    [0.6, "ml", "1/8 tsp"],
+    [1.25, "ml", "1/4 tsp"],
+    [2.5, "ml", "1/2 tsp"],
+    [3.7, "ml", "3/4 tsp"],
+    [7.5, "ml", "1 1/2 tsp"],
+    [10, "ml", "2 tsp"],
+    [14, "ml", "1 tbsp"],
+    [22, "ml", "1 1/2 tbsp"],
+  ])("spoons: %s %s is %s", (quantity, unit, expected) => {
+    expect(amount(quantity, unit)).toBe(expected);
+  });
+
+  it("leaves less than an eighth of a teaspoon alone", () => {
+    expect(amount(0.5, "ml")).toBe("1/2 ml");
   });
 });
 

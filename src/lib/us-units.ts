@@ -109,12 +109,16 @@ export function toUsAmount(
 }
 
 function volumeToUs(ml: number): Amount | null {
-  // Under a quarter teaspoon is a pinch, and a pinch is not a conversion.
-  if (ml < 1.2) return null;
+  // Under an eighth of a teaspoon is a pinch, and a pinch is not a conversion.
+  if (ml < 0.6) return null;
 
-  if (ml < 15) {
+  // Spoons come in eighths of a teaspoon, then quarters, then halves of a
+  // tablespoon: the sizes a measuring set has. Past two and a half teaspoons
+  // it is tablespoons, so 14 ml is a tablespoon and not 2 7/8 teaspoons.
+  if (ml < 12.5) {
+    const tsp = ml / ML_PER_TSP;
     return {
-      quantity: Math.max(roundTo(ml / ML_PER_TSP, 1 / 4), 1 / 4),
+      quantity: Math.max(roundTo(tsp, tsp < 1 ? 1 / 8 : 1 / 4), 1 / 8),
       unit: "tsp",
     };
   }
