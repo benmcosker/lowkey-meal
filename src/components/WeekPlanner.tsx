@@ -1687,7 +1687,7 @@ export function WeekPlanner({
             }}
           >
             {smsAudience.names.length === 0
-              ? "Nobody has agreed to be texted yet — add a number and tick the box on the household page."
+              ? "Nobody has agreed to be texted yet — add a number and check the box on the household page."
               : `Texts ${smsAudience.names.join(" and ")}.`}
             {smsAudience.withoutNumbers.length > 0
               ? ` ${smsAudience.withoutNumbers.join(" and ")} has no number saved.`

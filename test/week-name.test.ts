@@ -17,10 +17,10 @@ describe("weekName", () => {
 
 describe("formatWeekRange", () => {
   it("writes a week inside one month", () => {
-    expect(formatWeekRange("2026-11-02")).toBe("2–8 November");
+    expect(formatWeekRange("2026-11-02")).toBe("November 2–8");
   });
 
   it("writes a week across two", () => {
-    expect(formatWeekRange("2026-09-28")).toBe("28 September – 4 October");
+    expect(formatWeekRange("2026-09-28")).toBe("September 28 – October 4");
   });
 });

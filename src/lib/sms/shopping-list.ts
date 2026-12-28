@@ -130,7 +130,7 @@ export async function textShoppingList(params: {
     return {
       ok: false,
       error: withoutConsent.length
-        ? "Nobody has agreed to be texted yet. Tick the box on the Household page to turn it on."
+        ? "Nobody has agreed to be texted yet. Check the box on the Household page to turn it on."
         : "Nobody in the household has a phone number yet.",
     };
   }
@@ -234,7 +234,7 @@ export async function textShoppingList(params: {
     if (unsubscribed.length > 0 && failed.length === 0) {
       return {
         ok: false,
-        error: `${formatList(unsubscribed)} replied STOP, so nobody is left to text. They can start again by ticking the box on the household page.`,
+        error: `${formatList(unsubscribed)} replied STOP, so nobody is left to text. They can start again by checking the box on the household page.`,
       };
     }
 

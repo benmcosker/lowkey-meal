@@ -46,7 +46,7 @@ export function weekName(weekStartIso: string, thisWeekIso: string): string {
 }
 
 /**
- * "14–20 September", or "28 September – 4 October" when it straddles one.
+ * "September 14–20", or "September 28 – October 4" when it straddles one.
  *
  * No year: the planner only ever shows this week or the next, and "2026" in
  * an eyebrow is the sort of precision nobody asked for.
@@ -57,6 +57,6 @@ export function formatWeekRange(startIso: string): string {
   const [, endMonth, endDay] = endIso.split("-").map(Number);
 
   return startMonth === endMonth
-    ? `${startDay}–${endDay} ${MONTHS[endMonth - 1]}`
-    : `${startDay} ${MONTHS[startMonth - 1]} – ${endDay} ${MONTHS[endMonth - 1]}`;
+    ? `${MONTHS[endMonth - 1]} ${startDay}–${endDay}`
+    : `${MONTHS[startMonth - 1]} ${startDay} – ${MONTHS[endMonth - 1]} ${endDay}`;
 }
