@@ -31,7 +31,7 @@ import {
 } from "@/app/upload/actions";
 import type { UnitSystem } from "@/lib/extract-recipe";
 import { heicToJpeg } from "@/lib/heic";
-import { useImportUnits } from "@/lib/import-units";
+import { readImportUnits, useImportUnits } from "@/lib/import-units";
 import { PASTED_TEXT_REFUSAL, readPastedText } from "@/lib/pasted-text";
 import { hostLabel, normaliseAddress } from "@/lib/recipe-address";
 import type { ExtractedRecipe, RecipeInput } from "@/lib/recipe-schema";
@@ -308,7 +308,7 @@ export function UploadWorkflow({
       total += ready.size;
       body.append("file", ready);
     }
-    body.append("units", units);
+    body.append("units", readImportUnits());
     if (files.length > 1 && total > MAX_PHOTOS_BYTES) {
       setError(
         "Those photos are too large to send together. Try fewer, or crop them to the recipe.",
@@ -391,7 +391,7 @@ export function UploadWorkflow({
       const response = await fetch("/api/import-url", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url: normalised, units }),
+        body: JSON.stringify({ url: normalised, units: readImportUnits() }),
         signal: controller.signal,
       });
 
@@ -466,7 +466,11 @@ export function UploadWorkflow({
       const response = await fetch("/api/import-text", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text: checked.text, origin, units }),
+        body: JSON.stringify({
+          text: checked.text,
+          origin,
+          units: readImportUnits(),
+        }),
         signal: controller.signal,
       });
       const payload = await response.json().catch(() => null);
@@ -1345,25 +1349,52 @@ function UnitsChoice({
   onChange: (next: UnitSystem) => void;
   disabled: boolean;
 }) {
+  // One button's look, from the palette by name rather than a callback: the
+  // selected side is filled ink so it reads as chosen at a glance, and keeps
+  // that fill when disabled mid-import. 44px is a thumb, and the labels never
+  // wrap.
+  const button = {
+    minHeight: 44,
+    px: { xs: 1, sm: 2 },
+    whiteSpace: "nowrap",
+    color: "text.muted",
+    borderColor: "text.mutedLight",
+    "&.Mui-selected, &.Mui-selected:hover": {
+      bgcolor: "ink.main",
+      color: "ink.contrastText",
+    },
+    "&.Mui-disabled.Mui-selected": { opacity: 0.6 },
+  } as const;
+
   return (
-    <Stack spacing={0.75}>
+    <Stack spacing={0.75} sx={{ mb: 1 }}>
+      <Typography variant="overline" color="text.secondary">
+        Measurements
+      </Typography>
       <ToggleButtonGroup
         exclusive
         fullWidth
-        size="small"
         value={units}
         disabled={disabled}
         aria-label="Measurements for this import"
+        sx={{ maxWidth: { sm: 420 } }}
         onChange={(_event, next: UnitSystem | null) => {
           if (next) onChange(next);
         }}
       >
-        <ToggleButton value="US">Convert to US</ToggleButton>
-        <ToggleButton value="AS_WRITTEN">Keep as written</ToggleButton>
+        <ToggleButton value="US" sx={button}>
+          Convert to US
+        </ToggleButton>
+        <ToggleButton value="AS_WRITTEN" sx={button}>
+          Keep as written
+        </ToggleButton>
       </ToggleButtonGroup>
-      <Typography variant="caption" color="text.secondary">
+      <Typography
+        variant="caption"
+        color={units === "US" ? "text.muted" : "text.secondary"}
+      >
         {units === "US"
-          ? "Grams, millilitres and °C become cups, ounces and °F. The original card is not kept."
+          ? "Grams, millilitres and °C become cups, ounces and °F. The original card isn't kept."
           : "Amounts and temperatures are saved exactly as the card prints them."}
       </Typography>
     </Stack>
