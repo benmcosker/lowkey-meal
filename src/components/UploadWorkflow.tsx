@@ -11,6 +11,8 @@ import LinearProgress from "@mui/material/LinearProgress";
 import MuiLink from "@mui/material/Link";
 import Stack from "@mui/material/Stack";
 import type { Theme } from "@mui/material/styles";
+import ToggleButton from "@mui/material/ToggleButton";
+import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
 import Typography from "@mui/material/Typography";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import Link from "next/link";
@@ -27,7 +29,9 @@ import {
   discardUploadAction,
   saveExtractedRecipeAction,
 } from "@/app/upload/actions";
+import type { UnitSystem } from "@/lib/extract-recipe";
 import { heicToJpeg } from "@/lib/heic";
+import { useImportUnits } from "@/lib/import-units";
 import { PASTED_TEXT_REFUSAL, readPastedText } from "@/lib/pasted-text";
 import { hostLabel, normaliseAddress } from "@/lib/recipe-address";
 import type { ExtractedRecipe, RecipeInput } from "@/lib/recipe-schema";
@@ -154,6 +158,7 @@ export function UploadWorkflow({
     () => hasVideoBridge(),
     () => false,
   );
+  const [units, setUnits] = useImportUnits();
   const [busy, setBusy] = useState<Half | null>(null);
   const [discarding, setDiscarding] = useState(false);
   const [elapsed, setElapsed] = useState(0);
@@ -303,6 +308,7 @@ export function UploadWorkflow({
       total += ready.size;
       body.append("file", ready);
     }
+    body.append("units", units);
     if (files.length > 1 && total > MAX_PHOTOS_BYTES) {
       setError(
         "Those photos are too large to send together. Try fewer, or crop them to the recipe.",
@@ -385,7 +391,7 @@ export function UploadWorkflow({
       const response = await fetch("/api/import-url", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url: normalised }),
+        body: JSON.stringify({ url: normalised, units }),
         signal: controller.signal,
       });
 
@@ -460,7 +466,7 @@ export function UploadWorkflow({
       const response = await fetch("/api/import-text", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text: checked.text, origin }),
+        body: JSON.stringify({ text: checked.text, origin, units }),
         signal: controller.signal,
       });
       const payload = await response.json().catch(() => null);
@@ -690,6 +696,8 @@ export function UploadWorkflow({
 
   return (
     <Stack spacing={2}>
+      <UnitsChoice units={units} onChange={setUnits} disabled={busy !== null} />
+
       {error ? (
         <Alert severity={duplicateOf ? "info" : "error"}>
           {error}
@@ -1321,5 +1329,43 @@ function SharedBand({ summary }: { summary: SharedSummary }) {
         </Typography>
       </Box>
     </Box>
+  );
+}
+
+/**
+ * Metric or American, chosen before the card is read. The original is not
+ * kept, so the choice is permanent for that recipe.
+ */
+function UnitsChoice({
+  units,
+  onChange,
+  disabled,
+}: {
+  units: UnitSystem;
+  onChange: (next: UnitSystem) => void;
+  disabled: boolean;
+}) {
+  return (
+    <Stack spacing={0.75}>
+      <ToggleButtonGroup
+        exclusive
+        fullWidth
+        size="small"
+        value={units}
+        disabled={disabled}
+        aria-label="Measurements for this import"
+        onChange={(_event, next: UnitSystem | null) => {
+          if (next) onChange(next);
+        }}
+      >
+        <ToggleButton value="US">Convert to US</ToggleButton>
+        <ToggleButton value="AS_WRITTEN">Keep as written</ToggleButton>
+      </ToggleButtonGroup>
+      <Typography variant="caption" color="text.secondary">
+        {units === "US"
+          ? "Grams, millilitres and °C become cups, ounces and °F. The original card is not kept."
+          : "Amounts and temperatures are saved exactly as the card prints them."}
+      </Typography>
+    </Stack>
   );
 }

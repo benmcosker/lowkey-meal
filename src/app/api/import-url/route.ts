@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
 
 import { findSimilarlyTitled } from "@/lib/duplicates";
-import { extractRecipeFromPage } from "@/lib/extract-recipe";
+import {
+  extractRecipeFromPage,
+  parseUnitSystem,
+  type UnitSystem,
+} from "@/lib/extract-recipe";
 import {
   fetchImageBytes,
   fetchPage,
@@ -110,7 +114,7 @@ async function handleImport(request: Request) {
     return NextResponse.json({ error: socialAdvice(site) }, { status: 422 });
   }
 
-  return importPage(address, user);
+  return importPage(address, user, parseUnitSystem(body?.units));
 }
 
 /**
@@ -120,6 +124,7 @@ async function handleImport(request: Request) {
 async function importPage(
   address: string,
   user: { id: string; householdId: string },
+  units: UnitSystem,
 ) {
   const page = await fetchPage(address);
   if (!page.ok) {
@@ -151,6 +156,7 @@ async function importPage(
     siteName: markup?.siteName ?? null,
     markup: markup ? JSON.stringify(markup.recipe, null, 2) : null,
     text: markup ? null : readablePageText(page.html),
+    units,
   });
   if (!extraction.ok) {
     return NextResponse.json({ error: extraction.error }, { status: 422 });

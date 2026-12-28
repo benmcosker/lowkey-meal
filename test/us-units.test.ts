@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { toExtractedRecipe } from "@/lib/extract-recipe";
+import { parseUnitSystem, toExtractedRecipe } from "@/lib/extract-recipe";
 import { formatAmount } from "@/lib/quantity";
 import {
   celsiusToFahrenheit,
@@ -276,5 +276,66 @@ describe("a recipe on its way in", () => {
 
     expect(recipe.ovenTemp).toBeNull();
     expect(recipe.ovenTempUnit).toBeNull();
+  });
+});
+
+describe("keeping a card as written", () => {
+  const card = {
+    title: "Sticky Toffee Pudding",
+    description: null,
+    servings: 8,
+    yieldNote: null,
+    prepMinutes: 20,
+    cookMinutes: 35,
+    restMinutes: null,
+    ovenTemp: 180,
+    ovenTempUnit: "CELSIUS",
+    nutrition: null,
+    estimatedNutrition: null,
+    course: null,
+    equipment: ["20 cm square tin"],
+    sourceName: null,
+    notes: "Reheat at 150°C.",
+    ingredients: [
+      { name: "plain flour", quantity: 200, unit: "g", note: null },
+      { name: "milk", quantity: 250, unit: "ml", note: null },
+    ],
+    instructions: ["Heat the oven to 180°C.", "Bake in a 20 cm tin."],
+    tags: [],
+    confidence: "high",
+  };
+
+  it("saves Celsius, grams, millilitres and centimetres untouched", () => {
+    const recipe = toExtractedRecipe(card as never, "AS_WRITTEN");
+
+    expect(recipe.ovenTemp).toBe(180);
+    expect(recipe.ovenTempUnit).toBe("CELSIUS");
+    expect(recipe.ingredients).toMatchObject([
+      { quantity: 200, unit: "g" },
+      { quantity: 250, unit: "ml" },
+    ]);
+    expect(recipe.instructions).toEqual([
+      "Heat the oven to 180°C.",
+      "Bake in a 20 cm tin.",
+    ]);
+    expect(recipe.equipment).toEqual(["20 cm square tin"]);
+    expect(recipe.notes).toBe("Reheat at 150°C.");
+  });
+
+  it("still drops an oven temperature that cannot be one", () => {
+    const recipe = toExtractedRecipe(
+      { ...card, ovenTemp: 900 } as never,
+      "AS_WRITTEN",
+    );
+    expect(recipe.ovenTemp).toBeNull();
+  });
+
+  it("converts unless told otherwise, and reads the choice strictly", () => {
+    expect(toExtractedRecipe(card as never).ovenTemp).toBe(350);
+    expect(parseUnitSystem("AS_WRITTEN")).toBe("AS_WRITTEN");
+    expect(parseUnitSystem("US")).toBe("US");
+    for (const junk of [undefined, null, "metric", 1, "as_written"]) {
+      expect(parseUnitSystem(junk)).toBe("US");
+    }
   });
 });
