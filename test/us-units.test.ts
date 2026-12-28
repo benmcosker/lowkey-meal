@@ -1,0 +1,204 @@
+import { describe, expect, it } from "vitest";
+
+import { toExtractedRecipe } from "@/lib/extract-recipe";
+import { formatAmount } from "@/lib/quantity";
+import { celsiusToFahrenheit, toUsAmount, usText } from "@/lib/us-units";
+
+const amount = (quantity: number, unit: string) => {
+  const us = toUsAmount(quantity, unit);
+  return formatAmount(us.quantity, us.unit);
+};
+
+describe("celsiusToFahrenheit", () => {
+  it.each([
+    [160, 320],
+    [180, 355],
+    [190, 375],
+    [200, 390],
+    [220, 430],
+  ])("rounds an oven setting to the nearest five: %i C is %i F", (c, f) => {
+    expect(celsiusToFahrenheit(c)).toBe(f);
+  });
+
+  it("keeps a thermometer reading exact", () => {
+    expect(celsiusToFahrenheit(74)).toBe(165);
+    expect(celsiusToFahrenheit(63)).toBe(145);
+    expect(celsiusToFahrenheit(100)).toBe(212);
+  });
+});
+
+describe("toUsAmount: volume", () => {
+  it.each([
+    [5, "ml", "1 tsp"],
+    [15, "ml", "1 tbsp"],
+    [30, "ml", "2 tbsp"],
+    [60, "ml", "1/4 cup"],
+    [80, "ml", "1/3 cup"],
+    [120, "ml", "1/2 cup"],
+    [240, "ml", "1 cup"],
+    [250, "ml", "1 cup"],
+    [500, "ml", "2 cups"],
+    [750, "ml", "3 1/4 cups"],
+    [1, "l", "1 qt"],
+    [2, "L", "2 qt"],
+    [2, "dl", "3/4 cup"],
+  ])("%s %s is %s", (quantity, unit, expected) => {
+    expect(amount(quantity, unit)).toBe(expected);
+  });
+
+  it("leaves a trace of liquid alone", () => {
+    expect(amount(1, "ml")).toBe("1 ml");
+  });
+});
+
+describe("toUsAmount: weight", () => {
+  it.each([
+    [100, "g", "3 1/2 oz"],
+    [200, "g", "7 oz"],
+    [400, "g", "14 oz"],
+    [450, "g", "1 lb"],
+    [500, "g", "1 lb"],
+    [1, "kg", "2 1/4 lb"],
+    [1.5, "kg", "3 1/4 lb"],
+  ])("%s %s is %s", (quantity, unit, expected) => {
+    expect(amount(quantity, unit)).toBe(expected);
+  });
+
+  it("does not turn a few grams into a spoon, which needs the ingredient", () => {
+    expect(amount(5, "g")).toBe("5 g");
+  });
+});
+
+describe("toUsAmount: left alone", () => {
+  it.each([
+    [2, "cups"],
+    [1, "tbsp"],
+    [8, "oz"],
+    [3, "cloves"],
+  ])("%s %s", (quantity, unit) => {
+    expect(toUsAmount(quantity, unit)).toEqual({ quantity, unit });
+  });
+
+  it("passes through a missing number or unit", () => {
+    expect(toUsAmount(null, "g")).toEqual({ quantity: null, unit: "g" });
+    expect(toUsAmount(2, null)).toEqual({ quantity: 2, unit: null });
+  });
+});
+
+describe("usText", () => {
+  it.each([
+    ["Bake at 180°C for 20 minutes.", "Bake at 355°F for 20 minutes."],
+    ["Bake at 180 °C.", "Bake at 355°F."],
+    ["Bake at 180C.", "Bake at 355°F."],
+    ["Preheat to 180 degrees C.", "Preheat to 355°F."],
+    ["Preheat to 200 degrees Celsius.", "Preheat to 390°F."],
+    ["Bake at 180-190°C.", "Bake at 355-375°F."],
+    ["180°C/160°C fan", "355°F/320°F fan"],
+    ["Cook to an internal 74°C.", "Cook to an internal 165°F."],
+  ])("%j", (input, expected) => {
+    expect(usText(input)).toBe(expected);
+  });
+
+  it.each([
+    ["Rich in vitamin C and 5C of rest."],
+    ["Add 10C of syrup."],
+    ["Serves 4 to 6."],
+    ["Cook 20 minutes."],
+    ["Bake at 375°F."],
+  ])("leaves %j unchanged", (input) => {
+    expect(usText(input)).toBe(input);
+  });
+
+  it.each([
+    ["Line a 20 cm tin.", "Line an 8-inch tin."],
+    ["Use a 23cm springform.", "Use a 9-inch springform."],
+    ["Dice into 2 cm cubes.", "Dice into 1-inch cubes."],
+    ["Roll to 30 cm.", "Roll to 12-inch."],
+    ["Use a 28 cm pan.", "Use an 11-inch pan."],
+    ["Use a 25 cm pan.", "Use a 10-inch pan."],
+    ["Cut 2.5-4 cm thick.", "Cut 1-1 1/2 inches thick."],
+    ["Cut 2-3 cm thick.", "Cut 1-inch thick."],
+  ])("lengths: %j", (input, expected) => {
+    expect(usText(input)).toBe(expected);
+  });
+});
+
+describe("a recipe on its way in", () => {
+  const card = {
+    title: "Sticky Toffee Pudding",
+    description: "A 20 cm pudding.",
+    servings: 8,
+    yieldNote: null,
+    prepMinutes: 20,
+    cookMinutes: 35,
+    restMinutes: null,
+    ovenTemp: 180,
+    ovenTempUnit: "CELSIUS",
+    nutrition: null,
+    estimatedNutrition: null,
+    course: null,
+    equipment: ["20 cm square tin"],
+    sourceName: null,
+    notes: "Keeps 3 days. Reheat at 150°C.",
+    ingredients: [
+      { name: "plain flour", quantity: 200, unit: "g", note: null },
+      { name: "milk", quantity: 250, unit: "ml", note: null },
+      { name: "butter", quantity: 100, unit: "g", note: "softened" },
+      { name: "eggs", quantity: 2, unit: null, note: null },
+      { name: "baking soda", quantity: 1, unit: "tsp", note: null },
+      { name: "salt", quantity: 5, unit: "g", note: null },
+    ],
+    instructions: [
+      "Heat the oven to 180°C.",
+      "Bake 35 minutes in a 20 cm tin.",
+    ],
+    tags: [],
+    confidence: "high",
+  };
+
+  it("saves Fahrenheit, US amounts and US lengths", () => {
+    const recipe = toExtractedRecipe(card as never);
+
+    expect(recipe.ovenTemp).toBe(355);
+    expect(recipe.ovenTempUnit).toBe("FAHRENHEIT");
+    expect(
+      recipe.ingredients.map((i) =>
+        formatAmount(i.quantity ?? null, i.unit ?? null),
+      ),
+    ).toEqual(["7 oz", "1 cup", "3 1/2 oz", "2", "1 tsp", "5 g"]);
+    expect(recipe.instructions).toEqual([
+      "Heat the oven to 355°F.",
+      "Bake 35 minutes in an 8-inch tin.",
+    ]);
+    expect(recipe.equipment).toEqual(["8-inch square tin"]);
+    expect(recipe.notes).toBe("Keeps 3 days. Reheat at 300°F.");
+  });
+
+  it("leaves a card that was already American exactly as it was", () => {
+    const recipe = toExtractedRecipe({
+      ...card,
+      ovenTemp: 375,
+      ovenTempUnit: "FAHRENHEIT",
+      equipment: ["9x13 baking dish"],
+      notes: null,
+      ingredients: [{ name: "flour", quantity: 2, unit: "cups", note: null }],
+      instructions: ["Bake at 375°F."],
+    } as never);
+
+    expect(recipe.ovenTemp).toBe(375);
+    expect(recipe.ovenTempUnit).toBe("FAHRENHEIT");
+    expect(recipe.ingredients[0]).toMatchObject({ quantity: 2, unit: "cups" });
+    expect(recipe.instructions).toEqual(["Bake at 375°F."]);
+  });
+
+  it("still drops an oven temperature that cannot be one", () => {
+    const recipe = toExtractedRecipe({
+      ...card,
+      ovenTemp: 900,
+      ovenTempUnit: "CELSIUS",
+    } as never);
+
+    expect(recipe.ovenTemp).toBeNull();
+    expect(recipe.ovenTempUnit).toBeNull();
+  });
+});

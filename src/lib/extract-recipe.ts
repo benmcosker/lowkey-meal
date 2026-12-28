@@ -11,6 +11,7 @@ import {
   type ExtractedRecipe,
   type MacroKey,
 } from "./recipe-schema";
+import { celsiusToFahrenheit, toUsAmount, usText } from "./us-units";
 
 /**
  * The collections row's vocabulary, in the words a tag is written in.
@@ -629,7 +630,7 @@ function readMacro(value: number | null): number | null {
   return Math.round(value);
 }
 
-function toExtractedRecipe(
+export function toExtractedRecipe(
   parsed: z.infer<typeof extractionSchema>,
 ): ExtractedRecipe {
   return {
@@ -643,20 +644,29 @@ function toExtractedRecipe(
     ...readOvenTemp(parsed.ovenTemp, parsed.ovenTempUnit),
     ...nutritionFor(parsed.nutrition, parsed.estimatedNutrition),
     course: parsed.course ?? null,
-    equipment: parsed.equipment.map((e) => e.trim()).filter(Boolean),
+    equipment: parsed.equipment
+      .map((e) => e.trim())
+      .filter(Boolean)
+      .map(usText),
     sourceUrl: null,
     sourceName: parsed.sourceName?.trim() || null,
-    notes: parsed.notes?.trim() || null,
-    instructions: parsed.instructions.map((s) => s.trim()).filter(Boolean),
+    notes: parsed.notes?.trim() ? usText(parsed.notes.trim()) : null,
+    instructions: parsed.instructions
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .map(usText),
     ingredients: parsed.ingredients
       .filter((i) => i.name.trim())
       .map((i) => ({
         name: i.name.trim(),
         // The model is asked for a positive number or null, but a zero or
         // negative would fail validation later; treat it as "no amount".
-        quantity: i.quantity && i.quantity > 0 ? i.quantity : null,
-        unit: i.unit?.trim() || null,
-        note: i.note?.trim() || null,
+        // Metric amounts become US ones here, once (see `us-units.ts`).
+        ...toUsAmount(
+          i.quantity && i.quantity > 0 ? i.quantity : null,
+          i.unit?.trim() || null,
+        ),
+        note: i.note?.trim() ? usText(i.note.trim()) : null,
       })),
     tags: parsed.tags.map((t) => t.trim()).filter(Boolean),
     confidence: parsed.confidence,
@@ -684,5 +694,9 @@ function readOvenTemp(
     return { ovenTemp: null, ovenTempUnit: null };
   }
 
+  // Saved in Fahrenheit whatever the card printed (`us-units.ts`).
+  if (unit === "CELSIUS") {
+    return { ovenTemp: celsiusToFahrenheit(temp), ovenTempUnit: "FAHRENHEIT" };
+  }
   return { ovenTemp: temp, ovenTempUnit: unit };
 }
