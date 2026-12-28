@@ -1760,12 +1760,14 @@ export function WeekPlanner({
           <Box
             sx={{
               mt: { xs: 4, md: 6.5 },
-              display: "grid",
-              gridTemplateColumns: {
-                xs: "1fr",
-                md: "repeat(2, minmax(0, 1fr))",
-              },
+              display: { xs: "grid", md: "block" },
+              gridTemplateColumns: "minmax(0, 1fr)",
+              // Flowing columns rather than a two-wide grid: a grid row is as
+              // tall as its longest section, so one item of meat beside
+              // fourteen of produce left half the page empty.
+              columnCount: { md: 2 },
               "@media (min-width: 1400px)": {
+                display: "grid",
                 gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
               },
               columnGap: "56px",
@@ -1774,7 +1776,15 @@ export function WeekPlanner({
             }}
           >
             {groupBySection(groceries).map((section) => (
-              <Box key={section.id}>
+              <Box
+                key={section.id}
+                sx={{
+                  // Only the flowing columns need these; a grid has rowGap.
+                  breakInside: "avoid",
+                  mb: { md: 6 },
+                  "@media (min-width: 1400px)": { mb: 0 },
+                }}
+              >
                 <Typography
                   component="h3"
                   sx={{

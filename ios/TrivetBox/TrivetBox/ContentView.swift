@@ -142,6 +142,12 @@ struct ContentView: View {
     var body: some View {
         ZStack {
             TrivetWebView(state: state)
+                // Down to the glass, so a page scrolls behind the home
+                // indicator instead of being cut off above an empty strip.
+                // The web view insets its own scrolling by the same amount, so
+                // the end of a page still clears the indicator. The keyboard
+                // is a separate region and still pushes the page up.
+                .ignoresSafeArea(.container, edges: .bottom)
             if state.isOpening && !state.showOffline {
                 OpeningView(retry: state.retry)
                     .transition(.opacity)
