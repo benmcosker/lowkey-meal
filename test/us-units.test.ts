@@ -199,6 +199,39 @@ describe("usText", () => {
   });
 });
 
+describe("usText: amounts in prose", () => {
+  it.each([
+    ["Measuring cup is 200 ml.", "Measuring cup is 3/4 cup."],
+    ["Add 250 ml of water.", "Add 1 cup of water."],
+    ["Stir in 15 ml oil.", "Stir in 1 tbsp oil."],
+    ["Add 500 g of potatoes.", "Add 1 lb of potatoes."],
+    ["Add 1 kg of potatoes.", "Add 2 1/4 lb of potatoes."],
+    ["Pour in 100-150 ml of milk.", "Pour in 1/2-2/3 cup of milk."],
+    ["Add 10 g of yeast.", "Add 10 g of yeast."],
+    ["Heat 2 l of stock.", "Heat 8 1/2 cups of stock."],
+  ])("%s", (input, expected) => {
+    expect(usText(input)).toBe(expected);
+  });
+
+  it("keeps the card's own American figure where it printed one", () => {
+    expect(
+      usText(
+        "Combine 15 g flour (1.5 tablespoons) with 100 ml milk (1/2 cup).",
+      ),
+    ).toBe("Combine 1.5 tablespoons flour with 1/2 cup milk.");
+  });
+
+  it.each([
+    "Preheat to 350°F.",
+    "Add 2 cups of flour.",
+    "Use a 9x13 dish.",
+    "Rest 10 minutes.",
+    "Add 1 egg and 2 g",
+  ])("leaves %s alone", (input) => {
+    expect(usText(input)).toBe(input);
+  });
+});
+
 describe("a recipe on its way in", () => {
   const card = {
     title: "Sticky Toffee Pudding",
