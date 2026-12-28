@@ -13,7 +13,11 @@ import { HouseholdManager } from "@/components/HouseholdManager";
 import { deletionPreview } from "@/lib/account-deletion";
 import { aiConsentDate } from "@/lib/ai-consent";
 import { householdRecipeCount } from "@/lib/recipe-export";
-import { getHousehold, MAX_HOUSEHOLD_NAME } from "@/lib/household";
+import {
+  getHousehold,
+  MAX_HOUSEHOLD_NAME,
+  MAX_PERSON_NAME,
+} from "@/lib/household";
 import { INVITE_TTL_DAYS, inviteLink, listPendingInvites } from "@/lib/invites";
 import { listConnectedAssistants } from "@/lib/mcp/access";
 import { MCP_SCOPES, mcpResource } from "@/lib/mcp/resource";
@@ -73,6 +77,10 @@ export default async function HouseholdPage() {
         }))}
         inviteDays={INVITE_TTL_DAYS}
         maxNameLength={MAX_HOUSEHOLD_NAME}
+        myName={
+          household?.members.find((m) => m.id === user.id)?.name ?? user.name
+        }
+        maxPersonNameLength={MAX_PERSON_NAME}
         myPhone={
           household?.members.find((m) => m.id === user.id)?.phone ?? null
         }
