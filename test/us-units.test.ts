@@ -11,12 +11,12 @@ const amount = (quantity: number, unit: string) => {
 
 describe("celsiusToFahrenheit", () => {
   it.each([
-    [160, 320],
-    [180, 355],
+    [160, 325],
+    [180, 350],
     [190, 375],
-    [200, 390],
-    [220, 430],
-  ])("rounds an oven setting to the nearest five: %i C is %i F", (c, f) => {
+    [200, 400],
+    [220, 425],
+  ])("rounds an oven setting to the nearest 25: %i C is %i F", (c, f) => {
     expect(celsiusToFahrenheit(c)).toBe(f);
   });
 
@@ -55,6 +55,8 @@ describe("toUsAmount: weight", () => {
   it.each([
     [100, "g", "3 1/2 oz"],
     [200, "g", "7 oz"],
+    [225, "g", "8 oz"],
+    [250, "g", "9 oz"],
     [400, "g", "14 oz"],
     [450, "g", "1 lb"],
     [500, "g", "1 lb"],
@@ -87,13 +89,13 @@ describe("toUsAmount: left alone", () => {
 
 describe("usText", () => {
   it.each([
-    ["Bake at 180°C for 20 minutes.", "Bake at 355°F for 20 minutes."],
-    ["Bake at 180 °C.", "Bake at 355°F."],
-    ["Bake at 180C.", "Bake at 355°F."],
-    ["Preheat to 180 degrees C.", "Preheat to 355°F."],
-    ["Preheat to 200 degrees Celsius.", "Preheat to 390°F."],
-    ["Bake at 180-190°C.", "Bake at 355-375°F."],
-    ["180°C/160°C fan", "355°F/320°F fan"],
+    ["Bake at 180°C for 20 minutes.", "Bake at 350°F for 20 minutes."],
+    ["Bake at 180 °C.", "Bake at 350°F."],
+    ["Bake at 180C.", "Bake at 350°F."],
+    ["Preheat to 180 degrees C.", "Preheat to 350°F."],
+    ["Preheat to 200 degrees Celsius.", "Preheat to 400°F."],
+    ["Bake at 180-190°C.", "Bake at 350-375°F."],
+    ["180°C/160°C fan", "350°F/325°F fan"],
     ["Cook to an internal 74°C.", "Cook to an internal 165°F."],
   ])("%j", (input, expected) => {
     expect(usText(input)).toBe(expected);
@@ -159,7 +161,7 @@ describe("a recipe on its way in", () => {
   it("saves Fahrenheit, US amounts and US lengths", () => {
     const recipe = toExtractedRecipe(card as never);
 
-    expect(recipe.ovenTemp).toBe(355);
+    expect(recipe.ovenTemp).toBe(350);
     expect(recipe.ovenTempUnit).toBe("FAHRENHEIT");
     expect(
       recipe.ingredients.map((i) =>
@@ -167,7 +169,7 @@ describe("a recipe on its way in", () => {
       ),
     ).toEqual(["7 oz", "1 cup", "3 1/2 oz", "2", "1 tsp", "5 g"]);
     expect(recipe.instructions).toEqual([
-      "Heat the oven to 355°F.",
+      "Heat the oven to 350°F.",
       "Bake 35 minutes in an 8-inch tin.",
     ]);
     expect(recipe.equipment).toEqual(["8-inch square tin"]);

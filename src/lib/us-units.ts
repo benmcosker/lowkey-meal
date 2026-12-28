@@ -41,12 +41,13 @@ function nearestCup(cups: number): number {
     : quarters;
 }
 
-/** An oven or kitchen temperature, in Fahrenheit, as a dial would say it. */
+/** A temperature in Fahrenheit, as an American oven dial would say it. */
 export function celsiusToFahrenheit(celsius: number): number {
   const exact = (celsius * 9) / 5 + 32;
-  // An oven dial moves in fives, and "355" reads as the approximation it is.
-  // A thermometer reading (a roast at 74 C) is a number to hit exactly.
-  return celsius >= 150 ? roundTo(exact, 5) : Math.round(exact);
+  // American ovens are set in steps of 25 (325, 350, 375, 400, 425), and a
+  // recipe that says 355 reads as though it came from somewhere else. A
+  // thermometer reading (a roast at 74 C) is a number to hit exactly.
+  return celsius >= 150 ? roundTo(exact, 25) : Math.round(exact);
 }
 
 const VOLUME_ML: Record<string, number> = {
@@ -136,7 +137,8 @@ function weightToUs(grams: number): Amount | null {
   const ounces = grams / G_PER_OZ;
   if (ounces < 15.75) {
     return {
-      quantity: roundTo(ounces, ounces < 4 ? 1 / 4 : 1 / 2),
+      // Quarter ounces to four, halves to eight, whole ounces above that.
+      quantity: roundTo(ounces, ounces < 4 ? 1 / 4 : ounces < 8 ? 1 / 2 : 1),
       unit: "oz",
     };
   }
