@@ -6,6 +6,7 @@ import {
   DeleteAccount,
   DownloadRecipes,
   HiddenHouseholds,
+  SignOutCard,
 } from "@/components/AccountSettings";
 import { AppShell } from "@/components/AppShell";
 import { ConnectedAssistants } from "@/components/ConnectedAssistants";
@@ -106,6 +107,7 @@ export default async function HouseholdPage() {
         <DownloadRecipes count={recipeCount} />
         <AiConsent agreed={aiConsentAt ? agreedWhen(aiConsentAt) : null} />
         <HiddenHouseholds households={hidden} />
+        <SignOutCard email={user.email} />
         <DeleteAccount
           email={user.email}
           householdName={household?.name ?? user.householdName}
