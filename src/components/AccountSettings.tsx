@@ -21,6 +21,25 @@ import { withdrawAiConsentAction } from "@/app/upload/ai-consent-actions";
 import { showHouseholdAction } from "@/app/recipes/moderation-actions";
 import type { DeletionPreview } from "@/lib/account-deletion";
 
+import { SignOutButton } from "./SignOutButton";
+
+/** The only way out on a phone, where the top bar has no room for one. */
+export function SignOutCard({ email }: { email: string }) {
+  return (
+    <Card>
+      <CardContent>
+        <Typography variant="h2" sx={{ mb: 0.5 }}>
+          Sign out
+        </Typography>
+        <Typography color="text.secondary" sx={{ mb: 2 }}>
+          You&apos;re signed in as {email}.
+        </Typography>
+        <SignOutButton variant="outlined" />
+      </CardContent>
+    </Card>
+  );
+}
+
 /**
  * The households this one has hidden, each with a way to show it again.
  * Only drawn when there is one: nobody needs to read about a feature they

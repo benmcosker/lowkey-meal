@@ -4,20 +4,25 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Stack from "@mui/material/Stack";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import { usePathname } from "next/navigation";
 
-import { signOut } from "@/lib/auth-client";
 import { PAGE_MAX_WIDTH, PAGE_PADDING_X } from "@/theme/page";
 import { fonts } from "@/theme/theme";
+
+import { SignOutButton } from "./SignOutButton";
 
 const navItems = [
   { href: "/recipes", label: "Recipes" },
   { href: "/plan", label: "This week" },
   { href: "/pantry", label: "Pantry" },
   { href: "/upload", label: "Upload" },
-  { href: "/household", label: "Household" },
 ] as const;
+
+/**
+ * Last in the nav at desktop. On a phone five words do not fit, so this one
+ * sits beside the wordmark instead, and Sign out lives on the page it opens.
+ */
+const householdItem = { href: "/household", label: "Household" } as const;
 
 /** Only ever shown to somebody the server has already decided is an admin. */
 const adminNavItem = { href: "/admin", label: "Activity" } as const;
@@ -70,9 +75,7 @@ export function TopBar({
   userName: string | null;
   isAdmin?: boolean;
 }) {
-  const router = useRouter();
   const pathname = usePathname();
-  const [signingOut, setSigningOut] = useState(false);
 
   /*
    * The link is a convenience for the one person who has the page, not the
@@ -80,7 +83,6 @@ export function TopBar({
    * still answers 404 to anybody else, so a stale or forged `isAdmin` here
    * shows a link that leads nowhere rather than opening anything.
    */
-  const items = isAdmin ? [...navItems, adminNavItem] : navItems;
 
   return (
     <Box
@@ -101,7 +103,7 @@ export function TopBar({
           display: "flex",
           alignItems: "center",
           gap: { xs: 2, md: 4.25 },
-          // Five destinations and a wordmark do not fit across 393px. On a
+          // Four destinations and a wordmark do not fit across 393px. On a
           // phone the nav wraps to a row of its own rather than being squeezed
           // into whatever is left, which was about one and a half words.
           flexWrap: { xs: "wrap", md: "nowrap" },
@@ -143,7 +145,7 @@ export function TopBar({
               display: "flex",
               gap: { xs: "22px", md: "28px" },
               // Second row on a phone, sharing row one at desktop. Wrapping
-              // costs about forty pixels and buys five reachable destinations
+              // costs about forty pixels and buys four reachable destinations
               // instead of "Recipes" and a clipped T.
               order: { xs: 3, md: 2 },
               flexBasis: { xs: "100%", md: "auto" },
@@ -152,69 +154,29 @@ export function TopBar({
               overflowX: "auto",
               scrollbarWidth: "none",
               "&::-webkit-scrollbar": { display: "none" },
-              // Even a full-width row does not hold five words, so the last one
-              // is faded rather than guillotined: a word cut mid-letter reads
-              // as a bug, a word fading out reads as more to the right.
-              maskImage: {
-                xs: "linear-gradient(to right, #000 88%, transparent)",
-                md: "none",
-              },
-              WebkitMaskImage: {
-                xs: "linear-gradient(to right, #000 88%, transparent)",
-                md: "none",
-              },
+              // Four words fit a phone; the admin's extra one does not, so
+              // only that row fades to say there is more to the right.
+              ...(isAdmin && {
+                maskImage: {
+                  xs: "linear-gradient(to right, #000 88%, transparent)",
+                  md: "none",
+                },
+                WebkitMaskImage: {
+                  xs: "linear-gradient(to right, #000 88%, transparent)",
+                  md: "none",
+                },
+              }),
             }}
           >
-            {items.map((item) => {
-              const active =
-                pathname === item.href || pathname.startsWith(`${item.href}/`);
-              /*
-               * Going up out of a section is going back, and the page slides
-               * rightward to say so - see `PageTransition`.
-               *
-               * Only up, though. `/recipes/<id>` to `/recipes` is a return;
-               * `/plan` to `/recipes` is a sideways move between sections,
-               * and animating that as a retreat would be a lie about where
-               * you have been. The same `startsWith` that decides which item
-               * is lit decides this, one character apart.
-               */
-              const leaving = pathname.startsWith(`${item.href}/`);
-              return (
-                <Box
-                  key={item.href}
-                  component={Link}
-                  href={item.href}
-                  transitionTypes={leaving ? ["nav-back"] : undefined}
-                  aria-current={active ? "page" : undefined}
-                  sx={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    // The link is a comfortable target; the rule underneath it
-                    // is not. Padding lives out here so the 2px clay stays 3px
-                    // under the word instead of at the bottom of a tall box.
-                    minHeight: 34,
-                    flexShrink: 0,
-                    textDecoration: "none",
-                    color: active ? "text.primary" : "text.secondary",
-                    "&:hover": { color: "text.primary" },
-                  }}
-                >
-                  <Box
-                    component="span"
-                    sx={{
-                      ...chromeText,
-                      fontWeight: active ? 700 : 600,
-                      whiteSpace: "nowrap",
-                      pb: "3px",
-                      borderBottom: 2,
-                      borderColor: active ? "secondary.main" : "transparent",
-                    }}
-                  >
-                    {item.label}
-                  </Box>
-                </Box>
-              );
-            })}
+            {navItems.map((item) => (
+              <NavLink key={item.href} item={item} pathname={pathname} />
+            ))}
+            <Box sx={{ display: { xs: "none", md: "flex" } }}>
+              <NavLink item={householdItem} pathname={pathname} />
+            </Box>
+            {isAdmin ? (
+              <NavLink item={adminNavItem} pathname={pathname} />
+            ) : null}
           </Box>
         ) : null}
 
@@ -242,19 +204,18 @@ export function TopBar({
             >
               {firstName(userName)}
             </Box>
-            <Button
+            <Box sx={{ display: { xs: "flex", md: "none" } }}>
+              <NavLink item={householdItem} pathname={pathname} />
+            </Box>
+            <SignOutButton
               variant="text"
-              disabled={signingOut}
-              onClick={async () => {
-                setSigningOut(true);
-                await signOut();
-                router.push("/sign-in");
-                router.refresh();
+              sx={{
+                ...chromeText,
+                fontWeight: 600,
+                whiteSpace: "nowrap",
+                display: { xs: "none", md: "inline-flex" },
               }}
-              sx={{ ...chromeText, fontWeight: 600, whiteSpace: "nowrap" }}
-            >
-              Sign out
-            </Button>
+            />
           </Stack>
         ) : (
           /*
@@ -275,6 +236,59 @@ export function TopBar({
             Sign in
           </Button>
         )}
+      </Box>
+    </Box>
+  );
+}
+
+function NavLink({
+  item,
+  pathname,
+}: {
+  item: { href: string; label: string };
+  pathname: string;
+}) {
+  /*
+   * Going up out of a section is going back, and the page slides rightward to
+   * say so - see `PageTransition`.
+   *
+   * Only up, though. `/recipes/<id>` to `/recipes` is a return; `/plan` to
+   * `/recipes` is a sideways move between sections, and animating that as a
+   * retreat would be a lie about where you have been.
+   */
+  const leaving = pathname.startsWith(`${item.href}/`);
+  const active = pathname === item.href || leaving;
+  return (
+    <Box
+      component={Link}
+      href={item.href}
+      transitionTypes={leaving ? ["nav-back"] : undefined}
+      aria-current={active ? "page" : undefined}
+      sx={{
+        display: "inline-flex",
+        alignItems: "center",
+        // The link is a comfortable target; the rule underneath it is not.
+        // Padding lives out here so the 2px clay stays 3px under the word
+        // instead of at the bottom of a tall box.
+        minHeight: 34,
+        flexShrink: 0,
+        textDecoration: "none",
+        color: active ? "text.primary" : "text.secondary",
+        "&:hover": { color: "text.primary" },
+      }}
+    >
+      <Box
+        component="span"
+        sx={{
+          ...chromeText,
+          fontWeight: active ? 700 : 600,
+          whiteSpace: "nowrap",
+          pb: "3px",
+          borderBottom: 2,
+          borderColor: active ? "secondary.main" : "transparent",
+        }}
+      >
+        {item.label}
       </Box>
     </Box>
   );
