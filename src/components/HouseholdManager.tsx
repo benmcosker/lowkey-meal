@@ -382,7 +382,7 @@ function MyPhone({
           ? "Removed."
           : result.consented
             ? "Saved. You will get the week's list by text."
-            : "Saved. You will not be texted until you tick the box.",
+            : "Saved. You will not be texted until you check the box.",
       );
     });
   }

@@ -1394,7 +1394,7 @@ function UnitsChoice({
         color={units === "US" ? "text.muted" : "text.secondary"}
       >
         {units === "US"
-          ? "Grams, millilitres and °C become cups, ounces and °F. The original card isn't kept."
+          ? "Grams, milliliters and °C become cups, ounces and °F. The original card isn't kept."
           : "Amounts and temperatures are saved exactly as the card prints them."}
       </Typography>
     </Stack>
