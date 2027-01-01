@@ -19,19 +19,28 @@
  * No server imports, so the household page's client component can use it.
  */
 
+import { APP_STORE_URL } from "./app-store";
+
 export type InviteTextKind = "family" | "outside";
 
 /**
  * What the text says. Short, because it is pre-written into somebody else's
  * conversation and they will edit it if it does not sound like them.
  *
+ * The App Store link comes first because the invite link only opens the app
+ * for somebody who already has it (Universal Links, `ios/README.md`); for
+ * anyone else it opens the sign-up page in Safari. Get the app, then tap the
+ * link, and the code arrives filled in inside the app.
+ *
  * The code is not repeated beside the link: the sign-up page reads it out of
  * the address and fills it in, so a second copy is only something to mistype.
  */
 export function inviteMessage(link: string, kind: InviteTextKind): string {
-  return kind === "family"
-    ? `Join our recipe box on Lowkey Meal: ${link}`
-    : `Start your own recipe box on Lowkey Meal: ${link}`;
+  const what =
+    kind === "family"
+      ? "Join our recipe box on Lowkey Meal."
+      : "Start your own recipe box on Lowkey Meal.";
+  return `${what} Get the app: ${APP_STORE_URL} Then tap this to join: ${link}`;
 }
 
 /**

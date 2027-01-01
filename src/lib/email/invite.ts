@@ -5,8 +5,10 @@
  * what the mail says is a question about this app, and the half worth
  * testing without a network.
  *
- * Import-free, so a test can reach it without standing up Prisma.
+ * Free of server imports, so a test can reach it without standing up Prisma.
  */
+
+import { APP_STORE_URL } from "../app-store";
 
 export type InviteEmailKind = "family" | "outside";
 
@@ -63,6 +65,10 @@ export function inviteEmail({
       "",
       "Open this link to create your account:",
       link,
+      "",
+      // The link opens the iPhone app for somebody who has it, and the sign-up
+      // page in the browser for somebody who does not.
+      `On an iPhone, get the app first: ${APP_STORE_URL}`,
       "",
       // "Only for this email address" because an emailed invite is always
       // locked to the address it went to - the same field does both - and
