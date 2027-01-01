@@ -63,12 +63,14 @@ export function inviteEmail({
     text: [
       what,
       "",
-      "Open this link to create your account:",
+      // The app first: the link opens it for somebody who has it installed,
+      // and the sign-up page in the browser for anybody else.
+      `Get the iPhone app: ${APP_STORE_URL}`,
+      "",
+      "Then open this link to create your account:",
       link,
       "",
-      // The link opens the iPhone app for somebody who has it, and the sign-up
-      // page in the browser for somebody who does not.
-      `On an iPhone, get the app first: ${APP_STORE_URL}`,
+      "No iPhone? The link works in a browser too.",
       "",
       // "Only for this email address" because an emailed invite is always
       // locked to the address it went to - the same field does both - and

@@ -40,7 +40,7 @@ export function inviteMessage(link: string, kind: InviteTextKind): string {
     kind === "family"
       ? "Join our recipe box on Lowkey Meal."
       : "Start your own recipe box on Lowkey Meal.";
-  return `${what} On iPhone, get the app first: ${APP_STORE_URL} Then tap this to join (on anything else it opens in a browser): ${link}`;
+  return `${what} Get the iPhone app: ${APP_STORE_URL} Then tap to join: ${link} (No iPhone? The link works in a browser too.)`;
 }
 
 /**
