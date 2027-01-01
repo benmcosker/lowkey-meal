@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { APP_STORE_URL } from "@/lib/app-store";
 import { inviteMessage, smsHref } from "@/lib/invite-text";
 import { inviteLink } from "@/lib/invites";
 
@@ -50,6 +51,13 @@ describe("the text itself", () => {
   it("says what joining means for each kind of invite", () => {
     expect(inviteMessage(link, "family")).toContain("Join our recipe box");
     expect(inviteMessage(link, "outside")).toContain("Start your own");
+  });
+
+  it("offers the app before the link, once", () => {
+    const message = inviteMessage(link, "family");
+
+    expect(message.split(APP_STORE_URL)).toHaveLength(2);
+    expect(message.indexOf(APP_STORE_URL)).toBeLessThan(message.indexOf(link));
   });
 
   it("carries the link exactly once, and the code only inside it", () => {
